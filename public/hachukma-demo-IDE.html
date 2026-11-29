@@ -1,439 +1,288 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-    <title>Kokborok · Hachukma | Future Digital Representation Demo</title>
-    <link rel="stylesheet" href="../public/css/demo-ide.css">
-    <link rel="stylesheet" href="../public/css/clock.css">
-    <script src="../public/js/clock.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Kokborok Programming Language (.kpl) — Local Concept Test</title>
+
+  <link rel="stylesheet" href="../public/css/demo-ide.css">
 </head>
+
 <body>
 
-    <header class="app-header">
-        <div class="brand">
-            <h1>Future Compatibility</h1>
-   
-        </div>
+<header>
+    <div class="header-inner">
+        <h1>Future Kokborok <span>Programming Language (.kpl)</span></h1>
+        <p>Concept test · local VS Code project · not released, not downloadable</p>
+    </div>
+    <a class="home-btn" href="/">Back</a>
+    <!-- <a class="home-btn" href="script.html">Back</a> -->
+</header>
 
-        <div id="unicode-clock" class="unicode-clock">
-            <span class="clock-hour"></span>
-            <span class="separator">:</span>
-            <span class="clock-minute"></span>
-            <span class="separator">:</span>
-            <span class="clock-second"></span>
-            <span class="separator">.</span> 
-             <span class="clock-ms"></span>
-            <span class="clock-ampm"></span>
-        </div> 
+<div class="container">
 
-       
-        <div class="nav-actions">
-           <a href="./script" class="btn-back-home">Back</a>
-        </div>
-    </header>
+    <!-- STATUS BANNER -->
 
+    <div class="status-banner">
+STATUS: EXPERIMENTAL CONCEPT — LOCAL TEST ONLY.
 
-    <div class="main-wrapper">
-        <div class="future-tech-section" style="margin: 1.9rem 0 0.1rem; width: 100%; padding: 1rem 1.2rem; border: 1px solid rgba(30,77,74,0.18); border-radius: 12px; background: rgba(144, 211, 199, 0.08);">
-           <h2>A Conceptual Example</h2>
-            <p style="margin:0; font-size:0.95rem; line-height:1.7; color:#1a2f2f;">
-              This page presents a demonstration of how Kokborok words and expressions
-              can be represented using a programming-style format. It displays sample
-              text in both Roman letters and Hachukma script, along with their digital
-              representations and corresponding outputs. The example explores how
-              Hachukma could be presented in future digital environments and how
-              traditional writing systems may connect with emerging technologies.
-              It is intended for educational and illustrative purposes only, not as
-              an actual programming language or software development project.
-          </p>
-        </div>
-        <div class="editor-grid">
-            <div class="editor-card">
-                <div class="editor-header">
-                    <h3>Kokborok Roman letters<span class="readonly-badge">Example</span></h3>
-                    <span class="lang-badge">Demo-code-editor</span>
-                </div>
-                <div class="custom-editor">
-                    <div class="line-numbers" id="romanLineNumbers">1</div>
-                    <div class="code-container">
-                        <div id="romanEditorContent" class="syntax-editor" spellcheck="false"></div>
-                    </div>
-                </div>
-            </div>
+This page presents a concept for a Kokborok-based programming language (.kpl) and documents a small local experiment using a C++ compiler. It demonstrates how Kokborok-based keywords, syntax, and basic programming constructs can be explored in a programming environment. This is not a full-scale programming language or a complete development environment.
 
-            <div class="editor-card hachukma-editor">
-                <div class="editor-header">
-                    <h3>Hachukma Script <span class="readonly-badge">Example</span></h3>
-                    <span class="lang-badge">Demo-code-editor</span>
-                </div>
-                <div class="custom-editor">
-                    <div class="line-numbers" id="hachukmaLineNumbers">1</div>
-                    <div class="code-container">
-                        <div id="hachukmaEditorContent" class="syntax-editor hachukma-syntax" spellcheck="false"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="output-grid">
-            <div class="output-panel">
-                <div class="output-header">
-                    <h2>kokborok Roman Output</h2>
-                    <span class="output-status">Console</span>
-                </div>
-                <div class="output-box">
-                    <pre id="romanOutputText"></pre>
-                </div>
-            </div>
-
-            <div class="output-panel">
-                <div class="output-header">
-                    <h2>Hachukma Output</h2>
-                    <span class="output-status">Console</span>
-                </div>
-                <div class="output-box hachukma-output-box">
-                    <pre id="hachukmaOutputText" class="hachukma-output-text"></pre>
-                </div>
-            </div>
-        </div>
-
-          <div class="future-tech-section">
-            <h2>Demo Syntax Overview</h2>
-            <ul class="future-list">
-                <li>
-                    <span class="accent-text">Sample keyword</span> –
-                    chapdi, wngkhe, and hayakhe are example action and condition words used in the demo program.
-                </li>
-                <li>
-                    <span class="accent-text">Sample string</span> –
-                    Text values such as "hachukma" or "mung:" are shown in string format and printed to the output console.
-                </li>
-                <li>
-                    <span class="accent-text">Sample number</span> –
-                    Values such as 2025, 2026, and 18 are example numeric values used in the demo logic.
-                </li>
-                <li>
-                    <span class="accent-text">Sample comment</span> –
-                    Lines beginning with // are example comments used to explain the purpose of the sample code.
-                </li>
-            </ul>
-        </div>
-
-        <div class="reference-panel">
-            <h2>Code Elements Breakdown</h2>
-            <div class="ref-grid">
-                <div class="ref-card">
-                    <h3>Keywords &amp; Functions</h3>
-                    <ul class="ref-list">
-                        <li>chapdi – print</li>
-                    </ul>
-                </div>
-                <div class="ref-card">
-                    <h3>Keywords</h3>
-                    <ul class="ref-list">
-                        <li>əngkhe – if</li>
-                        <li>hayakhe – else</li>
-                    </ul>
-                </div>
-                <div class="ref-card">
-                    <h3>Strings</h3>
-                    <ul class="ref-list">
-                        <li>"hachukma"</li>
-                        <li>"kokborok sərungnok"</li>
-                        <li>"mung:"</li>
-                        <li>"phurungnok:"</li>
-                        <li>"achima:"</li>
-                        <li>"bisi:"</li>
-                        <li>"achai:"</li>
-                        <li>"kərəngma: khəlainə kərəng"</li>
-                        <li>"kərəngma: khəlainə manya"</li>
-                    </ul>
-                </div>
-                <div class="ref-card">
-                    <h3>Identifiers</h3>
-                    <ul class="ref-list">
-                        <li>mung</li>
-                        <li>phurungnok</li>
-                        <li>achaima</li>
-                        <li>bisi</li>
-                        <li>achai_sal</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-     
-        
-
-
-   <div class="future-tech-section">
-       <h2>Why an Phonemic Alphabetic System Based on the Acrophonic Principle?</h2>
-
-        <p style="margin:0; font-size:0.9rem; line-height:1.7; color:#1a2f2f;">
-
-        Hachukma is designed as an <strong>phonemic alphabetic writing system</strong>
-        based on the <strong>acrophonic principle</strong>, where each symbol
-        represents the initial sound of a meaningful object or word.
-
-        <br><br>
-
-        This approach offers simplicity, flexibility, and cultural identity.
-        <strong>Compared to writing systems that require more symbols or
-        complex character structures</strong>, an alphabetic system uses
-        a limited and systematic set of characters, making it easier to
-        learn, remember, write, and expand.
-
-        <br><br>
-
-        Another important consideration is its suitability for future
-        computing technologies, including coding, programming languages,
-        keyboards, hardware, and software. Its structure could support
-        the development of Kokborok-based programming syntax, digital
-        applications, fonts, typing systems, and language tools.
-
-        <br><br>
-
-        Therefore, Hachukma aims not only to preserve Kokborok's linguistic
-        and cultural identity but also to create a foundation for its
-        future growth in literature, education, computing, and the
-        digital world.
-
-      </p>
-     </div> 
+Everything shown here runs only on the author's own machine using VS Code, g++, and a locally installed Hachukma TTF font. There is no public compiler, downloadable package, installer, repository, or official release.
     </div>
 
+    <!-- INFO BANNER: PUA + ENCODING (single source of truth) -->
 
-    <script>
+    <div class="info-banner">
+        <strong>⚠ NOT UNIVERSAL UNICODE — PUA ONLY.</strong>
+        Hachukma uses the <strong>Private Use Area (PUA)</strong>, not standard Unicode:
+        digits <code>0–9</code> → <code>U+E000–U+E009</code>,
+        letters <code>a–z</code> → <code>U+E00A–U+E023</code>,
+        high-tone diacritic → <code>U+E024</code> (<code>_tone</code>).
+        PUA is reserved for custom fonts and is not guaranteed to display on other devices —
+        without the local Hachukma TTF installed, the browser shows empty boxes (tofu).
+        The font is local only and not distributed.
+    </div>
 
-        const DEFAULT_ROMAN_CODE = `// hachukma
-        mung = "hachukma"
-        phurungnok = "kokborok sərungnok"
-        achaima = 2025
-        bisi = 2026
+    <!-- OVERVIEW + FULL-WIDTH IMAGE -->
 
-        achai_sal = bisi - achaima
+    <section class="card">
 
-        chapdi("mung:", mung)
-        chapdi("phurungnok:", phurungnok)
-        chapdi("achima:", achaima)
-        chapdi("bisi:", bisi)
-        chapdi("achai:", achai_sal)
+        <div class="overview-text">
 
-         əngkhe achai_sal >= 18:
-            chapdi("kərəngma: khəlainə kərəng")
-        hayakhe:
-            chapdi("kərəngma: khəlainə manya")
+            <p>
+                <strong>Hachukma</strong> is a phonemic alphabetic writing system built on the
+                <strong>acrophonic principle</strong> — each symbol carries the initial sound of a
+                meaningful object or word. A limited, systematic set of letters makes it easier to
+                learn, remember, write and expand, and could eventually suit keyboards, fonts,
+                typing systems and Kokborok-based programming syntax.
+            </p>
 
-        // hachukma
-               nangmani()`;
+            <p>
+                <strong>Current scope:</strong> a single C++ file
+                (<code>raiba.cpp</code>, the compiler), one sample file (<code>test.kpl</code>),
+                and a custom TTF font installed locally. These were run in a terminal inside
+                VS Code. There is <strong>no installer, no download link, no repository and
+                no release</strong> — this remains a local concept test.
+            </p>
 
+        </div>
 
-        // ---- 2. Hachukma PUA mapping (including digits 0-9 -> U+E000..U+E009) ----
-        const hachukmaMap = new Map();
+        <!-- FULL-WIDTH IMAGE -->
 
-        const digraphs = [
-            ["ch", 0xE00C],
-            ["ph", 0xE00F],
-            ["th", 0xE01A],
-            ["kh", 0xE01F],
-            ["ng", 0xE021]
-        ];
-        const singleLetters = {
-            'a': 0xE00A,
-            'b': 0xE00B,
-            'd': 0xE00D,
-            'e': 0xE00E,
-            'g': 0xE010,
-            'h': 0xE011,
-            'i': 0xE012,
-            'j': 0xE013,
-            'k': 0xE014,
-            'l': 0xE015,
-            'm': 0xE016,
-            'n': 0xE017,
-            'o': 0xE018,
-            'p': 0xE019,
-            'r': 0xE01B,
-            's': 0xE01C,
-            't': 0xE01D,
-            'u': 0xE01E,
-            'w': 0xE020,
-            'y': 0xE022,
-            'ə': 0xE023,
-            'c': 0xE003,
-            'f': 0xE004,
-            'v': 0xE005,
-            'z': 0xE006
-        };
-        const digitMapping = {
-            '0': 0xE000,
-            '1': 0xE001,
-            '2': 0xE002,
-            '3': 0xE003,
-            '4': 0xE004,
-            '5': 0xE005,
-            '6': 0xE006,
-            '7': 0xE007,
-            '8': 0xE008,
-            '9': 0xE009
-        };
+        <div class="image-box">
+            <img src="../image/test-kpl.png"
+                 alt="Local test: Kokborok PUA program compiled and run in VS Code terminal">
+            <div class="image-caption">
+                Local test only — <code>test.kpl</code> compiled with <code>raiba.cpp</code>
+                and run in the VS Code terminal. PUA glyphs render only with the local Hachukma TTF.
+            </div>
+        </div>
 
-        for (let [dg, code] of digraphs) hachukmaMap.set(dg, String.fromCodePoint(code));
-        for (let [ch, code] of Object.entries(singleLetters)) hachukmaMap.set(ch, String.fromCodePoint(code));
-        for (let [digit, code] of Object.entries(digitMapping)) hachukmaMap.set(digit, String.fromCodePoint(code));
+    </section>
 
-        function toHachukmaPUA(romanText) {
-            let result = "";
-            let i = 0;
-            while (i < romanText.length) {
-                let matched = false;
-                if (i + 1 < romanText.length) {
-                    let two = romanText.substr(i, 2);
-                    if (hachukmaMap.has(two)) {
-                        result += hachukmaMap.get(two);
-                        i += 2;
-                        matched = true;
-                        continue;
-                    }
-                }
-                let ch = romanText[i];
-                if (hachukmaMap.has(ch)) {
-                    result += hachukmaMap.get(ch);
-                } else {
-                    result += ch;
-                }
-                i++;
-            }
-            return result;
+    <!-- 25 KEYWORDS — 2 BOXES PER ROW -->
+
+    <section class="card">
+
+        <div class="section-head">
+            <h2>33 Core Language Keywords</h2>
+            <span class="hint">Hover any row for the full translation</span>
+        </div>
+
+        <p class="section-note">
+           The 33 keywords below represent the complete keyword set used in the current experiment. 
+           They cover program structure, input/output, data types, booleans, control flow, and functions / 
+           logic. No KPL library system or library keywords are implemented in this experiment.
+        </p>
+
+        <div id="kwGrid" class="kw-grid"></div>
+
+    </section>
+
+    <!-- BUILD (LOCAL ONLY) -->
+
+    <section class="card">
+        <h2>Build &amp; Run — local testing only</h2>
+
+        <p style="font-size:.82rem;color:var(--muted);margin:0;">
+            The compiler is <strong>raiba</strong> (<code>raiba.cpp</code> → <code>raiba.exe</code>).
+            These commands were run locally in the VS Code terminal; the compiler file is not
+            publicly available.
+        </p>
+
+<pre>g++ -std=c++17 raiba.cpp -o raiba.exe
+
+.\raiba.exe test.kpl</pre>
+    </section>
+
+</div>
+
+<footer>
+    Future Kokborok Programming Language (.kpl) — local concept test, VS Code project<br>
+    Not released · Not downloadable · No public compiler · PUA only, not universal Unicode<br>
+    Compiler: <strong>raiba</strong> · 33 keywords, no library words yet
+</footer>
+
+<script>
+/* ROMAN → HACHUKMA PUA */
+function toPUA(word) {
+    let output = "";
+    for (const ch of word) {
+        if (ch >= "a" && ch <= "z") {
+            output += String.fromCodePoint(0xE00A + ch.charCodeAt(0) - 97);
+        } else {
+            output += ch;
         }
+    }
+    return output;
+}
 
-        const DEFAULT_HACHUKMA_CODE = toHachukmaPUA(DEFAULT_ROMAN_CODE);
-        const DEFAULT_ROMAN_OUTPUT_TEXT = `mung: hachukma
-        phurungnok: kokborok sərungnok
-        achima: 2025
-        bisi: 2026
-        achai: 18
-        kərəngma: khəlainə kərəng`;
-        const DEFAULT_HACHUKMA_OUTPUT_TEXT = toHachukmaPUA(DEFAULT_ROMAN_OUTPUT_TEXT);
-
-    
-        const ROMAN_KEYWORDS = ['chapdi', 'əngkhe', 'hayakhe'];
-        const HACHUKMA_KEYWORDS_PUA = ROMAN_KEYWORDS.map(kw => toHachukmaPUA(kw));
-        const hachukmaKeywordPattern = HACHUKMA_KEYWORDS_PUA.map(kw => kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-        const HACHUKMA_KEYWORD_REGEX = new RegExp(`(${hachukmaKeywordPattern})`, 'g');
-        const HACHUKMA_NUMBER_REGEX = /[\uE000-\uE009]+/g;
-        const HACHUKMA_STRING_REGEX = /("[^"]*")/g;
-        const HACHUKMA_COMMENT_REGEX = /(\/\/.*$)/gm;
-
-        const ROMAN_KEYWORD_REGEX = new RegExp(`\\b(${ROMAN_KEYWORDS.join('|')})\\b`, 'g');
-        const ROMAN_STRING_REGEX = /(".*?"|'.*?')/g;
-        const ROMAN_COMMENT_REGEX = /(\/\/.*$)/gm;
-        const ROMAN_NUMBER_REGEX = /\b\d+\b/g;
-
-
-        const romanEditorDiv = document.getElementById('romanEditorContent');
-        const hachukmaEditorDiv = document.getElementById('hachukmaEditorContent');
-        const romanLineNumbersDiv = document.getElementById('romanLineNumbers');
-        const hachukmaLineNumbersDiv = document.getElementById('hachukmaLineNumbers');
-        const romanOutputText = document.getElementById('romanOutputText');
-        const hachukmaOutputText = document.getElementById('hachukmaOutputText');
-
-        let currentRomanRaw = DEFAULT_ROMAN_CODE;
-        let currentHachukmaRaw = DEFAULT_HACHUKMA_CODE;
-
-      
-        function highlightRomanCode(code) {
-            let escaped = code.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;'));
-            escaped = escaped.replace(ROMAN_COMMENT_REGEX, match => `<span class="comment">${match}</span>`);
-            escaped = escaped.replace(ROMAN_STRING_REGEX, match => `<span class="string">${match}</span>`);
-            escaped = escaped.replace(ROMAN_NUMBER_REGEX, match => `<span class="number">${match}</span>`);
-            escaped = escaped.replace(ROMAN_KEYWORD_REGEX, match => `<span class="keyword">${match}</span>`);
-            escaped = escaped.replace(/\n/g, '<br>');
-            return escaped;
+/* code point preview for tooltips */
+function puaCodes(word) {
+    const out = [];
+    for (const ch of word) {
+        if (ch >= "a" && ch <= "z") {
+            out.push("U+" + (0xE00A + ch.charCodeAt(0) - 97).toString(16).toUpperCase());
         }
+    }
+    return out.join(" ");
+}
 
-        function highlightHachukmaCode(code) {
-            let escaped = code.replace(/[&<>]/g, m => m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;'));
-            escaped = escaped.replace(HACHUKMA_COMMENT_REGEX, match => `<span class="comment">${match}</span>`);
-            escaped = escaped.replace(HACHUKMA_STRING_REGEX, match => `<span class="string">${match}</span>`);
-            escaped = escaped.replace(HACHUKMA_NUMBER_REGEX, match => `<span class="number">${match}</span>`);
-            escaped = escaped.replace(HACHUKMA_KEYWORD_REGEX, match => `<span class="keyword">${match}</span>`);
-            escaped = escaped.replace(/\n/g, '<br>');
-            return escaped;
+/* 35 SYNTAX KEYWORDS */
+const groups = [
+    {
+        title: "1. Program Structure & Functions (5)",
+        items: [
+            { romans: ["chengdi"], cpp: "int main()", meaning: "Start of program" },
+            { romans: ["paidi"], cpp: "return 0;", meaning: "End of program" },
+            { romans: ["samung"], cpp: "function", meaning: "Define a function" },
+            { romans: ["rwphidi"], cpp: "return", meaning: "Give back a value" },
+            { romans: ["tubudi"], cpp: "#include", meaning: "Import a library" }
+        ]
+    },
+    {
+        title: "2. Data Types & Variables (10)",
+        items: [
+            { romans: ["mung"], cpp: "(declaration)", meaning: "Declare a variable" },
+            { romans: ["kwrak"], cpp: "const", meaning: "Constant value" },
+            { romans: ["lekh"], cpp: "int", meaning: "Integer number" },
+            { romans: ["bakhla"], cpp: "double / float", meaning: "Decimal number" },
+            { romans: ["kothoma"], cpp: "std::string", meaning: "Text / string" },
+            { romans: ["akhor"], cpp: "char", meaning: "Single character" },
+            { romans: ["gwnang"], cpp: "bool", meaning: "Boolean type" },
+            { romans: ["kwrwi"], cpp: "void / nullptr", meaning: "Nothing / empty" },
+            { romans: ["kubui"], cpp: "true", meaning: "Boolean true" },
+            { romans: ["twi"], cpp: "false", meaning: "Boolean false" }
+        ]
+    },
+    {
+        title: "3. Input & Output (3)",
+        items: [
+            { romans: ["sadi"], cpp: "std::cout <<", meaning: "Print output to screen" },
+            { romans: ["khwnadi"], cpp: "std::cin >>", meaning: "Read user input" },
+            { romans: ["kwtal"], cpp: "std::endl", meaning: "Insert new line" }
+        ]
+    },
+    {
+        title: "4. Control Flow & Loops (7)",
+        items: [
+            { romans: ["wngkhe"], cpp: "if", meaning: "If condition" },
+            { romans: ["niyakhe"], cpp: "else if", meaning: "Else-if condition" },
+            { romans: ["wngyakhe"], cpp: "else", meaning: "Otherwise (else)" },
+            { romans: ["tongmani"], cpp: "while", meaning: "While loop" },
+            { romans: ["phai"], cpp: "for", meaning: "For loop" },
+            { romans: ["swbai"], cpp: "break", meaning: "Exit the loop" },
+            { romans: ["thangdi"], cpp: "continue", meaning: "Skip to next iteration" }
+        ]
+    },
+    {
+        title: "5. Operators & Logic (8)",
+        items: [
+            { romans: ["wngkha"], cpp: "=", meaning: "Assign value" },
+            { romans: ["saman"], cpp: "==", meaning: "Equal to" },
+            { romans: ["niya"], cpp: "!=", meaning: "Not equal to" },
+            { romans: ["kotor"], cpp: ">", meaning: "Greater than" },
+            { romans: ["kusu"], cpp: "<", meaning: "Less than" },
+            { romans: ["bai"], cpp: "&&", meaning: "Logical AND" },
+            { romans: ["ba"], cpp: "||", meaning: "Logical OR" },
+            { romans: ["ta"], cpp: "!", meaning: "Logical NOT" }
+        ]
+    },
+    {
+        title: "6. Data Structures & OOP (2)",
+        items: [
+            { romans: ["bwrwi"], cpp: "std::vector", meaning: "Array / list" },
+            { romans: ["bosong"], cpp: "class / struct", meaning: "Object class" }
+        ]
+    }
+];
+
+/* RENDER: 2 BOXES PER ROW */
+
+const grid = document.getElementById("kwGrid");
+
+groups.forEach(group => {
+
+    const box = document.createElement("div");
+    box.className = "group";
+
+    const h3 = document.createElement("h3");
+    h3.textContent = group.title;
+    box.appendChild(h3);
+
+    const table = document.createElement("table");
+    const tbody = document.createElement("tbody");
+
+    group.items.forEach(item => {
+
+        const tr = document.createElement("tr");
+
+        /* Roman + alternates */
+        const tdRoman = document.createElement("td");
+        const primary = document.createElement("span");
+        primary.textContent = item.romans[0];
+        tdRoman.appendChild(primary);
+
+        if (item.romans.length > 1) {
+            const alt = document.createElement("span");
+            alt.className = "roman-alt";
+            alt.textContent = "alt: " + item.romans.slice(1).join(" · ");
+            tdRoman.appendChild(alt);
         }
+        tr.appendChild(tdRoman);
 
-        function updateLineNumbers(editorElement, lineNumbersDiv, rawText) {
-            if (!editorElement || !lineNumbersDiv) return;
-            const lines = rawText.split('\n');
-            let numbered = '';
-            for (let i = 1; i <= lines.length; i++) numbered += i + '\n';
-            lineNumbersDiv.textContent = numbered;
+        /* PUA glyph */
+        const tdPua = document.createElement("td");
+        const pua = document.createElement("span");
+        pua.className = "pua";
+        pua.textContent = toPUA(item.romans[0]);
+        tdPua.appendChild(pua);
+        tr.appendChild(tdPua);
 
-            const lineHeight = parseFloat(getComputedStyle(editorElement).lineHeight) || 20;
-            const paddingExtra = 28;
-            lineNumbersDiv.style.minHeight = `${Math.max(lines.length * lineHeight + paddingExtra, 280)}px`;
-        }
+        /* C++ target */
+        const tdCpp = document.createElement("td");
+        tdCpp.textContent = item.cpp;
+        tr.appendChild(tdCpp);
 
-        function renderRomanDisplay() {
-            romanEditorDiv.innerHTML = highlightRomanCode(currentRomanRaw);
-            updateLineNumbers(romanEditorDiv, romanLineNumbersDiv, currentRomanRaw);
-        }
+        /* Meaning */
+        const tdMeaning = document.createElement("td");
+        tdMeaning.textContent = item.meaning;
+        tr.appendChild(tdMeaning);
 
-        function renderHachukmaDisplay() {
-            hachukmaEditorDiv.innerHTML = highlightHachukmaCode(currentHachukmaRaw);
-            updateLineNumbers(hachukmaEditorDiv, hachukmaLineNumbersDiv, currentHachukmaRaw);
-        }
+        tr.title = item.romans.join(" / ")
+                 + "\n→ " + item.cpp
+                 + "\nMeaning: " + item.meaning
+                 + "\nPUA: " + puaCodes(item.romans[0]);
 
-        function renderOutput() {
-            if (romanOutputText) {
-                romanOutputText.textContent = DEFAULT_ROMAN_OUTPUT_TEXT;
-            }
-            if (hachukmaOutputText) {
-                hachukmaOutputText.textContent = DEFAULT_HACHUKMA_OUTPUT_TEXT;
-            }
-        }
+        tbody.appendChild(tr);
+    });
 
-        function makeEditorReadOnly(editorElement) {
-            editorElement.setAttribute('contenteditable', 'false');
-            editorElement.style.userSelect = 'text';
-            editorElement.addEventListener('dragstart', (e) => e.preventDefault());
-            editorElement.addEventListener('drop', (e) => e.preventDefault());
-            editorElement.addEventListener('beforeinput', (e) => e.preventDefault());
-            editorElement.addEventListener('keydown', (e) => {
-                if (e.key === 'Delete' || e.key === 'Backspace' || e.key === 'Enter' || e.key === 'Insert') e
-                .preventDefault();
-                if ((e.ctrlKey || e.metaKey) && (e.key === 'v' || e.key === 'x')) e.preventDefault();
-            });
-            editorElement.addEventListener('paste', (e) => e.preventDefault());
-        }
+    table.appendChild(tbody);
+    box.appendChild(table);
+    grid.appendChild(box);
+});
+</script>
 
-        function attachContainerScrollSync(container, lineNumbersDiv) {
-            if (!container || !lineNumbersDiv) return;
-            container.addEventListener('scroll', () => {
-                lineNumbersDiv.style.transform = `translateY(-${container.scrollTop}px)`;
-            });
-        }
-
-        // ---- init ----
-        function init() {
-            makeEditorReadOnly(romanEditorDiv);
-            makeEditorReadOnly(hachukmaEditorDiv);
-            renderRomanDisplay();
-            renderHachukmaDisplay();
-            renderOutput();
-            const romanContainer = romanEditorDiv.closest('.code-container');
-            const hachContainer = hachukmaEditorDiv.closest('.code-container');
-            if (romanContainer) attachContainerScrollSync(romanContainer, romanLineNumbersDiv);
-            if (hachContainer) attachContainerScrollSync(hachContainer, hachukmaLineNumbersDiv);
-            setTimeout(() => {
-                if (romanContainer) romanLineNumbersDiv.style.transform = `translateY(-${romanContainer.scrollTop}px)`;
-                if (hachContainer) hachukmaLineNumbersDiv.style.transform = `translateY(-${hachContainer.scrollTop}px)`;
-            }, 20);
-        }
-        init();
-
-   
-    </script>
 </body>
-</html> 
+</html>
