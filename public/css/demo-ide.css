@@ -1,11 +1,29 @@
 
 @font-face {
    
-            font-family: "HachukmaScript";
-            src: url("../../Font/hachukma.woff") format("woff");
-            font-display: swap;
+    font-family: "HachukmaScript";
+    src: url("../../Font/hachukma.woff") format("woff");
+    font-display: swap;
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: block;
         
 }
+.pua {
+    font-family: "HachukmaScript", sans-serif !important;
+}
+.pua {
+    font-family: "HachukmaScript", sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.15;
+    color: var(--primary);
+    font-weight: 600;
+    display: inline-block;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
 
 :root {
     --primary: #297c7c;
