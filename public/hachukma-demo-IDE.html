@@ -63,6 +63,14 @@ Everything shown here runs only on the author's own machine using VS Code, g++, 
                 no release</strong> — this remains a local concept test.
             </p>
 
+
+           <p>
+               <strong>Hachukma PUA Keyboard Tool:</strong>
+               A C++ Windows utility that automatically converts
+               standard keyboard input into Hachukma PUA characters
+               while typing, with hotkey controls such as F8 ON/OFF
+               and double-tap P for the high-tone mark.
+           </p>
         </div>
 
         <!-- FULL-WIDTH IMAGE -->
@@ -97,122 +105,26 @@ Everything shown here runs only on the author's own machine using VS Code, g++, 
 
     </section>
 
-    <!-- BUILD (LOCAL ONLY) -->
 
-    <section class="card">
-        <h2>Build &amp; Run — local testing only</h2>
+  <section class="card">
+    <h2>Build &amp; Run — Local Testing Only</h2>
 
-        <p style="font-size:.82rem;color:var(--muted);margin:0;">
-            The compiler is <strong>raiba</strong> (<code>raiba.cpp</code> → <code>raiba.exe</code>).
-            These commands were run locally in the VS Code terminal; the compiler file is not
-            publicly available.
-        </p>
+    <p style="font-size:.82rem;color:var(--muted);margin:0;">
+        The compiler is <strong>raiba</strong>
+        (<code>raiba.cpp</code> → <code>raiba.exe</code>).
+        It converts KPL source code into C++17 before compilation
+        and execution. These commands were tested locally in VS Code.
+    </p>
 
-<pre>g++ -std=c++17 raiba.cpp -o raiba.exe
+       <pre>g++ -std=c++17 raiba.cpp -o raiba.exe
 
-.\raiba.exe test.kpl</pre>
-    </section>
+        .\raiba.exe test.kpl</pre>
 
-    <!-- LOCAL BENCHMARK -->
-<!-- 
-    <section class="card">
-        <h2>Local Benchmark — raiba.exe</h2>
-
-        <p style="font-size:.82rem;color:var(--muted);margin:0;">
-            Timing was measured locally in PowerShell with <code>Measure-Command</code>.
-            <strong>raiba</strong> transpiles Kokborok PUA source code to C++17, then
-            compiles and executes the resulting native binary. The command used was:
-        </p>
-
-<pre>Measure-Command { .\raiba.exe test.kpl | Out-Host }</pre>
-
-        <div class="bench-grid">
-            <div class="bench-box">
-                <div class="bench-value">~0.14 s</div>
-                <div class="bench-label">Cached runs (≈145 ms)</div>
-            </div>
-            <div class="bench-box">
-                <div class="bench-value">~1.15 s</div>
-                <div class="bench-label">Initial compilation</div>
-            </div>
-        </div>
-
-        <p class="bench-note" style="font-size:.78rem;color:var(--muted);margin:10px 0 0;">
-            Measured on the author's own machine only — this is a local observation,
-            <strong>not an official benchmark</strong>. Cached runs reuse the already-built
-            binary, so they are faster than the very first compile.
-        </p>
-    </section>
-
-
-    <section class="card">
-        <h2>Typing PUA — Hk-auto-hot-keys.exe (local tool)</h2>
-
-        <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;">
-            <strong>Hk-auto-hot-keys.exe</strong> is a small local Windows console tool that
-            converts ordinary key presses into Hachukma PUA characters in any application.
-            It installs a low-level keyboard hook (<code>WH_KEYBOARD_LL</code>), so you run it
-            once, keep it open, and simply type as usual.
-        </p>
-
-        <div class="info-banner" style="margin-bottom:12px;">
-            <strong>⚠ LOCAL ONLY.</strong> The tool and the Hachukma TTF are not distributed.
-            PUA characters only display correctly where the Hachukma font is installed —
-            everywhere else they appear as empty boxes (tofu).
-        </div>
-
-        <h3 style="font-size:.86rem;color:var(--primary-dark);margin:0 0 6px;">How to use it</h3>
-
-        <ol class="steps">
-            <li>Open <strong>PowerShell</strong> (or Command Prompt) in the folder that contains <code>Hk-auto-hot-keys.exe</code>.</li>
-            <li>Type <code>.\Hk-auto-hot-keys.exe</code> and press Enter. (In Command Prompt, type <code>Hk-auto-hot-keys.exe</code> without the <code>.\</code>.)</li>
-            <li>Keep that console window open — it prints <code>[KPL PUA Keyboard: ON ]</code>.</li>
-            <li>Click into any text editor (VS Code, Notepad, browser) and type normally. Keys <code>a</code>–<code>z</code> and <code>0</code>–<code>9</code> now come out as Hachukma PUA glyphs.</li>
-            <li>Press <code>F8</code> at any time to toggle PUA typing <strong>ON / OFF</strong> (OFF restores normal typing).</li>
-            <li>Double-tap <code>P</code> quickly (within 350 ms) to insert the high-tone mark <code>U+E024</code> instead of a <code>p</code>.</li>
-            <li>Close the console window (or press <code>Ctrl+C</code> in it) to stop the tool and release the keyboard hook.</li>
-        </ol>
-
-        <h3 style="font-size:.86rem;color:var(--primary-dark);margin:14px 0 6px;">What each key produces</h3>
-
-        <table class="key-table">
-            <thead>
-                <tr>
-                    <th>You type</th>
-                    <th>Output</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>a – z</td>
-                    <td><code>U+E00A – U+E023</code> (Hachukma letters)</td>
-                </tr>
-                <tr>
-                    <td>0 – 9</td>
-                    <td><code>U+E000 – U+E009</code> (Hachukma digits)</td>
-                </tr>
-                <tr>
-                    <td>Space</td>
-                    <td><code>U+2002</code> (En Space)</td>
-                </tr>
-                <tr>
-                    <td>` (backtick)</td>
-                    <td><code>U+E024</code> — high-tone mark (backup key)</td>
-                </tr>
-                <tr>
-                    <td>p p (double-tap ≤ 350 ms)</td>
-                    <td><code>U+E024</code> — high-tone mark</td>
-                </tr>
-                <tr>
-                    <td>F8</td>
-                    <td>Toggle PUA typing ON / OFF</td>
-                </tr>
-            </tbody>
-        </table> -->
-
-        
-    </section>
-
+    <p style="font-size:.78rem;color:var(--muted);">
+       Execution time: ~1.15 s (first run) · ~0.14 s (subsequent runs),
+       measured locally using PowerShell.
+    </p>
+   </section>
 </div>
 
 <footer>
