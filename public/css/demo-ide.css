@@ -5,7 +5,7 @@
 }
 
 .pua {
-    font-family: "HachukmaScript", sans-serif;
+    font-family: "HachukmaScript", sans-serif !important;
     font-size: 1.05rem;
     line-height: 1.15;
     color: var(--primary);
