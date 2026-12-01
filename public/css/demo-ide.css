@@ -1,17 +1,9 @@
-
 @font-face {
-   
     font-family: "HachukmaScript";
     src: url("../../Font/hachukma.woff") format("woff");
     font-display: swap;
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: block;
-        
 }
-.pua {
-    font-family: "HachukmaScript", sans-serif !important;
-}
+
 .pua {
     font-family: "HachukmaScript", sans-serif;
     font-size: 1.05rem;
@@ -23,6 +15,7 @@
     word-break: break-word;
     overflow-wrap: anywhere;
 }
+
 
 
 :root {
@@ -80,7 +73,7 @@ header h1 {
     line-height: 1.25;
 }
 
-header h1 span { color: #ffe1cc; }
+header h1 span { color:  #ffe1cc; }
 
 header p {
     margin: 4px 0 0;
@@ -356,6 +349,96 @@ pre {
     margin: 6px 0 0;
 }
 
+/* ---------- BENCHMARK ---------- */
+
+.bench-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.bench-box {
+    background: var(--primary-light);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+    padding: 12px 14px;
+    text-align: center;
+}
+
+.bench-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1.2;
+}
+
+.bench-label {
+    font-size: .72rem;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+/* ---------- KEYBOARD TOOL ---------- */
+
+.steps {
+    margin: 0 0 12px;
+    padding-left: 1.3rem;
+    font-size: .82rem;
+    line-height: 1.7;
+}
+
+.steps li { margin-bottom: 5px; }
+.steps li:last-child { margin-bottom: 0; }
+
+.steps code,
+.key-table code,
+.bench-note code {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: .05rem .35rem;
+    border-radius: 3px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.key-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.key-table th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 7px 11px;
+    font-size: 11px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+.key-table td {
+    padding: 7px 11px;
+    border-top: 1px solid #e4eeee;
+    vertical-align: top;
+    line-height: 1.4;
+}
+
+.key-table tbody tr:nth-child(even) td { background: #f7fcfc; }
+
+.key-table td:first-child {
+    width: 34%;
+    font-family: Consolas, Monaco, monospace;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
 /* ---------- FOOTER ---------- */
 
 footer {
@@ -382,6 +465,11 @@ footer {
     header h1 { font-size: 1.15rem; }
     header p { font-size: .7rem; }
     .group td { padding: 6px 8px; }
+}
+
+@media (max-width: 480px) {
+    .bench-grid { grid-template-columns: 1fr; }
+    .key-table td:first-child { width: 42%; }
 }
 
 @media (max-width: 420px) {
