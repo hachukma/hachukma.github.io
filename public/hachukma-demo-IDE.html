@@ -4,10 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Future Kokborok Programming Language (.kpl) — Local Concept Test</title>
-
-  <link rel="stylesheet" href="../public/css/demo-ide.css">
+<link rel="stylesheet" href="../public/css/demo-ide.css">
 </head>
-
 <body>
 
 <header>
@@ -16,7 +14,6 @@
         <p>Concept test · local VS Code project · not released, not downloadable</p>
     </div>
     <a class="home-btn" href="./script">Back</a>
-    <!-- <a class="home-btn" href="script.html">Back</a> -->
 </header>
 
 <div class="container">
@@ -116,90 +113,324 @@ Everything shown here runs only on the author's own machine using VS Code, g++, 
 .\raiba.exe test.kpl</pre>
     </section>
 
+    <!-- LOCAL BENCHMARK -->
+
+    <section class="card">
+        <h2>Local Benchmark — raiba.exe</h2>
+
+        <p style="font-size:.82rem;color:var(--muted);margin:0;">
+            Timing was measured locally in PowerShell with <code>Measure-Command</code>.
+            <strong>raiba</strong> transpiles Kokborok PUA source code to C++17, then
+            compiles and executes the resulting native binary. The command used was:
+        </p>
+
+<pre>Measure-Command { .\raiba.exe test.kpl | Out-Host }</pre>
+
+        <div class="bench-grid">
+            <div class="bench-box">
+                <div class="bench-value">~0.14 s</div>
+                <div class="bench-label">Cached runs (≈145 ms)</div>
+            </div>
+            <div class="bench-box">
+                <div class="bench-value">~1.15 s</div>
+                <div class="bench-label">Initial compilation</div>
+            </div>
+        </div>
+
+        <p class="bench-note" style="font-size:.78rem;color:var(--muted);margin:10px 0 0;">
+            Measured on the author's own machine only — this is a local observation,
+            <strong>not an official benchmark</strong>. Cached runs reuse the already-built
+            binary, so they are faster than the very first compile.
+        </p>
+    </section>
+
+    <!-- KEYBOARD TOOL (TYPING PUA) -->
+
+    <section class="card">
+        <h2>Typing PUA — Hk-auto-hot-keys.exe (local tool)</h2>
+
+        <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;">
+            <strong>Hk-auto-hot-keys.exe</strong> is a small local Windows console tool that
+            converts ordinary key presses into Hachukma PUA characters in any application.
+            It installs a low-level keyboard hook (<code>WH_KEYBOARD_LL</code>), so you run it
+            once, keep it open, and simply type as usual.
+        </p>
+
+        <div class="info-banner" style="margin-bottom:12px;">
+            <strong>⚠ LOCAL ONLY.</strong> The tool and the Hachukma TTF are not distributed.
+            PUA characters only display correctly where the Hachukma font is installed —
+            everywhere else they appear as empty boxes (tofu).
+        </div>
+
+        <h3 style="font-size:.86rem;color:var(--primary-dark);margin:0 0 6px;">How to use it</h3>
+
+        <ol class="steps">
+            <li>Open <strong>PowerShell</strong> (or Command Prompt) in the folder that contains <code>Hk-auto-hot-keys.exe</code>.</li>
+            <li>Type <code>.\Hk-auto-hot-keys.exe</code> and press Enter. (In Command Prompt, type <code>Hk-auto-hot-keys.exe</code> without the <code>.\</code>.)</li>
+            <li>Keep that console window open — it prints <code>[KPL PUA Keyboard: ON ]</code>.</li>
+            <li>Click into any text editor (VS Code, Notepad, browser) and type normally. Keys <code>a</code>–<code>z</code> and <code>0</code>–<code>9</code> now come out as Hachukma PUA glyphs.</li>
+            <li>Press <code>F8</code> at any time to toggle PUA typing <strong>ON / OFF</strong> (OFF restores normal typing).</li>
+            <li>Double-tap <code>P</code> quickly (within 350 ms) to insert the high-tone mark <code>U+E024</code> instead of a <code>p</code>.</li>
+            <li>Close the console window (or press <code>Ctrl+C</code> in it) to stop the tool and release the keyboard hook.</li>
+        </ol>
+
+        <h3 style="font-size:.86rem;color:var(--primary-dark);margin:14px 0 6px;">What each key produces</h3>
+
+        <table class="key-table">
+            <thead>
+                <tr>
+                    <th>You type</th>
+                    <th>Output</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>a – z</td>
+                    <td><code>U+E00A – U+E023</code> (Hachukma letters)</td>
+                </tr>
+                <tr>
+                    <td>0 – 9</td>
+                    <td><code>U+E000 – U+E009</code> (Hachukma digits)</td>
+                </tr>
+                <tr>
+                    <td>Space</td>
+                    <td><code>U+2002</code> (En Space)</td>
+                </tr>
+                <tr>
+                    <td>` (backtick)</td>
+                    <td><code>U+E024</code> — high-tone mark (backup key)</td>
+                </tr>
+                <tr>
+                    <td>p p (double-tap ≤ 350 ms)</td>
+                    <td><code>U+E024</code> — high-tone mark</td>
+                </tr>
+                <tr>
+                    <td>F8</td>
+                    <td>Toggle PUA typing ON / OFF</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size:.78rem;color:var(--muted);margin:10px 0 0;">
+            <strong>Notes:</strong> <code>Ctrl</code>, <code>Alt</code> and <code>Win</code>
+            shortcuts pass through untouched, so system shortcuts keep working. The tool is
+            Windows-only and runs only on the author's machine.
+        </p>
+    </section>
+
 </div>
 
 <footer>
-    <strong>Future Kokborok Programming Language (.kpl)</strong><br>
-    Kokborok · Hachukma · Computer Programming
+    Future Kokborok Programming Language (.kpl) — local concept test, VS Code project<br>
+    Not released · Not downloadable · No public compiler · PUA only, not universal Unicode<br>
+    Compiler: <strong>raiba</strong> · 25 keywords, no library words
 </footer>
 
-
 <script>
-/* ROMAN → HACHUKMA PUA */
-function toPUA(word) {
-    let output = "";
-    for (const ch of word) {
-        if (ch >= "a" && ch <= "z") {
-            output += String.fromCodePoint(0xE00A + ch.charCodeAt(0) - 97);
+
+
+//  HACHUKMA PUA MAPPING
+// Original font codepoints preserved
+
+
+const PUA_MAP = {
+    "0": 0xE000,
+    "1": 0xE001,
+    "2": 0xE002,
+    "3": 0xE003,
+    "4": 0xE004,
+    "5": 0xE005,
+    "6": 0xE006,
+    "7": 0xE007,
+    "8": 0xE008,
+    "9": 0xE009,
+
+    "a": 0xE00A,
+    "b": 0xE00B,
+    "ch": 0xE00C,
+    "d": 0xE00D,
+    "e": 0xE00E,
+    "ph": 0xE00F,
+    "g": 0xE010,
+    "h": 0xE011,
+    "i": 0xE012,
+    "j": 0xE013,
+    "k": 0xE014,
+    "l": 0xE015,
+    "m": 0xE016,
+    "n": 0xE017,
+    "o": 0xE018,
+    "p": 0xE019,
+    "th": 0xE01A,
+    "r": 0xE01B,
+    "s": 0xE01C,
+    "t": 0xE01D,
+    "u": 0xE01E,
+    "kh": 0xE01F,
+    "w": 0xE020,
+    "ng": 0xE021,
+    "y": 0xE022,
+    "ə": 0xE023
+};
+
+/* HIGH TONE */
+
+const PUA_TONE = 0xE024;
+
+
+
+ //  ROMAN → HACHUKMA TOKENIZER
+ //  Longest match first
+
+
+function tokenizeHachukma(word) {
+
+    const tokens = [];
+
+    const specialLetters = [
+        "ng",
+        "ch",
+        "ph",
+        "th",
+        "kh"
+    ];
+
+    let i = 0;
+
+    while (i < word.length) {
+
+        const remaining = word.slice(i).toLowerCase();
+
+        const match = specialLetters.find(letter =>
+            remaining.startsWith(letter)
+        );
+
+        if (match) {
+
+            tokens.push(match);
+            i += match.length;
+
         } else {
-            output += ch;
+
+            tokens.push(word[i].toLowerCase());
+            i++;
         }
     }
+
+    return tokens;
+}
+
+
+
+//    ROMAN → HACHUKMA PUA
+
+
+function toPUA(word) {
+
+    let output = "";
+
+    for (const token of tokenizeHachukma(word)) {
+
+        if (PUA_MAP[token] !== undefined) {
+
+            output += String.fromCodePoint(
+                PUA_MAP[token]
+            );
+
+        } else {
+
+            output += token;
+        }
+    }
+
     return output;
 }
 
-/* code point preview for tooltips */
+
+
+//    PUA CODEPOINT PREVIEW
+
+
 function puaCodes(word) {
+
     const out = [];
-    for (const ch of word) {
-        if (ch >= "a" && ch <= "z") {
-            out.push("U+" + (0xE00A + ch.charCodeAt(0) - 97).toString(16).toUpperCase());
+
+    for (const token of tokenizeHachukma(word)) {
+
+        if (PUA_MAP[token] !== undefined) {
+
+            out.push(
+                "U+" +
+                PUA_MAP[token]
+                    .toString(16)
+                    .toUpperCase()
+                    .padStart(4, "0")
+            );
         }
     }
+
     return out.join(" ");
 }
 
-/* 35 SYNTAX KEYWORDS */
+
+//    33/35 KPL KEYWORD GROUPS
+
+
 const groups = [
+
     {
         title: "1. Program Structure & Functions (5)",
         items: [
             { romans: ["chengdi"], cpp: "int main()", meaning: "Start of program" },
             { romans: ["paidi"], cpp: "return 0;", meaning: "End of program" },
             { romans: ["samung"], cpp: "function", meaning: "Define a function" },
-            { romans: ["rwphidi"], cpp: "return", meaning: "Give back a value" },
+            { romans: ["rəphidi"], cpp: "return", meaning: "Give back a value" },
             { romans: ["tubudi"], cpp: "#include", meaning: "Import a library" }
         ]
     },
+
     {
         title: "2. Data Types & Variables (10)",
         items: [
             { romans: ["mung"], cpp: "(declaration)", meaning: "Declare a variable" },
-            { romans: ["kwrak"], cpp: "const", meaning: "Constant value" },
-            { romans: ["lekh"], cpp: "int", meaning: "Integer number" },
+            { romans: ["kərak"], cpp: "const", meaning: "Constant value" },
+            { romans: ["lekha"], cpp: "int", meaning: "Integer number" },
             { romans: ["bakhla"], cpp: "double / float", meaning: "Decimal number" },
             { romans: ["kothoma"], cpp: "std::string", meaning: "Text / string" },
             { romans: ["akhor"], cpp: "char", meaning: "Single character" },
-            { romans: ["gwnang"], cpp: "bool", meaning: "Boolean type" },
-            { romans: ["kwrwi"], cpp: "void / nullptr", meaning: "Nothing / empty" },
+            { romans: ["gənang"], cpp: "bool", meaning: "Boolean type" },
+            { romans: ["kərəi"], cpp: "void / nullptr", meaning: "Nothing / empty" },
             { romans: ["kubui"], cpp: "true", meaning: "Boolean true" },
             { romans: ["chaya"], cpp: "false", meaning: "Boolean false" }
         ]
     },
+
     {
         title: "3. Input & Output (3)",
         items: [
             { romans: ["sadi"], cpp: "std::cout <<", meaning: "Print output to screen" },
-            { romans: ["khwnadi"], cpp: "std::cin >>", meaning: "Read user input" },
-            { romans: ["kwtal"], cpp: "std::endl", meaning: "Insert new line" }
+            { romans: ["khənadi"], cpp: "std::cin >>", meaning: "Read user input" },
+            { romans: ["kətal"], cpp: "std::endl", meaning: "Insert new line" }
         ]
     },
+
     {
         title: "4. Control Flow & Loops (7)",
         items: [
-            { romans: ["wngkhe"], cpp: "if", meaning: "If condition" },
+            { romans: ["əngkhe"], cpp: "if", meaning: "If condition" },
             { romans: ["niyakhe"], cpp: "else if", meaning: "Else-if condition" },
-            { romans: ["wngyakhe"], cpp: "else", meaning: "Otherwise (else)" },
+            { romans: ["əngyakhe"], cpp: "else", meaning: "Otherwise (else)" },
             { romans: ["tongmani"], cpp: "while", meaning: "While loop" },
             { romans: ["phai"], cpp: "for", meaning: "For loop" },
-            { romans: ["swbai"], cpp: "break", meaning: "Exit the loop" },
+            { romans: ["səbai"], cpp: "break", meaning: "Exit the loop" },
             { romans: ["thangdi"], cpp: "continue", meaning: "Skip to next iteration" }
         ]
     },
+
     {
         title: "5. Operators & Logic (8)",
         items: [
-            { romans: ["wngkha"], cpp: "=", meaning: "Assign value" },
+            { romans: ["əngkha"], cpp: "=", meaning: "Assign value" },
             { romans: ["saman"], cpp: "==", meaning: "Equal to" },
             { romans: ["niya"], cpp: "!=", meaning: "Not equal to" },
             { romans: ["kotor"], cpp: ">", meaning: "Greater than" },
@@ -209,18 +440,25 @@ const groups = [
             { romans: ["ta"], cpp: "!", meaning: "Logical NOT" }
         ]
     },
+
     {
         title: "6. Data Structures & OOP (2)",
         items: [
-            { romans: ["bwrwi"], cpp: "std::vector", meaning: "Array / list" },
+            { romans: ["bərəi"], cpp: "std::vector", meaning: "Array / list" },
             { romans: ["bosong"], cpp: "class / struct", meaning: "Object class" }
         ]
     }
+
 ];
 
-/* RENDER: 2 BOXES PER ROW */
+
+
+//    RENDER KEYWORD GRID
+
 
 const grid = document.getElementById("kwGrid");
+
+grid.innerHTML = "";
 
 groups.forEach(group => {
 
@@ -229,6 +467,7 @@ groups.forEach(group => {
 
     const h3 = document.createElement("h3");
     h3.textContent = group.title;
+
     box.appendChild(h3);
 
     const table = document.createElement("table");
@@ -238,51 +477,110 @@ groups.forEach(group => {
 
         const tr = document.createElement("tr");
 
-        /* Roman + alternates */
+        /* ROMAN */
+
         const tdRoman = document.createElement("td");
+
         const primary = document.createElement("span");
         primary.textContent = item.romans[0];
+
         tdRoman.appendChild(primary);
 
         if (item.romans.length > 1) {
+
             const alt = document.createElement("span");
             alt.className = "roman-alt";
-            alt.textContent = "alt: " + item.romans.slice(1).join(" · ");
+            alt.textContent =
+                "alt: " + item.romans.slice(1).join(" · ");
+
             tdRoman.appendChild(alt);
         }
+
         tr.appendChild(tdRoman);
 
-        /* PUA glyph */
+
+        /* HACHUKMA PUA */
+
         const tdPua = document.createElement("td");
+
         const pua = document.createElement("span");
         pua.className = "pua";
         pua.textContent = toPUA(item.romans[0]);
+
         tdPua.appendChild(pua);
         tr.appendChild(tdPua);
 
-        /* C++ target */
+
+        /* C++ TARGET */
+
         const tdCpp = document.createElement("td");
         tdCpp.textContent = item.cpp;
+
         tr.appendChild(tdCpp);
 
-        /* Meaning */
+
+        /* MEANING */
+
         const tdMeaning = document.createElement("td");
         tdMeaning.textContent = item.meaning;
+
         tr.appendChild(tdMeaning);
 
-        tr.title = item.romans.join(" / ")
-                 + "\n→ " + item.cpp
-                 + "\nMeaning: " + item.meaning
-                 + "\nPUA: " + puaCodes(item.romans[0]);
+
+        /* TOOLTIP */
+
+        tr.title =
+            item.romans.join(" / ") +
+            "\n→ " + item.cpp +
+            "\nMeaning: " + item.meaning +
+            "\nPUA: " + puaCodes(item.romans[0]);
 
         tbody.appendChild(tr);
+
     });
 
     table.appendChild(tbody);
     box.appendChild(table);
     grid.appendChild(box);
-});
-</script>
 
+});
+
+
+
+//    TEST ALL SPECIAL LETTERS
+
+
+console.log("HACHUKMA PUA TEST");
+
+[
+    "ə",
+    "ng",
+    "ch",
+    "th",
+    "ph",
+    "kh",
+    "n",
+    "g",
+    "c",
+    "h",
+    "p",
+    "t",
+    "k",
+    "gənang",
+    "chengdi",
+    "khənadi"
+].forEach(word => {
+
+    console.log(
+        word,
+        "→",
+        toPUA(word),
+        "→",
+        puaCodes(word)
+    );
+
+});
+
+</script>
 </body>
 </html>
