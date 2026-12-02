@@ -1,1 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Kokborok Programming Language (.kpl) — Local Concept Test</title>
+<link rel="stylesheet" href="../public/css/demo-ide.css">
+</head>
+<body>
 
+<header>
+    <div class="header-inner">
+        <h1>Future Kokborok <span>Programming Language (.kpl)</span></h1>
+        <p>Concept test · local VS Code project · not released, not downloadable</p>
+    </div>
+    <a class="home-btn" href="./script">Back</a>
+</header>
+
+<div class="container">
+
+    <!-- STATUS BANNER -->
+
+    <div class="status-banner">
+STATUS: EXPERIMENTAL CONCEPT — LOCAL TEST ONLY.
+
+This page presents a concept for a Kokborok-based programming language (.kpl) and documents a small local experiment using a C++ compiler. It demonstrates how Kokborok-based keywords, syntax, and basic programming constructs can be explored in a programming environment. This is not a full-scale programming language or a complete development environment.
+
+Everything shown here runs only on the author's own machine using VS Code, g++, and a locally installed Hachukma TTF font. There is no public compiler, downloadable package, installer, repository, or official release.
+    </div>
+
+    <!-- INFO BANNER: PUA + ENCODING (single source of truth) -->
+
+    <div class="info-banner">
+        <strong>⚠ NOT UNIVERSAL UNICODE — PUA ONLY.</strong>
+        Hachukma uses the <strong>Private Use Area (PUA)</strong>, not standard Unicode:
+        digits <code>0–9</code> → <code>U+E000–U+E009</code>,
+        letters <code>a–z</code> → <code>U+E00A–U+E023</code>,
+        high-tone diacritic → <code>U+E024</code> (<code>_tone</code>).
+        PUA is reserved for custom fonts and is not guaranteed to display on other devices —
+        without the local Hachukma TTF installed, the browser shows empty boxes (tofu).
+        
+    </div>
+
+    <!-- OVERVIEW + FULL-WIDTH IMAGE -->
+
+    <section class="card">
+
+        <div class="overview-text">
+
+            <p>
+                <strong>Hachukma</strong> is a phonemic alphabetic writing system built on the
+                <strong>acrophonic principle</strong> — each symbol carries the initial sound of a
+                meaningful object or word. A limited, systematic set of letters makes it easier to
+                learn, remember, write and expand, and could eventually suit keyboards, fonts,
+                typing systems and Kokborok-based programming syntax.
+            </p>
+
+            <p>
+                <strong>Current scope:</strong> a single C++ file
+                (<code>raiba.cpp</code>, the compiler), one sample file (<code>test.kpl</code>),
+                and a custom TTF font installed locally. These were run in a terminal inside
+                VS Code. There is <strong>no installer, no download link, no repository and
+                no release</strong> — this remains a local concept test.
+            </p>
+
+
+           <p>
+               <strong>Hachukma PUA Keyboard Tool:</strong>
+               A C++ Windows utility that automatically converts
+               standard keyboard input into Hachukma PUA characters
+               while typing, with hotkey controls such as F8 ON/OFF
+               and double-tap P for the high-tone mark.
+           </p>
+        </div>
+
+        <!-- FULL-WIDTH IMAGE -->
+
+        <div class="image-box">
+            <img src="../image/test-kpl.png"
+                 alt="Local test: Kokborok PUA program compiled and run in VS Code terminal">
+            <div class="image-caption">
+                Local test only — <code>test.kpl</code> compiled with <code>raiba.cpp</code>
+                and run in the VS Code terminal. PUA glyphs render only with the local Hachukma TTF.
+            </div>
+        </div>
+
+    </section>
+
+    <!-- 25 KEYWORDS — 2 BOXES PER ROW -->
+
+    <section class="card">
+
+        <div class="section-head">
+            <h2>33 Core Language Keywords</h2>
+            <span class="hint">Hover any row for the full translation</span>
+        </div>
+
+        <p class="section-note">
+           The 33 keywords below represent the complete keyword set used in the current experiment. 
+           They cover program structure, input/output, data types, booleans, control flow, and functions / 
+           logic. No KPL library system or library keywords are implemented in this experiment.
+        </p>
+
+        <div id="kwGrid" class="kw-grid"></div>
+
+    </section>
+
+
+  <section class="card">
+    <h2>Build &amp; Run — Local Testing Only</h2>
+
+    <p style="font-size:.82rem;color:var(--muted);margin:0;">
+        The compiler is <strong>raiba</strong>
+        (<code>raiba.cpp</code> → <code>raiba.exe</code>).
+        It converts KPL source code into C++17 before compilation
+        and execution. These commands were tested locally in VS Code.
+    </p>
+
+       <pre>g++ -std=c++17 raiba.cpp -o raiba.exe
+
+        .\raiba.exe test.kpl</pre>
+
+    <p style="font-size:.78rem;color:var(--muted);">
+       Execution time: ~1.15 s (first run) · ~0.14 s (subsequent runs),
+       measured locally using PowerShell.
+    </p>
+   </section>
+</div>
+
+<footer>
+    Future Kokborok Programming Language (.kpl) — local concept test, VS Code project<br>
+    Not released · Not downloadable · No public compiler · PUA only, not universal Unicode<br>
+    Compiler: <strong>raiba</strong> · 25 keywords, no library words
+</footer>
+
+<script>
+
+
+//  HACHUKMA PUA MAPPING
+// Original font codepoints preserved
+
+
+const PUA_MAP = {
+    "0": 0xE000,
+    "1": 0xE001,
+    "2": 0xE002,
+    "3": 0xE003,
+    "4": 0xE004,
+    "5": 0xE005,
+    "6": 0xE006,
+    "7": 0xE007,
+    "8": 0xE008,
+    "9": 0xE009,
+
+    "a": 0xE00A,
+    "b": 0xE00B,
+    "ch": 0xE00C,
+    "d": 0xE00D,
+    "e": 0xE00E,
+    "ph": 0xE00F,
+    "g": 0xE010,
+    "h": 0xE011,
+    "i": 0xE012,
+    "j": 0xE013,
+    "k": 0xE014,
+    "l": 0xE015,
+    "m": 0xE016,
+    "n": 0xE017,
+    "o": 0xE018,
+    "p": 0xE019,
+    "th": 0xE01A,
+    "r": 0xE01B,
+    "s": 0xE01C,
+    "t": 0xE01D,
+    "u": 0xE01E,
+    "kh": 0xE01F,
+    "w": 0xE020,
+    "ng": 0xE021,
+    "y": 0xE022,
+    "ə": 0xE023
+};
+
+/* HIGH TONE */
+
+const PUA_TONE = 0xE024;
+
+
+
+ //  ROMAN → HACHUKMA TOKENIZER
+ //  Longest match first
+
+
+function tokenizeHachukma(word) {
+
+    const tokens = [];
+
+    const specialLetters = [
+        "ng",
+        "ch",
+        "ph",
+        "th",
+        "kh"
+    ];
+
+    let i = 0;
+
+    while (i < word.length) {
+
+        const remaining = word.slice(i).toLowerCase();
+
+        const match = specialLetters.find(letter =>
+            remaining.startsWith(letter)
+        );
+
+        if (match) {
+
+            tokens.push(match);
+            i += match.length;
+
+        } else {
+
+            tokens.push(word[i].toLowerCase());
+            i++;
+        }
+    }
+
+    return tokens;
+}
+
+
+
+//    ROMAN → HACHUKMA PUA
+
+
+function toPUA(word) {
+
+    let output = "";
+
+    for (const token of tokenizeHachukma(word)) {
+
+        if (PUA_MAP[token] !== undefined) {
+
+            output += String.fromCodePoint(
+                PUA_MAP[token]
+            );
+
+        } else {
+
+            output += token;
+        }
+    }
+
+    return output;
+}
+
+
+
+//    PUA CODEPOINT PREVIEW
+
+
+function puaCodes(word) {
+
+    const out = [];
+
+    for (const token of tokenizeHachukma(word)) {
+
+        if (PUA_MAP[token] !== undefined) {
+
+            out.push(
+                "U+" +
+                PUA_MAP[token]
+                    .toString(16)
+                    .toUpperCase()
+                    .padStart(4, "0")
+            );
+        }
+    }
+
+    return out.join(" ");
+}
+
+
+//    33/35 KPL KEYWORD GROUPS
+
+
+const groups = [
+
+    {
+        title: "1. Program Structure & Functions (5)",
+        items: [
+            { romans: ["chengdi"], cpp: "int main()", meaning: "Start of program" },
+            { romans: ["paidi"], cpp: "return 0;", meaning: "End of program" },
+            { romans: ["samung"], cpp: "function", meaning: "Define a function" },
+            { romans: ["rəphidi"], cpp: "return", meaning: "Give back a value" },
+            { romans: ["tubudi"], cpp: "#include", meaning: "Import a library" }
+        ]
+    },
+
+    {
+        title: "2. Data Types & Variables (10)",
+        items: [
+            { romans: ["mung"], cpp: "(declaration)", meaning: "Declare a variable" },
+            { romans: ["kərak"], cpp: "const", meaning: "Constant value" },
+            { romans: ["lekha"], cpp: "int", meaning: "Integer number" },
+            { romans: ["bakhla"], cpp: "double / float", meaning: "Decimal number" },
+            { romans: ["kothoma"], cpp: "std::string", meaning: "Text / string" },
+            { romans: ["akhor"], cpp: "char", meaning: "Single character" },
+            { romans: ["gənang"], cpp: "bool", meaning: "Boolean type" },
+            { romans: ["kərəi"], cpp: "void / nullptr", meaning: "Nothing / empty" },
+            { romans: ["kubui"], cpp: "true", meaning: "Boolean true" },
+            { romans: ["chaya"], cpp: "false", meaning: "Boolean false" }
+        ]
+    },
+
+    {
+        title: "3. Input & Output (3)",
+        items: [
+            { romans: ["sadi"], cpp: "std::cout <<", meaning: "Print output to screen" },
+            { romans: ["khənadi"], cpp: "std::cin >>", meaning: "Read user input" },
+            { romans: ["kətal"], cpp: "std::endl", meaning: "Insert new line" }
+        ]
+    },
+
+    {
+        title: "4. Control Flow & Loops (7)",
+        items: [
+            { romans: ["əngkhe"], cpp: "if", meaning: "If condition" },
+            { romans: ["niyakhe"], cpp: "else if", meaning: "Else-if condition" },
+            { romans: ["əngyakhe"], cpp: "else", meaning: "Otherwise (else)" },
+            { romans: ["tongmani"], cpp: "while", meaning: "While loop" },
+            { romans: ["phai"], cpp: "for", meaning: "For loop" },
+            { romans: ["səbai"], cpp: "break", meaning: "Exit the loop" },
+            { romans: ["thangdi"], cpp: "continue", meaning: "Skip to next iteration" }
+        ]
+    },
+
+    {
+        title: "5. Operators & Logic (8)",
+        items: [
+            { romans: ["əngkha"], cpp: "=", meaning: "Assign value" },
+            { romans: ["saman"], cpp: "==", meaning: "Equal to" },
+            { romans: ["niya"], cpp: "!=", meaning: "Not equal to" },
+            { romans: ["kotor"], cpp: ">", meaning: "Greater than" },
+            { romans: ["kusu"], cpp: "<", meaning: "Less than" },
+            { romans: ["bai"], cpp: "&&", meaning: "Logical AND" },
+            { romans: ["ba"], cpp: "||", meaning: "Logical OR" },
+            { romans: ["ta"], cpp: "!", meaning: "Logical NOT" }
+        ]
+    },
+
+    {
+        title: "6. Data Structures & OOP (2)",
+        items: [
+            { romans: ["bərəi"], cpp: "std::vector", meaning: "Array / list" },
+            { romans: ["bosong"], cpp: "class / struct", meaning: "Object class" }
+        ]
+    }
+
+];
+
+
+
+//    RENDER KEYWORD GRID
+
+
+const grid = document.getElementById("kwGrid");
+
+grid.innerHTML = "";
+
+groups.forEach(group => {
+
+    const box = document.createElement("div");
+    box.className = "group";
+
+    const h3 = document.createElement("h3");
+    h3.textContent = group.title;
+
+    box.appendChild(h3);
+
+    const table = document.createElement("table");
+    const tbody = document.createElement("tbody");
+
+    group.items.forEach(item => {
+
+        const tr = document.createElement("tr");
+
+        /* ROMAN */
+
+        const tdRoman = document.createElement("td");
+
+        const primary = document.createElement("span");
+        primary.textContent = item.romans[0];
+
+        tdRoman.appendChild(primary);
+
+        if (item.romans.length > 1) {
+
+            const alt = document.createElement("span");
+            alt.className = "roman-alt";
+            alt.textContent =
+                "alt: " + item.romans.slice(1).join(" · ");
+
+            tdRoman.appendChild(alt);
+        }
+
+        tr.appendChild(tdRoman);
+
+
+        /* HACHUKMA PUA */
+
+        const tdPua = document.createElement("td");
+
+        const pua = document.createElement("span");
+        pua.className = "pua";
+        pua.textContent = toPUA(item.romans[0]);
+
+        tdPua.appendChild(pua);
+        tr.appendChild(tdPua);
+
+
+        /* C++ TARGET */
+
+        const tdCpp = document.createElement("td");
+        tdCpp.textContent = item.cpp;
+
+        tr.appendChild(tdCpp);
+
+
+        /* MEANING */
+
+        const tdMeaning = document.createElement("td");
+        tdMeaning.textContent = item.meaning;
+
+        tr.appendChild(tdMeaning);
+
+
+        /* TOOLTIP */
+
+        tr.title =
+            item.romans.join(" / ") +
+            "\n→ " + item.cpp +
+            "\nMeaning: " + item.meaning +
+            "\nPUA: " + puaCodes(item.romans[0]);
+
+        tbody.appendChild(tr);
+
+    });
+
+    table.appendChild(tbody);
+    box.appendChild(table);
+    grid.appendChild(box);
+
+});
+
+
+
+//    TEST ALL SPECIAL LETTERS
+
+
+console.log("HACHUKMA PUA TEST");
+
+[
+    "ə",
+    "ng",
+    "ch",
+    "th",
+    "ph",
+    "kh",
+    "n",
+    "g",
+    "c",
+    "h",
+    "p",
+    "t",
+    "k",
+    "gənang",
+    "chengdi",
+    "khənadi"
+].forEach(word => {
+
+    console.log(
+        word,
+        "→",
+        toPUA(word),
+        "→",
+        puaCodes(word)
+    );
+
+});
+
+</script>
+</body>
+</html>
