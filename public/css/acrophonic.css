@@ -25,88 +25,33 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 1.25rem;
             padding: 0 3rem;
             box-shadow: 0 2px 16px rgba(41, 124, 124, 0.25);
+        }
+
+        .navbar-title {
+            color: #ffffff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
         }
 
         .navbar-brand {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            justify-content: center;
+            min-width: 72px;
+            padding: 0.45rem 0.9rem;
             font-weight: 600;
-            font-size: 1.15rem;
+            font-size: 0.95rem;
             color: #ffffff;
             text-decoration: none;
             letter-spacing: 0.01em;
+            border-radius: 6px;
         }
 
-        .navbar-brand .brand-glyph {
-            font-family: "NewScript", sans-serif;
-            font-size: 1.8rem;
-            color: #f5d742;
-            line-height: 1;
-        }
-
-        .navbar-links {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            list-style: none;
-        }
-
-        .navbar-links li a {
-            padding: 0.4rem 1.1rem;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.85);
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 4px;
-            text-decoration: none;
-            border: 1px solid transparent;
-            transition: all 0.2s ease;
-        }
-
-        .navbar-links li a:hover,
-        .navbar-links li a.active {
-            background: rgba(255, 255, 255, 0.18);
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.15);
-        }
-
-        .navbar-links li a.active {
-            background: rgba(255, 255, 255, 0.22);
-            border-color: #f5d742;
-        }
-
-        .navbar-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            padding: 6px 4px;
-        }
-
-        .navbar-toggle span {
-            display: block;
-            width: 26px;
-            height: 2.5px;
-            background: #ffffff;
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-
-        .navbar-toggle.open span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-        .navbar-toggle.open span:nth-child(2) {
-            opacity: 0;
-            transform: scaleX(0);
-        }
-        .navbar-toggle.open span:nth-child(3) {
-            transform: rotate(-45deg) translate(6px, -6px);
-        }
 
         .container {
             max-width: 1200px;
@@ -350,6 +295,7 @@
         @media (max-width: 768px) {
             body { padding-top: 60px; }
             .navbar { height: 60px; padding: 0 1.2rem; }
+            .navbar-title { font-size: 1rem; }
             .navbar-brand { font-size: 1rem; }
             .navbar-brand .brand-glyph { font-size: 1.5rem; }
             .navbar-links { gap: 0.3rem; }
@@ -373,7 +319,8 @@
         }
         @media (max-width: 600px) {
             body { padding-top: 56px; }
-            .navbar { height: 56px; padding: 0 0.9rem; }
+            .navbar { height: 56px; padding: 0 0.9rem; gap: 0.65rem; }
+            .navbar-title { font-size: 0.86rem; }
             .navbar-brand { font-size: 0.9rem; }
             .navbar-brand .brand-glyph { font-size: 1.3rem; }
             .navbar-toggle { display: flex; }
