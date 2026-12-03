@@ -14,23 +14,10 @@
 
 <body>
     <nav class="navbar" role="navigation">
+        <span class="navbar-title">Acrophonic Principle</span>
         <a href="../index.html" class="navbar-brand">
             <span>Back</span>
         </a>
-
-        <button class="navbar-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-        <ul class="navbar-links" id="navLinks" role="menubar">
-            <li role="none"><a href="#what-is-acrophony" role="menuitem" class="active">What Is Acrophony?</a></li>
-            <li role="none"><a href="#history" role="menuitem">History</a></li>
-            <li role="none"><a href="#scripts" role="menuitem">Scripts</a></li>
-            <li role="none"><a href="#how-it-works" role="menuitem">How It Works</a></li>
-            <li role="none"><a href="#hachukma" role="menuitem">Hachukma</a></li>
-        </ul>
     </nav>
 
    
@@ -263,85 +250,6 @@
 </main>
 
 
-    <script>
-        // ─── MOBILE NAV TOGGLE ───
-        (function() {
-            const toggle = document.getElementById('navToggle');
-            const links = document.getElementById('navLinks');
-
-            if (toggle && links) {
-                toggle.addEventListener('click', function() {
-                    const isOpen = links.classList.toggle('open');
-                    toggle.classList.toggle('open');
-                    toggle.setAttribute('aria-expanded', isOpen);
-                });
-
-                links.querySelectorAll('a').forEach(function(link) {
-                    link.addEventListener('click', function() {
-                        links.classList.remove('open');
-                        toggle.classList.remove('open');
-                        toggle.setAttribute('aria-expanded', 'false');
-                    });
-                });
-
-                document.addEventListener('click', function(e) {
-                    if (!toggle.contains(e.target) && !links.contains(e.target)) {
-                        links.classList.remove('open');
-                        toggle.classList.remove('open');
-                        toggle.setAttribute('aria-expanded', 'false');
-                    }
-                });
-            }
-        })();
-
-        // ─── SMOOTH SCROLL ───
-        (function() {
-            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-                anchor.addEventListener('click', function(e) {
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    const targetEl = document.querySelector(targetId);
-                    if (targetEl) {
-                        e.preventDefault();
-                        const offset = 80;
-                        const top = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
-                        window.scrollTo({ top: top, behavior: 'smooth' });
-                    }
-                });
-            });
-        })();
-
-        // ─── ACTIVE NAV LINK ───
-        (function() {
-            const sections = document.querySelectorAll('.section-head');
-            const navLinks = document.querySelectorAll('.navbar-links a');
-
-            if (!sections.length || !navLinks.length) return;
-
-            function updateActiveLink() {
-                let currentId = '';
-                const scrollPos = window.pageYOffset + 120;
-
-                sections.forEach(function(section) {
-                    const top = section.offsetTop;
-                    const height = section.offsetHeight;
-                    if (scrollPos >= top && scrollPos < top + height) {
-                        currentId = section.id;
-                    }
-                });
-
-                navLinks.forEach(function(link) {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === '#' + currentId) {
-                        link.classList.add('active');
-                    }
-                });
-            }
-
-            window.addEventListener('scroll', updateActiveLink);
-            window.addEventListener('load', updateActiveLink);
-        })();
-    </script>
 
 </body>
 </html>
