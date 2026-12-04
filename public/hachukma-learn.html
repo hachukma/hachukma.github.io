@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Learn Hachukma Script – Hard modes (font only, no English)</title>
+<title>Learn Hachukma Script – Letters Practice</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="../public/css/learn.css">
 </head>
@@ -13,310 +13,539 @@
   <div class="nav-container">
     <button class="back-btn" onclick="goHome()">Back</button>
     <h1>Learn Hachukma script</h1>
-    <div class="nav-info">Interactive Typing Practice</div>
+    <div class="nav-info">Interactive Learning Practice</div>
     <div class="nav-tabs">
-      <button class="nav-tab active" onclick="showSection('letters')">Letters</button>
-      <button class="nav-tab" onclick="showSection('numbers')">Numbers</button>
-  
+      <span class="nav-tab active">Letters</span>
+      <a class="nav-tab" href="numbers.html">Numbers</a>
     </div>
   </div>
 </div>
 
-<!-- LETTERS SECTION (normal, with English after slash) -->
+<!-- LETTERS SECTION -->
 <div id="lettersSection" class="section active">
   <div class="header">
     <div class="pageTitle">Learn and Remember Hachukma Letters</div>
-    <div class="subtitle">Choose the Hachukma character that completes each word. Repeated practice helps you recognize and remember the letters.</div>
+    <div class="subtitle">Build familiarity with Hachukma letters through guided practice, with each set helping you recognise and remember the characters.</div>
   </div>
-  <div style="max-width:1400px; margin:0 auto; padding:20px;">
-    <!-- all original letter boxes (with slash + English) -->
-    <div class="keyboardBox" data-correct="thəng"><div class="wordDisplay">th_ng/thəng</div><button class="key" onclick="checkKey(this, '\uE023')">&#xE023;</button><button class="key" onclick="checkKey(this, '\uE00A')">&#xE00A;</button><button class="key" onclick="checkKey(this, '\uE012')">&#xE012;</button><button class="key" onclick="checkKey(this, '\uE01C')">&#xE01C;</button><button class="key" onclick="checkKey(this, '\uE011')">&#xE011;</button></div>
-    <div class="keyboardBox" data-correct="chəng"><div class="wordDisplay">ch_ng/chəng</div><button class="key" onclick="checkKey(this, '\uE023')">&#xE023;</button><button class="key" onclick="checkKey(this, '\uE00C')">&#xE00C;</button><button class="key" onclick="checkKey(this, '\uE017')">&#xE017;</button><button class="key" onclick="checkKey(this, '\uE01D')">&#xE01D;</button><button class="key" onclick="checkKey(this, '\uE014')">&#xE014;</button></div>
-    <div class="keyboardBox" data-correct="norok"><div class="wordDisplay">n_r_k/norok</div><button class="key" onclick="checkKey(this, '\uE017')">&#xE017;</button><button class="key" onclick="checkKey(this, '\uE018')">&#xE018;</button><button class="key" onclick="checkKey(this, '\uE01B')">&#xE01B;</button><button class="key" onclick="checkKey(this, '\uE014')">&#xE014;</button></div>
-    <div class="keyboardBox" data-correct="berai"><div class="wordDisplay">b_rai/berai</div><button class="key" onclick="checkKey(this, '\uE01B')">&#xE00B;</button><button class="key" onclick="checkKey(this, '\uE01B')">&#xE01B;</button><button class="key" onclick="checkKey(this, '\uE00E')">&#xE00E;</button><button class="key" onclick="checkKey(this, '\uE012')">&#xE012;</button></div>
-    <div class="keyboardBox" data-correct="biyang"><div class="wordDisplay">biy_ng/biyang</div><button class="key" onclick="checkKey(this, '\uE00A')">&#xE00A;</button><button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button><button class="key" onclick="checkKey(this, '\uE012')">&#xE012;</button><button class="key" onclick="checkKey(this, '\uE011')">&#xE011;</button></div>
-    <div class="keyboardBox" data-correct="ayang"><div class="wordDisplay">a_ang/ayang</div><button class="key" onclick="checkKey(this, '\uE022')">&#xE022;</button><button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button><button class="key" onclick="checkKey(this, '\uE012')">&#xE012;</button><button class="key" onclick="checkKey(this, '\uE011')">&#xE011;</button></div>
-    <div class="keyboardBox" data-correct="ang"><div class="wordDisplay">a__/ang</div><button class="key" onclick="checkKey(this, '\uE021')">&#xE021;</button><button class="key" onclick="checkKey(this, '\uE00F')">&#xE00F;</button><button class="key" onclick="checkKey(this, '\uE018')">&#xE018;</button><button class="key" onclick="checkKey(this, '\uE015')">&#xE015;</button><button class="key" onclick="checkKey(this, '\uE01D')">&#xE01D;</button></div>
-    <div class="keyboardBox" data-correct="kheto"><div class="wordDisplay">__eto/kheto</div><button class="key" onclick="checkKey(this, '\uE01F')">&#xE01F;</button><button class="key" onclick="checkKey(this, '\uE01C')">&#xE01C;</button><button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button><button class="key" onclick="checkKey(this, '\uE014')">&#xE014;</button><button class="key" onclick="checkKey(this, '\uE011')">&#xE011;</button></div>
-    <div class="keyboardBox" data-correct="kəthar"><div class="wordDisplay">_əthar/kəthar</div><button class="key" onclick="checkKey(this, '\uE014')">&#xE014;</button><button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button><button class="key" onclick="checkKey(this, '\uE018')">&#xE018;</button><button class="key" onclick="checkKey(this, '\uE011')">&#xE011;</button></div>
-    <div class="keyboardBox" data-correct="mayung"><div class="wordDisplay">_ayung/mayung</div><button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button><button class="key" onclick="checkKey(this, '\uE014')">&#xE014;</button><button class="key" onclick="checkKey(this, '\uE00E')">&#xE00E;</button><button class="key" onclick="checkKey(this, '\uE01D')">&#xE01D;</button></div>
-    <div class="keyboardBox" data-correct="mokol"><div class="wordDisplay">mo_ol/mokol</div><button class="key" onclick="checkKey(this, '\uE014')">&#xE014;</button><button class="key" onclick="checkKey(this, '\uE01C')">&#xE01C;</button><button class="key" onclick="checkKey(this, '\uE00E')">&#xE00E;</button><button class="key" onclick="checkKey(this, '\uE018')">&#xE018;</button></div>
-    <div class="keyboardBox" data-correct="yak"><div class="wordDisplay">y_k/yak</div><button class="key" onclick="checkKey(this, '\uE00A')">&#xE00A;</button><button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button><button class="key" onclick="checkKey(this, '\uE018')">&#xE018;</button><button class="key" onclick="checkKey(this, '\uE00E')">&#xE00E;</button></div>
-    <div class="keyboardBox" data-correct="bokhorok"><div class="wordDisplay">bo_orok/bokhorok</div><button class="key" onclick="checkKey(this, '\uE01F')">&#xE01F;</button><button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button><button class="key" onclick="checkKey(this, '\uE00E')">&#xE00E;</button><button class="key" onclick="checkKey(this, '\uE018')">&#xE018;</button><button class="key" onclick="checkKey(this, '\uE015')">&#xE015;</button></div>
+
+  <div class="practice-grid">
+    <!-- original letter boxes (with .keys wrapper) -->
+    <div class="keyboardBox" data-correct="thəng">
+      <div class="wordDisplay">th_ng/thəng</div>
+      <div class="keys">
+        <button class="key" onclick="checkKey(this, '\uE023')">&#xE023;</button>
+        <button class="key" onclick="checkKey(this, '\uE00A')">&#xE00A;</button>
+        <button class="key" onclick="checkKey(this, '\uE012')">&#xE012;</button>
+        <button class="key" onclick="checkKey(this, '\uE01C')">&#xE01C;</button>
+        <button class="key" onclick="checkKey(this, '\uE011')">&#xE011;</button>
+      </div>
+    </div>
+    <div class="keyboardBox" data-correct="chəng">
+      <div class="wordDisplay">ch_ng/chəng</div>
+      <div class="keys">
+        <button class="key" onclick="checkKey(this, '\uE023')">&#xE023;</button>
+        <button class="key" onclick="checkKey(this, '\uE00C')">&#xE00C;</button>
+        <button class="key" onclick="checkKey(this, '\uE017')">&#xE017;</button>
+        <button class="key" onclick="checkKey(this, '\uE01D')">&#xE01D;</button>
+        <button class="key" onclick="checkKey(this, '\uE014')">&#xE014;</button>
+      </div>
+    </div>
+    <div class="keyboardBox" data-correct="norok">
+      <div class="wordDisplay">n_r_k/norok</div>
+      <div class="keys">
+        <button class="key" onclick="checkKey(this, '\uE017')">&#xE017;</button>
+        <button class="key" onclick="checkKey(this, '\uE018')">&#xE018;</button>
+        <button class="key" onclick="checkKey(this, '\uE01B')">&#xE01B;</button>
+        <button class="key" onclick="checkKey(this, '\uE014')">&#xE014;</button>
+      </div>
+    </div>
+    <div class="keyboardBox" data-correct="berai">
+      <div class="wordDisplay">b_rai/berai</div>
+      <div class="keys">
+        <button class="key" onclick="checkKey(this, '\uE00B')">&#xE00B;</button>
+        <button class="key" onclick="checkKey(this, '\uE01B')">&#xE01B;</button>
+        <button class="key" onclick="checkKey(this, '\uE00E')">&#xE00E;</button>
+        <button class="key" onclick="checkKey(this, '\uE012')">&#xE012;</button>
+      </div>
+    </div>
+    <div class="keyboardBox" data-correct="biyang">
+      <div class="wordDisplay">biy_ng/biyang</div>
+      <div class="keys">
+        <button class="key" onclick="checkKey(this, '\uE00A')">&#xE00A;</button>
+        <button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button>
+        <button class="key" onclick="checkKey(this, '\uE012')">&#xE012;</button>
+        <button class="key" onclick="checkKey(this, '\uE011')">&#xE011;</button>
+      </div>
+    </div>
+    <div class="keyboardBox" data-correct="ayang">
+      <div class="wordDisplay">a_ang/ayang</div>
+      <div class="keys">
+        <button class="key" onclick="checkKey(this, '\uE022')">&#xE022;</button>
+        <button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button>
+        <button class="key" onclick="checkKey(this, '\uE012')">&#xE012;</button>
+        <button class="key" onclick="checkKey(this, '\uE011')">&#xE011;</button>
+      </div>
+    </div>
+    <div class="keyboardBox" data-correct="ang">
+      <div class="wordDisplay">a__/ang</div>
+      <div class="keys">
+        <button class="key" onclick="checkKey(this, '\uE021')">&#xE021;</button>
+        <button class="key" onclick="checkKey(this, '\uE00F')">&#xE00F;</button>
+        <button class="key" onclick="checkKey(this, '\uE018')">&#xE018;</button>
+        <button class="key" onclick="checkKey(this, '\uE015')">&#xE015;</button>
+        <button class="key" onclick="checkKey(this, '\uE01D')">&#xE01D;</button>
+      </div>
+    </div>
+    <div class="keyboardBox" data-correct="kheto">
+      <div class="wordDisplay">__eto/kheto</div>
+      <div class="keys">
+        <button class="key" onclick="checkKey(this, '\uE01F')">&#xE01F;</button>
+        <button class="key" onclick="checkKey(this, '\uE01C')">&#xE01C;</button>
+        <button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button>
+        <button class="key" onclick="checkKey(this, '\uE014')">&#xE014;</button>
+        <button class="key" onclick="checkKey(this, '\uE011')">&#xE011;</button>
+      </div>
+    </div>
+    <div class="keyboardBox" data-correct="kəthar">
+      <div class="wordDisplay">_əthar/kəthar</div>
+      <div class="keys">
+        <button class="key" onclick="checkKey(this, '\uE014')">&#xE014;</button>
+        <button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button>
+        <button class="key" onclick="checkKey(this, '\uE018')">&#xE018;</button>
+        <button class="key" onclick="checkKey(this, '\uE011')">&#xE011;</button>
+      </div>
+    </div>
+    <div class="keyboardBox" data-correct="mayung">
+      <div class="wordDisplay">_ayung/mayung</div>
+      <div class="keys">
+        <button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button>
+        <button class="key" onclick="checkKey(this, '\uE014')">&#xE014;</button>
+        <button class="key" onclick="checkKey(this, '\uE00E')">&#xE00E;</button>
+        <button class="key" onclick="checkKey(this, '\uE01D')">&#xE01D;</button>
+      </div>
+    </div>
+    <div class="keyboardBox" data-correct="mokol">
+      <div class="wordDisplay">mo_ol/mokol</div>
+      <div class="keys">
+        <button class="key" onclick="checkKey(this, '\uE014')">&#xE014;</button>
+        <button class="key" onclick="checkKey(this, '\uE01C')">&#xE01C;</button>
+        <button class="key" onclick="checkKey(this, '\uE00E')">&#xE00E;</button>
+        <button class="key" onclick="checkKey(this, '\uE018')">&#xE018;</button>
+      </div>
+    </div>
+    <div class="keyboardBox" data-correct="yak">
+      <div class="wordDisplay">y_k/yak</div>
+      <div class="keys">
+        <button class="key" onclick="checkKey(this, '\uE00A')">&#xE00A;</button>
+        <button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button>
+        <button class="key" onclick="checkKey(this, '\uE018')">&#xE018;</button>
+        <button class="key" onclick="checkKey(this, '\uE00E')">&#xE00E;</button>
+      </div>
+    </div>
+    <div class="keyboardBox" data-correct="bokhorok">
+      <div class="wordDisplay">bo_orok/bokhorok</div>
+      <div class="keys">
+        <button class="key" onclick="checkKey(this, '\uE01F')">&#xE01F;</button>
+        <button class="key" onclick="checkKey(this, '\uE016')">&#xE016;</button>
+        <button class="key" onclick="checkKey(this, '\uE00E')">&#xE00E;</button>
+        <button class="key" onclick="checkKey(this, '\uE018')">&#xE018;</button>
+        <button class="key" onclick="checkKey(this, '\uE015')">&#xE015;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagination-controls">
+    <span class="page-status" id="lettersPageStatus" aria-live="polite"></span>
   </div>
 </div>
-
-<!-- NUMBERS NORMAL SECTION (with slash + English) -->
-<div id="numbersSection" class="section">
-  <div class="header">
-    <div class="pageTitle">Hachukma Numbers Practice </span></div>
-    <div class="subtitle">Complete the number sequences – wrong answers lock the box</div>
-  </div>
-  <div style="max-width:1400px; margin:0 auto; padding:20px;">
-    <!-- all original number boxes (with slash + English) -->
-    <div class="keyboardBox" data-correct="50"><div class="wordDisplay">5_/50</div><button class="key" onclick="checkNumberKey(this, '\uE000')">&#xE000;</button><button class="key" onclick="checkNumberKey(this, '\uE005')">&#xE005;</button><button class="key" onclick="checkNumberKey(this, '\uE001')">&#xE001;</button><button class="key" onclick="checkNumberKey(this, '\uE009')">&#xE009;</button></div>
-    <div class="keyboardBox" data-correct="76"><div class="wordDisplay">7_/76</div><button class="key" onclick="checkNumberKey(this, '\uE006')">&#xE006;</button><button class="key" onclick="checkNumberKey(this, '\uE007')">&#xE007;</button><button class="key" onclick="checkNumberKey(this, '\uE008')">&#xE008;</button><button class="key" onclick="checkNumberKey(this, '\uE003')">&#xE003;</button></div>
-    <div class="keyboardBox" data-correct="34"><div class="wordDisplay">3_/34</div><button class="key" onclick="checkNumberKey(this, '\uE004')">&#xE004;</button><button class="key" onclick="checkNumberKey(this, '\uE003')">&#xE003;</button><button class="key" onclick="checkNumberKey(this, '\uE002')">&#xE002;</button><button class="key" onclick="checkNumberKey(this, '\uE001')">&#xE001;</button></div>
-    <div class="keyboardBox" data-correct="89"><div class="wordDisplay">8_/89</div><button class="key" onclick="checkNumberKey(this, '\uE009')">&#xE009;</button><button class="key" onclick="checkNumberKey(this, '\uE008')">&#xE008;</button><button class="key" onclick="checkNumberKey(this, '\uE007')">&#xE007;</button><button class="key" onclick="checkNumberKey(this, '\uE006')">&#xE006;</button></div>
-    <div class="keyboardBox" data-correct="12"><div class="wordDisplay">1_/12</div><button class="key" onclick="checkNumberKey(this, '\uE002')">&#xE002;</button><button class="key" onclick="checkNumberKey(this, '\uE001')">&#xE001;</button><button class="key" onclick="checkNumberKey(this, '\uE003')">&#xE003;</button><button class="key" onclick="checkNumberKey(this, '\uE004')">&#xE004;</button></div>
-    <div class="keyboardBox" data-correct="67"><div class="wordDisplay">6_/64</div><button class="key" onclick="checkNumberKey(this, '\uE007')">&#xE007;</button><button class="key" onclick="checkNumberKey(this, '\uE006')">&#xE006;</button><button class="key" onclick="checkNumberKey(this, '\uE008')">&#xE008;</button><button class="key" onclick="checkNumberKey(this, '\uE005')">&#xE005;</button></div>
-    <div class="keyboardBox" data-correct="45"><div class="wordDisplay">4_/45</div><button class="key" onclick="checkNumberKey(this, '\uE005')">&#xE005;</button><button class="key" onclick="checkNumberKey(this, '\uE004')">&#xE004;</button><button class="key" onclick="checkNumberKey(this, '\uE006')">&#xE006;</button><button class="key" onclick="checkNumberKey(this, '\uE003')">&#xE003;</button></div>
-    <div class="keyboardBox" data-correct="90"><div class="wordDisplay">9_/90</div><button class="key" onclick="checkNumberKey(this, '\uE000')">&#xE000;</button><button class="key" onclick="checkNumberKey(this, '\uE009')">&#xE009;</button><button class="key" onclick="checkNumberKey(this, '\uE008')">&#xE008;</button><button class="key" onclick="checkNumberKey(this, '\uE007')">&#xE007;</button></div>
-  </div>
-</div>
-
-
 
 <script>
-// Unicode to English mapping (used for comparison)
+
+  //  1. HACHUKMA SCRIPT → ROMAN MAP
+
 const unicodeMap = {
-  '\uE000': '0', '\uE001': '1', '\uE002': '2', '\uE003': '3',
-  '\uE004': '4', '\uE005': '5', '\uE006': '6', '\uE007': '7',
-  '\uE008': '8', '\uE009': '9', '\uE00A': 'a', '\uE00B': 'b',
-  '\uE00C': 'ch', '\uE00D': 'd', '\uE00E': 'e', '\uE00F': 'ph',
-  '\uE010': 'g', '\uE011': 'h', '\uE012': 'i', '\uE013': 'j',
-  '\uE014': 'k', '\uE015': 'l', '\uE016': 'm', '\uE017': 'n',
-  '\uE018': 'o', '\uE019': 'p', '\uE01A': 'th', '\uE01B': 'r',
-  '\uE01C': 's', '\uE01D': 't', '\uE01E': 'u', '\uE01F': 'kh',
-  '\uE020': 'w', '\uE021': 'ng', '\uE022': 'y', '\uE023': 'ə'
+  '\uE00A': 'a',  '\uE00B': 'b',  '\uE00C': 'ch', '\uE00D': 'd',
+  '\uE00E': 'e',  '\uE00F': 'ph', '\uE010': 'g',  '\uE011': 'h',
+  '\uE012': 'i',  '\uE013': 'j',  '\uE014': 'k',  '\uE015': 'l',
+  '\uE016': 'm',  '\uE017': 'n',  '\uE018': 'o',  '\uE019': 'p',
+  '\uE01A': 'th', '\uE01B': 'r',  '\uE01C': 's',  '\uE01D': 't',
+  '\uE01E': 'u',  '\uE01F': 'kh', '\uE020': 'w',  '\uE021': 'ng',
+  '\uE022': 'y',  '\uE023': 'ə'
 };
 
-// ----- SECTION TOGGLING (4 sections) -----
-function showSection(sectionName) {
-  document.querySelectorAll('.section').forEach(section => section.style.display = 'none');
-  if (sectionName === 'letters') document.getElementById('lettersSection').style.display = 'block';
-  else if (sectionName === 'numbers') document.getElementById('numbersSection').style.display = 'block';
-  else if (sectionName === 'numbersHard') document.getElementById('numbersHardSection').style.display = 'block';
-  else if (sectionName === 'lettersHard') document.getElementById('lettersHardSection').style.display = 'block';
+const romanToPua = {};
+Object.keys(unicodeMap).forEach(pua => { romanToPua[unicodeMap[pua]] = pua; });
+const letterTokens = Object.keys(romanToPua);
 
-  document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(tab => {
-    if (tab.getAttribute('onclick') && tab.getAttribute('onclick').includes(`'${sectionName}'`)) {
-      tab.classList.add('active');
+
+  //  2. ADD YOUR OWN WORDS HERE (romanized)
+
+const extraPracticeWords = [
+   
+        "bisingni","bisma","bithi","biyang","bləisa","bo-mo","bo-rai","bobo","boh","bohrok","bokhorok","bokong","bokrong",
+        "bol","bolong","bom","bompha-rai","bomrai","bomtha","bomtok","bomung","bongso","bono","bor","borai","bori","boro",
+        "borokrok","bororokni","bororokno","bosongni","bosongno","bothob","botowa","boyar","brandi","brəi","brəio","brum",
+        "bubagra","bubar","buchuk","buduk","bui","bujak","bukhugo","bukhuk","bukung","bukur","bului","bumukhang","bumun",
+        "buphang","bupra","bura","burai","buro","busalai","buwa","buya","cha","chakha","chathok","cha-ya","chadi",
+        "chakhui","chalak","chana","chanduk","chap","chati","cheng","chəng","chəngsacha","chərai","chibuk","chirikhok",
+        "chumde","chumui","chung","chuwan","dagidi","dagi-mung","daina","daiti","dakti","dangdol","daruma","denta",
+
+        "khajaknaino;","khajuri","khak","khakcha","khaksa","khakthamni","khamkha-chikam","khaphang","kharəi","khatang",
+        "kheno","khenta","kheto","khəlai","khəna","khəna-kha","khəna-ya","khi","khibinai","khiklai","khitar","khlai",
+        "kho","khobjak","khogəi","khok","kholob","khorang","khoroksani","khoroksano","khoroktham","khowa","khuk",
+        "khuk-chui","khum","khumbar","khumpui","khunai","khunju","khuri","khutung","ki","kiching","kinar","kiphil",
+        "kiphiləi","kiri","kiri-kha","kiri-ya","kirima","kirima-singcha","kisi","klai","klaiəi","klaijak","ko","koldi",
+        "kondi","konla","kora","kormo","kosok","kosom","kothok","kothoma","kothor","kotoino","kotor rok","kotorma","kubui",
+        "kuksa","kulum","kumun","kuna","kuphurbo","kuplung","kuri","kurma","kusu","kuthuk","kutuk","kutukma","kutul",
+
+        "kutungbo","lachikha","lachimasingcha","lachiya","laibuma","laiəi","laijak","laikha","laina","laio","lam",
+        "langa","langi","langma","langta","larima","latha","lobmani","logi","luku","ma","mai","mai chalam","mairang",
+        "maknəi","maktham","malkhung","manəi","mangphili","mani","mankha","mano","manthok","manui","manya","mari","masa",
+        "masano","masing","mayung","məito","məkhui","mənui","məsadi","məsandui","mətai","mikhən","mikhumu","milik","miski",
+        "misorom","mithik","modu","moi","motok","muchung","muchungma","mudru","muktəi","mung","mungsa","mura","musi",
+        "musuk","muwa","muya","nai","naithok","naithokya","nakha","nana","nang","nango","nasik","nasing","nasingde",
+        "nathong","naya","nəngjak","nɘng","nini","nog","nogo","nok","nokhao","nophang","norokbo","nugo","nugui","nuhur",
+        "nuk","nukha","nukhung","nukjak","nukmani","nukya","o","oh","okra","omaio","omo","omthai","onchi","ongkhlai",
+        "ongkhor","orono","pai","pai-kha","paibo","paide","paikha","painai","paiya","papari","pətap","pətapsa",
+        "phai-kaham","phai-kha","phaidi","phaina","phaio","phaiya","phano","phantok","pharok","pharuk","phataro",
+        "phatra","phərəng","philik","phiyok","phola","phula","phung","phunuk","phunukna","phunuknai","phurkha",
+
+        "phusunga","poito","pokto","pukhiri","pun","punjuwa","ra","rai","raidang","rak","rang","rə","rəjagəi","rəjak",
+        "rəjakma","rəjaknai","rəkhəlai","rəkhtharjak","rəma","rəmani","rəmano","rənai","rəng","rəsam","rignai","rikha",
+        "rimi","riphrik","risha","riya","rogo","rohor","rohorjak","rohorjaknai","rom","rwya","sadi","sai","saichung",
+        "sajak","sak","saklaina","sakolom","salbo","salkabaini","salo","salsani","saltham","sama","samani","samano",
+        "samung","sanai","sanja","sao","sarik","satok","satokjak","saya","seleng","seler","seng","sengkrak","səijak",
+        "səkagəi","səkak","səkakma","səkdi","səlai","səndək","səng","səngcharni","səngcharno","si","sian","sicha",
+        "sikha","sikli","silok","siluk","simi","simino","sina","sinai","sindrai","sini","sinino","sio","sitra","siya",
+        "skango","smai","snamjak","snamnai","snamo","soi","sok","sokdi","songni","soni","ta","tak","takhum","tamna",
+
+        "tamono","tang","tangəi","tangma","tangmani","tangna","tangnai","tangsa","tapsa","tekto","tektoni","tha",
+        "thago","thaichuk","thaichumu","thaipung","thalik","tham","thamchi","thampui","thangdi","thangəi","thango",
+        "thangya","thapa","thapala","thapha","thapla","thenta","thəima","thəng","tho","thok","thoyam","thung","tok",
+        "tok khi","toksa","toktəi","toling","tong","tong-thok","tongdi","tongo","udru","unklog","ura","wachang",
+        "wacheng","waisa","wak","wakhung","wamalang","wanama-singcha","wansuk","waphra","waruk","wasəng","wasong",
+        "wasung","watəi","watɘi","wathui","watui","wayung","yabrəi","yachak","yachang","yak","yakrai","yaksi","yaphang",
+        "yaphango","yaphar","yapharjak","yarok","yarokno","yasi","yasing","yasku","yok","yong","yongla","Yung",
+
+        
+        "dəkhəi","dibor","doga","dolsa","doma","dopha","dugar","dum","dumjak","eba","ehe","əngya","əngjak","əngkha",
+        "əngya","gabang","geguma","gədal","gəlak","gənang","giyan","glak","go","golari","gondra","gonga","gosinai","gosio",
+        "gra","gudok","hache","haching","hachuk","hadului","haino","hake","hakor","hamjak","hangrai-nok","hao","haphang",
+       
+        "haphung","harung","haya","hən","hənjak","həno","himdi","himo","hok","hoki","homchang","hor","horljaini","huijak",
+        "huk","huldi","hus","imang","ja","jala","jalak","jilik","jolijak","jora","jorsa","joto","jotoni","jotono",
+        
+        "kepla","kerongno","kesep","kəbai","kəbang","kəbuk","kəchak.","kəcharni","kəcharo","kəchəng","kəkha","kəkhak",
+        "kəkhrang","kəlai","kəlui","kəma","kəmai","kənəi","kənui","kəpəlai","kəphur","kəplairok","kəprap","kərəng","kəsap",
+        "kəsar","kətəi","kəthang","kəthəngrok","kəthung","kha-ching","khachik","khachuk","khaichor","khairok","khajak",
+        
+        "kai","kaisa","kalang","kangnəi","kangsa","kanjak","karphek","kaya","kebeng","kebo","kecham","keiseng","kenar",
+
+
+
+
+
+];
+
+
+  //  3. PAGINATION  →  16 boxes per page
+  
+const PAGE_SIZE = 16;
+let currentPage = 0;
+let allBoxes = [];
+
+/* ---------- word helpers ---------- */
+const DIGRAPHS = ['kh', 'th', 'ph', 'ch', 'ng'];
+
+function tokenize(word) {
+  const tokens = [];
+  for (let i = 0; i < word.length;) {
+    const digraph = DIGRAPHS.find(t => word.startsWith(t, i));
+    if (digraph) { tokens.push(digraph); i += digraph.length; }
+    else { tokens.push(word[i]); i += 1; }
+  }
+  return tokens;
+}
+
+function tokenAtOffset(word, offset) {
+  let pos = 0;
+  for (const token of tokenize(word)) {
+    if (pos === offset) return token;
+    pos += token.length;
+  }
+  return '';
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function makeChoices(answer, total) {
+  const pool = letterTokens.filter(t => t !== answer);
+  shuffle(pool);
+  return shuffle([answer, ...pool.slice(0, total - 1)]);
+}
+
+
+  //  4. AUTO-FIT WORD DISPLAY
+  
+function fitWordDisplay(el, text) {
+  const maxWidth = 250;
+  const len = Math.max(text.length, 1);
+  let size = Math.floor(maxWidth / (len * 0.85));
+  size = Math.max(13, Math.min(44, size));
+  el.style.fontSize = size + 'px';
+}
+
+function applyFit(box) {
+  const wd = box.querySelector('.wordDisplay');
+  if (wd) fitWordDisplay(wd, wd.textContent);
+}
+
+
+  //  5. BUILD BOXES
+ 
+function createPracticeBox(answer, display, choices) {
+  const box = document.createElement('div');
+  box.className = 'keyboardBox';
+  box.dataset.correct = answer;
+
+  const wordDisplay = document.createElement('div');
+  wordDisplay.className = 'wordDisplay';
+  wordDisplay.textContent = display;
+  box.appendChild(wordDisplay);
+
+  const keysWrap = document.createElement('div');
+  keysWrap.className = 'keys';
+  box.appendChild(keysWrap);
+
+  choices.forEach(choice => {
+    const pua = romanToPua[choice];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'key';
+    button.textContent = pua;
+    button.addEventListener('click', () => checkKey(button, pua));
+    keysWrap.appendChild(button);
+  });
+
+  fitWordDisplay(wordDisplay, display);
+  return box;
+}
+
+function buildExtraBoxes() {
+  const grid = document.querySelector('#lettersSection .practice-grid');
+  extraPracticeWords.forEach((word, index) => {
+    const tokens = tokenize(word);
+    if (!tokens.length || !tokens.every(t => romanToPua[t])) {
+      console.warn('Skipped word (contains unknown letter):', word);
+      return;
     }
+    const missingIndex = index % tokens.length;
+    const answer = tokens[missingIndex];
+    const masked = tokens.map((t, i) => i === missingIndex ? '_' : t).join('');
+    grid.appendChild(createPracticeBox(word, `${masked}/${word}`, makeChoices(answer, 5)));
   });
 }
 
-// ----- NORMAL LETTERS (with slash, lock on wrong, red) -----
+
+
+function totalPages() {
+  return Math.max(1, Math.ceil(allBoxes.length / PAGE_SIZE));
+}
+
+function pageBoxes() {
+  const start = currentPage * PAGE_SIZE;
+  return allBoxes.slice(start, start + PAGE_SIZE);
+}
+
+function renderPage(animateFromLeft = false) {
+  const pages = totalPages();
+  if (currentPage > pages - 1) currentPage = pages - 1;
+  if (currentPage < 0) currentPage = 0;
+
+  const start = currentPage * PAGE_SIZE;
+  const end = start + PAGE_SIZE;
+  let enterIndex = 0;
+
+  allBoxes.forEach((box, i) => {
+    const visible = i >= start && i < end;
+    if (visible) {
+      box.hidden = false;
+      box.classList.remove('entering');
+      void box.offsetWidth;
+      if (animateFromLeft) {
+        box.classList.add('entering');
+        box.style.animationDelay = (enterIndex * 35) + 'ms';
+      } else {
+        box.style.animationDelay = '';
+      }
+      enterIndex++;
+    } else {
+      box.hidden = true;
+      box.classList.remove('entering');
+      box.style.animationDelay = '';
+    }
+  });
+
+  updateStatus();
+}
+
+function updateStatus() {
+  const statusEl = document.getElementById('lettersPageStatus');
+  if (!statusEl) return;
+  const boxes = pageBoxes();
+  const done = boxes.filter(b => b.dataset.completed === 'true').length;
+  const correct = boxes.filter(b => b.dataset.isCorrect === 'true').length;
+  statusEl.textContent =
+    `Page ${currentPage + 1} of ${totalPages()} · ${done}/${boxes.length} answered · ${correct} correct`;
+}
+
+function isPageComplete() {
+  const boxes = pageBoxes();
+  return boxes.length > 0 && boxes.every(b => b.dataset.completed === 'true');
+}
+
+
+  //  7. ANSWER CHECKING
+  //     correct → box + word become TEAL (navbar colour)
+  //     wrong   → box + roman guide words become RED
+
 function checkKey(button, value) {
-  const box = button.closest(".keyboardBox");
-  const wordDisplay = box.querySelector(".wordDisplay");
-  const keys = box.querySelectorAll(".key");
-  const correctWord = box.getAttribute("data-correct");
+  const box = button.closest('.keyboardBox');
+  if (!box || box.dataset.completed === 'true') return;
 
-  let currentDisplay = wordDisplay.textContent.split('/')[0];
-  if (currentDisplay === correctWord) return;
+  const wordDisplay = box.querySelector('.wordDisplay');
+  const keys = box.querySelectorAll('.key');
+  const correctWord = box.dataset.correct;
 
-  let current = currentDisplay;
-  let underscoreIndex = current.indexOf("_");
+  const current = wordDisplay.textContent.split('/')[0];
+  if (current === correctWord) return;
+
+  const underscoreIndex = current.indexOf('_');
   if (underscoreIndex === -1) return;
+  const placeholderLength = current.slice(underscoreIndex).match(/^_+/)[0].length;
 
-  let letter = unicodeMap[value];
-  let expected = correctWord.substr(underscoreIndex, letter.length);
+  const letter = unicodeMap[value];
+  const expected = tokenAtOffset(correctWord, underscoreIndex);
+  if (!letter || !expected) return;
 
   if (letter === expected) {
-    const newDisplay = current.substr(0, underscoreIndex) + letter + current.substr(underscoreIndex + letter.length);
-    wordDisplay.textContent = newDisplay + "/" + correctWord;
-    wordDisplay.classList.remove("strike");
-    button.style.backgroundColor = "#28a745";
-    button.style.borderColor = "#28a745";
-    button.style.color = "white";
+    /* ---------- CORRECT ---------- */
+    const newDisplay = current.slice(0, underscoreIndex) + letter +
+                       current.slice(underscoreIndex + placeholderLength);
+    wordDisplay.textContent = newDisplay + '/' + correctWord;
+    fitWordDisplay(wordDisplay, wordDisplay.textContent);
+    button.classList.add('correct-pick');
 
     if (newDisplay === correctWord) {
-      wordDisplay.classList.add("correctWord");
-      box.style.borderColor = "green";
-      keys.forEach(k => k.disabled = true);
-      checkPageCompletion();
-    } else {
-      box.style.borderColor = "#888";
+      wordDisplay.classList.add('correctWord');
+      box.classList.add('is-correct');
+      finishBox(box, keys, true);
     }
   } else {
-    wordDisplay.classList.add("strike");
-    box.style.borderColor = "red";
-    button.style.backgroundColor = "#dc3545";
-    button.style.borderColor = "#dc3545";
-    button.style.color = "white";
-    keys.forEach(k => k.disabled = true);
-    const correct = box.getAttribute("data-correct");
-    wordDisplay.textContent = wordDisplay.textContent.split('/')[0].replace('_', correct.charAt(wordDisplay.textContent.indexOf('_'))) + "/" + correct;
-    wordDisplay.classList.add("correctWord");
+    /* ---------- WRONG ---------- */
+    box.classList.add('is-wrong');
+    button.classList.add('wrong-normal');
+    wordDisplay.classList.remove('correctWord');
+    wordDisplay.classList.add('wrongWord');
+    wordDisplay.textContent = correctWord + '/' + correctWord;
+    fitWordDisplay(wordDisplay, wordDisplay.textContent);
+    finishBox(box, keys, false);
   }
 }
 
-// ----- NORMAL NUMBERS (with slash, lock on wrong, red) -----
-function checkNumberKey(button, value) {
-  const box = button.closest(".keyboardBox");
-  const wordDisplay = box.querySelector(".wordDisplay");
-  const keys = box.querySelectorAll(".key");
-  const correctNumber = box.getAttribute("data-correct");
+function finishBox(box, keys, wasCorrect) {
+  keys.forEach(k => { k.disabled = true; });
 
-  let currentDisplay = wordDisplay.textContent.split('/')[0];
-  if (currentDisplay === correctNumber) return;
+  if (box.dataset.completed === 'true') return;
+  box.dataset.completed = 'true';
+  box.dataset.isCorrect = wasCorrect ? 'true' : 'false';
+  updateStatus();
 
-  let current = currentDisplay;
-  let underscoreIndex = current.indexOf("_");
-  if (underscoreIndex === -1) return;
+  if (!isPageComplete()) return;
 
-  let number = unicodeMap[value];
-  let expected = correctNumber.substr(underscoreIndex, number.length);
+  /* ---- page just finished: tally the score ---- */
+  const finishedPage = currentPage;
+  const lastPage = totalPages() - 1;
+  const boxes = pageBoxes();
+  const correctCount = boxes.filter(b => b.dataset.isCorrect === 'true').length;
+  const totalCount = boxes.length;
 
-  if (number === expected) {
-    const newDisplay = current.substr(0, underscoreIndex) + number + current.substr(underscoreIndex + number.length);
-    wordDisplay.textContent = newDisplay + "/" + correctNumber;
-    wordDisplay.classList.remove("strike");
-    button.style.backgroundColor = "#28a745";
-    button.style.borderColor = "#28a745";
-    button.style.color = "white";
-
-    if (newDisplay === correctNumber) {
-      wordDisplay.classList.add("correctWord");
-      box.style.borderColor = "green";
-      keys.forEach(k => k.disabled = true);
-      checkPageCompletion();
-    } else {
-      box.style.borderColor = "#888";
-    }
+  if (correctCount === totalCount) {
+    /* perfect page — lots of emoji */
+    showEmojiPopup(
+      `PERFECT! ${correctCount}/${totalCount} correct! 🎉🎊🏆`,
+      ['🎉', '🎊', '🏆', '🌟', '✨', '💯', '🔥', '🎯', '🥇'],
+      2600
+    );
+  } else if (correctCount >= Math.ceil(totalCount / 2)) {
+    /* half or more — encouraging */
+    showEmojiPopup(
+      `Good job — ${correctCount}/${totalCount}. Try harder for a perfect page! 💪`,
+      ['💪', '📚', '✍️', '🤔'],
+      2200
+    );
   } else {
-    wordDisplay.classList.add("strike");
-    box.style.borderColor = "red";
-    button.style.backgroundColor = "#dc3545";
-    button.style.borderColor = "#dc3545";
-    button.style.color = "white";
-    keys.forEach(k => k.disabled = true);
-    const correct = box.getAttribute("data-correct");
-    wordDisplay.textContent = wordDisplay.textContent.split('/')[0].replace('_', correct.charAt(wordDisplay.textContent.indexOf('_'))) + "/" + correct;
-    wordDisplay.classList.add("correctWord");
+    /* less than half — push harder */
+    showEmojiPopup(
+      `Only ${correctCount}/${totalCount} correct. Try much harder! 📚`,
+      ['📚', '🤔', '✍️', '💪'],
+      2200
+    );
   }
+
+  if (finishedPage >= lastPage) return;
+
+  setTimeout(() => {
+    if (currentPage !== finishedPage) return;   // safety guard
+    currentPage = finishedPage + 1;
+    renderPage(true);                            // ← slide in from left
+  }, 900);
 }
 
-// ----- HARD NUMBERS (no slash, no English, orange on wrong, no lock) -----
-function checkNumberKeyHard(button, value) {
-  const box = button.closest(".keyboardBox");
-  const wordDisplay = box.querySelector(".wordDisplay");
-  const keys = box.querySelectorAll(".key");
-  const correctNumber = box.getAttribute("data-correct");
+  //  8. EMOJI POPUP
 
-  let currentDisplay = wordDisplay.textContent; // no slash, just font
-  if (currentDisplay === correctNumber) return; // already fully correct
+function showEmojiPopup(message, emojiList, duration) {
+  document.querySelectorAll('.emoji-popup').forEach(p => p.remove());
+  const list = emojiList || ['🎉', '🌟', '👍', '🎯', '💯', '🔥', '✨', '🏆'];
+  const randomEmoji = list[Math.floor(Math.random() * list.length)];
+  const dur = duration || 2000;
 
-  let current = currentDisplay;
-  let underscoreIndex = current.indexOf("_");
-  if (underscoreIndex === -1) return;
-
-  let number = unicodeMap[value];
-  let expected = correctNumber.substr(underscoreIndex, number.length);
-
-  if (number === expected) {
-    const newDisplay = current.substr(0, underscoreIndex) + number + current.substr(underscoreIndex + number.length);
-    wordDisplay.textContent = newDisplay; // only font, no slash
-    wordDisplay.classList.remove("strike");
-    // reset any previous wrong style
-    button.classList.remove('wrong-hard');
-    button.style.backgroundColor = "#28a745";
-    button.style.borderColor = "#28a745";
-    button.style.color = "white";
-
-    if (newDisplay === correctNumber) {
-      wordDisplay.classList.add("correctWord");
-      box.style.borderColor = "green";
-      keys.forEach(k => k.disabled = true);
-      checkPageCompletion();
-    } else {
-      box.style.borderColor = "#888";
-    }
-  } else {
-    // wrong: orange, no lock, no auto-correct
-    wordDisplay.classList.add("strike");
-    box.style.borderColor = "red";
-    // apply orange class (removes any previous green inline)
-    button.classList.add('wrong-hard');
-    button.style.backgroundColor = "";
-    button.style.borderColor = "";
-    button.style.color = "";
-    // keys remain enabled
-  }
-}
-
-// ----- HARD LETTERS (no slash, no English, orange on wrong, no lock) -----
-function checkKeyHard(button, value) {
-  const box = button.closest(".keyboardBox");
-  const wordDisplay = box.querySelector(".wordDisplay");
-  const keys = box.querySelectorAll(".key");
-  const correctWord = box.getAttribute("data-correct");
-
-  let currentDisplay = wordDisplay.textContent; // no slash, just font
-  if (currentDisplay === correctWord) return;
-
-  let current = currentDisplay;
-  let underscoreIndex = current.indexOf("_");
-  if (underscoreIndex === -1) return;
-
-  let letter = unicodeMap[value];
-  let expected = correctWord.substr(underscoreIndex, letter.length);
-
-  if (letter === expected) {
-    const newDisplay = current.substr(0, underscoreIndex) + letter + current.substr(underscoreIndex + letter.length);
-    wordDisplay.textContent = newDisplay; // only font
-    wordDisplay.classList.remove("strike");
-    button.classList.remove('wrong-hard');
-    button.style.backgroundColor = "#28a745";
-    button.style.borderColor = "#28a745";
-    button.style.color = "white";
-
-    if (newDisplay === correctWord) {
-      wordDisplay.classList.add("correctWord");
-      box.style.borderColor = "green";
-      keys.forEach(k => k.disabled = true);
-      checkPageCompletion();
-    } else {
-      box.style.borderColor = "#888";
-    }
-  } else {
-    // wrong: orange, no lock
-    wordDisplay.classList.add("strike");
-    box.style.borderColor = "red";
-    button.classList.add('wrong-hard');
-    button.style.backgroundColor = "";
-    button.style.borderColor = "";
-    button.style.color = "";
-  }
-}
-
-// ----- COMPLETION CHECK (all boxes in active section) -----
-function checkPageCompletion() {
-  const activeSection = document.querySelector('.section.active');
-  if (!activeSection) return;
-  const boxes = activeSection.querySelectorAll('.keyboardBox');
-  const completedBoxes = Array.from(boxes).filter(box => 
-    box.style.borderColor === 'green' || box.style.borderColor === 'rgb(0, 128, 0)'
-  );
-  const allComplete = boxes.length > 0 && completedBoxes.length === boxes.length;
-  showEmojiPopup(allComplete ? 'Amazing! You completed them all!' : 'Great job! One complete!');
-}
-
-// ----- EMOJI POPUP -----
-function showEmojiPopup(message) {
-  document.querySelectorAll('.emoji-popup').forEach(popup => popup.remove());
-  const emojis = ['🎉', '🌟', '👍', '🎯', '💯', '🔥', '✨', '🏆'];
-  const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
   const popup = document.createElement('div');
   popup.className = 'emoji-popup';
-  popup.innerHTML = `<div class="emoji-bubble"><span class="emoji">${randomEmoji}</span><span class="emoji-text">${message}</span></div>`;
+  popup.innerHTML =
+    `<div class="emoji-bubble"><span class="emoji">${randomEmoji}</span>` +
+    `<span class="emoji-text">${message}</span></div>`;
   document.body.appendChild(popup);
+
   setTimeout(() => {
     popup.classList.add('show');
     setTimeout(() => {
       popup.classList.remove('show');
       setTimeout(() => { if (popup.parentNode) popup.parentNode.removeChild(popup); }, 500);
-    }, 2000);
+    }, dur);
   }, 100);
 }
 
-// goHome
-function goHome() { window.location.href = "./script"; }
 
-// Initialize with letters section
-showSection('letters');
+  //  9. INIT
+
+function goHome() { window.location.href = 'script.html'; }
+
+function init() {
+  buildExtraBoxes();
+  allBoxes = Array.from(document.querySelectorAll('#lettersSection .keyboardBox'));
+  allBoxes.forEach(applyFit);
+  currentPage = 0;
+  renderPage(false);
+}
+
+init();
 </script>
 </body>
 </html>
