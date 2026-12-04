@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Learn Hachukma Script – Numbers Practice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../public/css/learn.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="nav-container">
+    <button class="back-btn" onclick="goHome()">Back</button>
+    <h1>Learn Hachukma script</h1>
+    <div class="nav-info">Interactive Learning Practice</div>
+    <div class="nav-tabs">
+      <a class="nav-tab" href="hachukma-learn.html">Letters</a>
+      <span class="nav-tab active">Numbers</span>
+    </div>
+  </div>
+</div>
+
+<!-- NUMBERS SECTION -->
+<div id="numbersSection" class="section active">
+  <div class="header">
+    <div class="pageTitle">Learn and Remember Hachukma Numbers</div>
+    <div class="subtitle">Build familiarity with Hachukma numerals through guided practice, with each set helping you recognise and remember the digits.</div>
+  </div>
+
+  <div class="practice-grid" id="numbersGrid">
+    <!-- boxes injected by JS -->
+  </div>
+
+  <div class="pagination-controls">
+    <span class="page-status" id="numbersPageStatus" aria-live="polite"></span>
+  </div>
+</div>
+
+<script>
+
+//    1. DIGIT MAPPING  (Hachukma digits 0–9 live at U+E000–U+E009)
+const digitUnicodeMap = {
+  '\uE000': '0', '\uE001': '1', '\uE002': '2', '\uE003': '3',
+  '\uE004': '4', '\uE005': '5', '\uE006': '6', '\uE007': '7',
+  '\uE008': '8', '\uE009': '9'
+};
+
+const digitRomanToPua = {};
+Object.keys(digitUnicodeMap).forEach(pua => {
+  digitRomanToPua[digitUnicodeMap[pua]] = pua;
+});
+const digitTokens = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
+
+
+//    2. ADD MORE NUMBERS HERE — just append string entries
+const extraNumberWords = [
+
+  
+  "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
+
+  /* ---- teens (10) ---- */
+  "10", "11", "12", "13", "14", "15", "16", "17", "18", "19",
+
+  /* ---- tens (8) ---- */
+  "20", "30", "40", "50", "60", "70", "80", "90",
+
+  /* ---- hundreds (9) ---- */
+  "100", "200", "300", "400", "500", "600", "700", "800", "900",
+
+  /* ---- thousands (4) ---- */
+  "1000", "2024", "5678", "9999",
+
+  /* ---- extra thousands (3) ---- */
+  "1100", "1500", "2000",
+
+  /* ---- mixed 4-digit (3) ---- */
+  "1234", "3456", "7890",
+
+  /* ---- fun & double digits (3) ---- */
+  "42", "77", "12345"
+
+];
+
+
+
+//    3. PAGINATION (16 boxes per page)
+const PAGE_SIZE = 16;
+let currentPage = 0;
+let allBoxes = [];
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function makeChoices(answer, total) {
+  const pool = digitTokens.filter(t => t !== answer);
+  shuffle(pool);
+  return shuffle([answer, ...pool.slice(0, total - 1)]);
+}
+
+
+
+//    4. AUTO-FIT WORD DISPLAY SO IT NEVER OVERLAPS
+function fitWordDisplay(el, text) {
+  const maxWidth = 250;
+  const len = Math.max(text.length, 1);
+  let size = Math.floor(maxWidth / (len * 0.85));
+  size = Math.max(13, Math.min(44, size));
+  el.style.fontSize = size + 'px';
+}
+
+
+
+//    5. BUILD BOXES
+function createPracticeBox(answer, display, choices) {
+  const box = document.createElement('div');
+  box.className = 'keyboardBox';
+  box.dataset.correct = answer;
+
+  const wordDisplay = document.createElement('div');
+  wordDisplay.className = 'wordDisplay';
+  wordDisplay.textContent = display;
+  box.appendChild(wordDisplay);
+
+  const keysWrap = document.createElement('div');
+  keysWrap.className = 'keys';
+  box.appendChild(keysWrap);
+
+  choices.forEach(choice => {
+    const pua = digitRomanToPua[choice];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'key';
+    button.textContent = pua;
+    button.addEventListener('click', () => checkKey(button, pua));
+    keysWrap.appendChild(button);
+  });
+
+  fitWordDisplay(wordDisplay, display);
+  return box;
+}
+
+function buildNumberBoxes() {
+  const grid = document.getElementById('numbersGrid');
+  extraNumberWords.forEach((word, index) => {
+    const chars = word.split('');
+    if (!chars.length || !chars.every(c => /[0-9]/.test(c))) {
+      console.warn('Skipped number (invalid):', word);
+      return;
+    }
+    const missingIndex = index % chars.length;
+    const answer = chars[missingIndex];
+    const masked = chars.map((c, i) => i === missingIndex ? '_' : c).join('');
+    grid.appendChild(createPracticeBox(word, `${masked}/${word}`, makeChoices(answer, 5)));
+  });
+}
+
+
+//    6. PAGE RENDERING + SLIDE-IN FROM LEFT
+
+function totalPages() {
+  return Math.max(1, Math.ceil(allBoxes.length / PAGE_SIZE));
+}
+
+function pageBoxes() {
+  const start = currentPage * PAGE_SIZE;
+  return allBoxes.slice(start, start + PAGE_SIZE);
+}
+
+function renderPage(animateFromLeft = false) {
+  const pages = totalPages();
+  if (currentPage > pages - 1) currentPage = pages - 1;
+  if (currentPage < 0) currentPage = 0;
+
+  const start = currentPage * PAGE_SIZE;
+  const end = start + PAGE_SIZE;
+  let enterIndex = 0;
+
+  allBoxes.forEach((box, i) => {
+    const visible = i >= start && i < end;
+    if (visible) {
+      box.hidden = false;
+      box.classList.remove('entering');
+      void box.offsetWidth;
+      if (animateFromLeft) {
+        box.classList.add('entering');
+        box.style.animationDelay = (enterIndex * 35) + 'ms';
+      } else {
+        box.style.animationDelay = '';
+      }
+      enterIndex++;
+    } else {
+      box.hidden = true;
+      box.classList.remove('entering');
+      box.style.animationDelay = '';
+    }
+  });
+
+  updateStatus();
+}
+
+function updateStatus() {
+  const statusEl = document.getElementById('numbersPageStatus');
+  if (!statusEl) return;
+  const boxes = pageBoxes();
+  const done = boxes.filter(b => b.dataset.completed === 'true').length;
+  const correct = boxes.filter(b => b.dataset.isCorrect === 'true').length;
+  statusEl.textContent =
+    `Page ${currentPage + 1} of ${totalPages()} · ${done}/${boxes.length} answered · ${correct} correct`;
+}
+
+function isPageComplete() {
+  const boxes = pageBoxes();
+  return boxes.length > 0 && boxes.every(b => b.dataset.completed === 'true');
+}
+
+
+
+//    7. ANSWER CHECKING
+//       correct → teal (navbar colour)
+//       wrong   → red
+  
+function checkKey(button, value) {
+  const box = button.closest('.keyboardBox');
+  if (!box || box.dataset.completed === 'true') return;
+
+  const wordDisplay = box.querySelector('.wordDisplay');
+  const keys = box.querySelectorAll('.key');
+  const correctWord = box.dataset.correct;
+
+  const current = wordDisplay.textContent.split('/')[0];
+  if (current === correctWord) return;
+
+  const underscoreIndex = current.indexOf('_');
+  if (underscoreIndex === -1) return;
+
+  const letter = digitUnicodeMap[value];          // e.g. '3'
+  const expected = correctWord[underscoreIndex];  // single digit
+  if (!letter || !expected) return;
+
+  if (letter === expected) {
+    /* ---------- CORRECT ---------- */
+    const newDisplay = current.slice(0, underscoreIndex) + letter +
+                       current.slice(underscoreIndex + 1);
+    wordDisplay.textContent = newDisplay + '/' + correctWord;
+    fitWordDisplay(wordDisplay, wordDisplay.textContent);
+    button.classList.add('correct-pick');
+
+    if (newDisplay === correctWord) {
+      wordDisplay.classList.add('correctWord');
+      box.classList.add('is-correct');
+      finishBox(box, keys, true);
+    }
+  } else {
+    /* ---------- WRONG ---------- */
+    box.classList.add('is-wrong');
+    button.classList.add('wrong-normal');
+    wordDisplay.classList.remove('correctWord');
+    wordDisplay.classList.add('wrongWord');
+    wordDisplay.textContent = correctWord + '/' + correctWord;
+    fitWordDisplay(wordDisplay, wordDisplay.textContent);
+    finishBox(box, keys, false);
+  }
+}
+
+function finishBox(box, keys, wasCorrect) {
+  keys.forEach(k => { k.disabled = true; });
+
+  if (box.dataset.completed === 'true') return;
+  box.dataset.completed = 'true';
+  box.dataset.isCorrect = wasCorrect ? 'true' : 'false';
+  updateStatus();
+
+  if (!isPageComplete()) return;
+
+  const finishedPage = currentPage;
+  const lastPage = totalPages() - 1;
+  const boxes = pageBoxes();
+  const correctCount = boxes.filter(b => b.dataset.isCorrect === 'true').length;
+  const totalCount = boxes.length;
+
+  if (correctCount === totalCount) {
+    showEmojiPopup(
+      `PERFECT! ${correctCount}/${totalCount} correct! 🎉🎊🏆`,
+      ['🎉', '🎊', '🏆', '🌟', '✨', '💯', '🔥', '🎯', '🥇'],
+      2600
+    );
+  } else if (correctCount >= Math.ceil(totalCount / 2)) {
+    showEmojiPopup(
+      `Good job — ${correctCount}/${totalCount}. Try harder for a perfect page! 💪`,
+      ['💪', '📚', '✍️', '🤔'],
+      2200
+    );
+  } else {
+    showEmojiPopup(
+      `Only ${correctCount}/${totalCount} correct. Try much harder! 📚`,
+      ['📚', '🤔', '✍️', '💪'],
+      2200
+    );
+  }
+
+  if (finishedPage >= lastPage) return;
+
+  setTimeout(() => {
+    if (currentPage !== finishedPage) return;
+    currentPage = finishedPage + 1;
+    renderPage(true);   // slide in from left
+  }, 900);
+}
+
+//    8. EMOJI POPUP
+
+function showEmojiPopup(message, emojiList, duration) {
+  document.querySelectorAll('.emoji-popup').forEach(p => p.remove());
+  const list = emojiList || ['🎉', '🌟', '👍', '🎯', '💯', '🔥', '✨', '🏆'];
+  const randomEmoji = list[Math.floor(Math.random() * list.length)];
+  const dur = duration || 2000;
+
+  const popup = document.createElement('div');
+  popup.className = 'emoji-popup';
+  popup.innerHTML =
+    `<div class="emoji-bubble"><span class="emoji">${randomEmoji}</span>` +
+    `<span class="emoji-text">${message}</span></div>`;
+  document.body.appendChild(popup);
+
+  setTimeout(() => {
+    popup.classList.add('show');
+    setTimeout(() => {
+      popup.classList.remove('show');
+      setTimeout(() => { if (popup.parentNode) popup.parentNode.removeChild(popup); }, 500);
+    }, dur);
+  }, 100);
+}
+
+
+//    9. INIT
+
+function goHome() { window.location.href = 'script.html'; }
+
+function init() {
+  buildNumberBoxes();
+  allBoxes = Array.from(document.querySelectorAll('#numbersSection .keyboardBox'));
+  allBoxes.forEach(box => {
+    const wd = box.querySelector('.wordDisplay');
+    if (wd) fitWordDisplay(wd, wd.textContent);
+  });
+  currentPage = 0;
+  renderPage(false);
+}
+
+init();
+</script>
+</body>
+</html>
