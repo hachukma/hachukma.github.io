@@ -4,7 +4,7 @@
     font-display: swap;
 }
 
-/* ===================== PALETTE (matched to your design file) ===================== */
+
 :root {
     --primary: #297c7c;
     --primary-dark: #1e655d;
@@ -15,14 +15,13 @@
     --text: #203548;
     --muted: #647783;
     --border: #c8d8dc;
-    --accent: #f0c5ac;
+    /* --accent: #f0c5ac; */
     --warn-bg: #fdf3e3;
     --warn-border: #efcfa1;
     --warn-text: #8a5a18;
     --info-bg: #eef6fa;
     --info-border: #c8e0ea;
     --info-text: #2b5a70;
-    /* feedback */
     --wrong: #c62828;
     --wrong-bg: #ffebee;
 }
@@ -43,15 +42,41 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* ===================== NAVBAR ===================== */
+
 .navbar {
     width: 100%;
     background: linear-gradient(135deg, #297c7c, #23928e);
     border-bottom: 3px solid var(--accent);
     padding: 18px 150px 18px 20px;
-    color: #fff;
+    /* color: #fff; */
     position: relative;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+    /* box-shadow: 0 2px 10px rgba(0, 0, 0, .08); */
+}
+
+.letters-learn-navbar h1,
+.letters-learn-navbar .nav-info,
+.letters-learn-navbar .nav-tabs {
+    transform: translateX(12px);
+}
+
+.letters-learn-navbar .back-btn {
+    right: 4px;
+}
+
+@media (min-width: 901px) {
+    .letters-learn-navbar .back-btn {
+        top: calc(50% + 28px);
+    }
+}
+
+.letters-learn-navbar .back-btn {
+    background: transparent;
+    color: #fff;
+    box-shadow: none;
+}
+
+.letters-learn-navbar {
+    padding-left: 150px;
 }
 
 .nav-container {
@@ -72,7 +97,7 @@ body {
     color: #fff;
 }
 
-.navbar h1 span { color: #ffe1cc; }
+/* .navbar h1 span { color: #ffe1cc; } */
 
 .nav-info {
     margin: 4px 0 0;
@@ -116,7 +141,7 @@ body {
     display: inline-flex;
     align-items: center;
     gap: .35rem;
-    background: #fff;
+    /* background: #fff; */
     color: var(--primary-dark);
     font-size: .78rem;
     font-weight: 700;
@@ -126,11 +151,11 @@ body {
     box-shadow: 0 2px 10px rgba(0, 0, 0, .14);
     cursor: pointer;
     white-space: nowrap;
-    transition: background .15s ease, transform .15s ease;
+    /* transition: background .15s ease, transform .15s ease; */
 }
 
 .back-btn:hover {
-    background: #f0f8f7;
+    /* background: #f0f8f7; */
     transform: translateY(-50%) translateX(-1px);
 }
 
@@ -349,6 +374,14 @@ body {
         transform: translateX(50%);
     }
     .back-btn:hover { transform: translateX(50%) translateY(-1px); }
+    .letters-learn-navbar .back-btn {
+        right: 50%;
+        bottom: 8px;
+        transform: translateX(50%);
+    }
+    .letters-learn-navbar .back-btn:hover {
+        transform: translateX(50%) translateY(-1px);
+    }
 }
 
 @media (max-width: 768px) {
@@ -361,8 +394,22 @@ body {
 
 @media (max-width: 480px) {
     .practice-grid {
-        grid-template-columns: 300px;
-        padding: 15px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 12px;
+    }
+    #numberGrid {
+        padding: 12px !important;
+    }
+    .keyboardBox {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        height: auto;
+        min-height: 190px;
+        max-height: none;
+        gap: 10px;
+        padding: 12px 8px;
     }
     .navbar h1 { font-size: 1.05rem; }
     .pageTitle { font-size: 1rem; }
