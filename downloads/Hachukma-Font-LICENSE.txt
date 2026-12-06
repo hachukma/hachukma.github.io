@@ -1,0 +1,66 @@
+HACHUKMA FONT LICENSE AGREEMENT
+
+Copyright (c) 2026 Anan Debbarma
+Author: Anan Debbarma
+Contact: hachukma@gmail.com
+
+This license applies to the Hachukma-Regular.ttf and
+Hachukma-Regular.woff font files distributed with the Hachukma Project.
+
+1. Ownership
+
+The Hachukma font files, glyph artwork, and associated font data are the
+property of the copyright holder.
+
+2. Permitted Uses
+
+Permission is granted to install and use the font files for personal,
+educational, research, cultural presentation, academic, and non-commercial
+content creation purposes.
+
+You may use text written with Hachukma in documents, presentations, websites,
+printed materials, and other works.
+
+3. Restrictions
+
+You may not, without prior written permission from the copyright holder:
+
+- Modify or create derivative font files.
+- Redistribute, upload, mirror, sell, sublicense, or commercialize the font
+  files.
+- Bundle the font files in software or installer packages.
+- Remove or alter any copyright, attribution, or license information.
+
+Commercial use of the font files requires written authorization.
+
+4. Unicode Private Use Area Notice
+
+Hachukma glyphs use Private Use Area (PUA) code points U+E000 through U+E024.
+These assignments are not official Unicode allocations. Text written with
+Hachukma may not render correctly on systems that do not have the Hachukma
+font installed. Future font or script revisions may use different code points.
+
+5. Attribution
+
+Where practical, retain the notice:
+
+"Hachukma font - Copyright (c) 2026 Anan Debbarma"
+
+6. Script Status
+
+Hachukma is a presentation and development-stage writing system. It has not
+been submitted for final approval to the Government of Tripura, the Government
+of India, or the Unicode Consortium.
+
+7. No Warranty
+
+The font files are provided "as is", without warranty of any kind, express or
+implied, including warranties of merchantability, fitness for a particular
+purpose, or uninterrupted operation. The copyright holder shall not be liable
+for rendering issues, data loss, interoperability problems, or other damages
+arising from use of the font files.
+
+8. Acceptance
+
+By downloading, installing, copying, or using Hachukma-Regular.ttf or
+Hachukma-Regular.woff, you agree to these terms.
