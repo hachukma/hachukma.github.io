@@ -1,1572 +1,366 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A colorful Hachukma character booklet for remembering words and numbers." />
-  <title>Hachukma Character Booklet — Words &amp; Numbers</title>
-  <link rel="stylesheet" href="../public/css/chart.css" />
-
-  <style>
-    :root {
-      --booklet-ink: #203548;
-      --booklet-muted: #647783;
-      --booklet-line: #c8d8dc;
-      --booklet-teal: #258d84;
-      --booklet-teal-dark: #23928e;
-      --booklet-teal-pale: #e8f4f1;
-      --booklet-blue-pale: #eef4f8;
-      --booklet-gold: #f0c5ac;
-      --booklet-paper: #fffdf8;
-    }
-
-    body.booklet {
-      display: block;
-      min-height: 100vh;
-      padding: 0;
-      background: #eaf1f4;
-      color: var(--booklet-ink);
-      font-family: Arial, sans-serif;
-      line-height: 1.55;
-    }
-
-    .booklet .container {
-      display: block;
-      width: 100%;
-      max-width: none;
-      margin: 0;
-      padding: 28px 16px 40px;
-      text-align: left;
-    }
-
-    .print-toolbar {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      margin-bottom: 20px;
-    }
-
-    #print-toolbar-content {
-      width: 100%;
-      text-align: center;
-    }
-
-    .print-btn {
-      display: block;
-      margin-left: auto;
-      margin-right: auto;
-      padding: 11px 20px;
-      border: 0;
-      border-radius: 4px;
-      background: #297c7c;
-      color: #fff;
-      font: 600 15px Arial, sans-serif;
-      cursor: pointer;
-    }
-
-    .print-btn:hover {
-      background: #216969;
-    }
-
-    .print-hint {
-      width: 100%;
-      margin: 8px 0 0;
-      color: var(--booklet-muted);
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .cover {
-      padding: 34px;
-      border: 2px solid var(--booklet-teal);
-      background:
-        radial-gradient(circle at 90% 12%, rgba(37, 141, 132, 0.12), transparent 28%),
-        linear-gradient(145deg, #fffdf8, #eef4f8);
-    }
-
-    .cover-kicker {
-      margin: 0 0 4px;
-      color: var(--booklet-teal-dark);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    .cover h1 {
-      margin: 0;
-      color: #297c7c;
-      font-family: "NewScript", Arial, sans-serif;
-      font-size: clamp(38px, 7vw, 58px);
-      font-weight: normal;
-      line-height: 1.15;
-      text-align: center;
-    }
-
-    .cover-subtitle {
-      margin: 4px 0 14px;
-      color: var(--booklet-muted);
-      font-size: 17px;
-      text-align: center;
-    }
-
-    .about-script {
-      margin: 0 0 14px;
-      padding: 12px 16px;
-      border-left: 4px solid var(--booklet-teal);
-      background: var(--booklet-blue-pale);
-      text-align: left;
-    }
-
-    .about-script h2 {
-      margin: 0 0 4px;
-      color: var(--booklet-teal-dark);
-      font-size: 15px;
-    }
-
-    .about-script p {
-      margin: 0;
-      font-size: 13px;
-    }
-
-    .cover-meta {
-      margin: 12px 0 0;
-      color: var(--booklet-muted);
-      font-size: 12px;
-      text-align: center;
-    }
-
-    .character-notes {
-      margin-top: 10px;
-      padding: 8px 12px;
-      border-left: 3px solid var(--booklet-gold);
-      background: var(--booklet-blue-pale);
-    }
-
-    .character-notes h3 {
-      margin: 0 0 3px;
-      color: var(--booklet-teal-dark);
-      font-size: 13px;
-    }
-
-    .character-notes ul {
-      margin: 0 0 7px;
-      padding-left: 18px;
-    }
-
-    .character-notes ul:last-child {
-      margin-bottom: 0;
-    }
-
-    .character-notes li {
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
-    .character-note-glyph {
-      color: var(--booklet-teal-dark);
-      font-family: "NewScript", sans-serif;
-      font-size: 18px;
-      vertical-align: middle;
-    }
-
-    .character-group {
-      margin-top: 12px;
-    }
-
-    .character-heading {
-      margin: 0 0 7px;
-      padding-left: 8px;
-      border-left: 3px solid var(--booklet-gold);
-      color: var(--booklet-teal-dark);
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .vowel-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .consonant-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .digit-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .character-card {
-      min-width: 0;
-      min-height: 70px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      row-gap: 0;
-      padding: 2px 4px 5px;
-      border: 1px solid var(--booklet-line);
-      background: #fff;
-      break-inside: avoid;
-      text-align: center;
-    }
-
-    .character-card-content {
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .character-card .character-label {
-      margin-bottom: 2px;
-      text-align: center;
-    }
-
-    .character-card:nth-child(even) {
-      background: var(--booklet-blue-pale);
-    }
-
-    .character-card .letter {
-      width: 36px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "NewScript", sans-serif;
-      font-size: 28px;
-      line-height: 1;
-    }
-
-    .character-illustration {
-      width: 36px;
-      height: 36px;
-      flex: 0 0 36px;
-      margin-top: 1%;
-      object-fit: contain;
-      background: #fff;
-    }
-
-    .character-label {
-      color: var(--booklet-teal-dark);
-      font-size: 13px;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-      text-align: center;
-    }
-
-    .tone-card {
-      min-height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 10px;
-      padding: 4px 12px;
-      border: 1px solid var(--booklet-line);
-      border-left: 3px solid var(--booklet-teal);
-      background: #fff;
-    }
-
-    .tone-card .letter {
-      font-size: 28px;
-      line-height: 1;
-    }
-
-    .content-page {
-      padding: 6px 0;
-    }
-
-    .cover,
-    .content-page {
-      box-sizing: border-box;
-      position: relative;
-      width: min(100%, 816px);
-      min-height: 1152px;
-      margin: 0 auto 24px;
-      padding: 48px;
-      border: 1px solid var(--booklet-line);
-      background-color: var(--booklet-paper);
-      box-shadow: 0 8px 28px rgba(32, 53, 72, 0.12);
-    }
-
-    .section-heading {
-      margin: 0 0 6px;
-      padding: 0 0 10px 12px;
-      border-bottom: 2px solid var(--booklet-line);
-      border-left: 4px solid var(--booklet-gold);
-      color: var(--booklet-teal-dark);
-      font-size: 26px;
-      line-height: 1.25;
-    }
-
-    .section-intro {
-      margin: 0 0 18px;
-      color: var(--booklet-muted);
-      font-size: 14px;
-    }
-
-    .word-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 8px;
-      border-top: 1px solid var(--booklet-line);
-    }
-
-    .number-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 12px;
-      row-gap: 30px;
-      border-top: 1px solid var(--booklet-line);
-    }
-
-    .numeral-guide {
-      display: grid;
-      grid-template-columns: repeat(10, minmax(0, 1fr));
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-
-    .numeral-guide-item {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 4px 2px;
-      border: 1px solid var(--booklet-line);
-      background: #fff;
-      text-align: center;
-    }
-
-    .numeral-guide-label {
-      color: var(--booklet-teal-dark);
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .numeral-guide-glyph {
-      color: var(--booklet-teal-dark);
-      font-family: "NewScript", sans-serif;
-      font-size: 22px;
-      line-height: 1;
-    }
-
-    .word-card,
-    .number-card {
-      min-width: 0;
-      display: grid;
-      grid-template-columns: 28px minmax(90px, 1fr) minmax(0, 2fr);
-      align-items: center;
-      gap: 12px;
-      padding: 7px 12px;
-      border: 0;
-      border-bottom: 1px solid var(--booklet-line);
-      break-inside: avoid;
-      text-align: left;
-    }
-
-    .word-card:nth-child(even),
-    .number-card:nth-child(even) {
-      background: var(--booklet-blue-pale);
-    }
-
-    .word-card {
-      min-height: 56px;
-      grid-template-columns: 28px minmax(90px, 1fr) minmax(0, 2fr) auto;
-    }
-
-    .character-count {
-      color: var(--booklet-muted);
-      font-size: 11px;
-      font-weight: 700;
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .cloze-prompt {
-      color: var(--booklet-ink);
-      font-size: 17px;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-    }
-
-    .row-number {
-      display: grid;
-      width: 24px;
-      height: 24px;
-      place-items: center;
-      margin: auto;
-      border-radius: 50%;
-      background: var(--booklet-teal-pale);
-      color: var(--booklet-teal-dark);
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1;
-      text-align: center;
-    }
-
-    .letter {
-      color: var(--booklet-teal-dark);
-      font-family: "NewScript", sans-serif;
-      line-height: 1.35;
-      overflow-wrap: anywhere;
-    }
-
-    .cloze-prefix,
-    .cloze-suffix {
-      min-width: 0;
-      color: var(--booklet-teal-dark);
-      font-family: "NewScript", sans-serif;
-      font-size: 28px;
-      line-height: 1.2;
-      overflow-wrap: anywhere;
-      text-align: left;
-    }
-
-    .cloze-answer-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .answer-underline {
-      width: 0.85em;
-      height: 1em;
-      flex: 0 0 0.85em;
-      border-bottom: 1px solid var(--booklet-teal);
-    }
-
-    .number-card {
-      min-height: 30px;
-      padding: 2px 12px;
-    }
-
-    .number-card .cloze-prefix {
-      font-size: 21px;
-      line-height: 1;
-    }
-
-    .number-card .answer-underline {
-      width: 0.85em;
-      flex-basis: 0.85em;
-    }
-
-    .disclaimer-page {
-      min-height: 1152px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .disclaimer-panel {
-      width: 100%;
-      min-height: 1152px;
-      box-sizing: border-box;
-      padding: 28px;
-      border: 1px solid var(--booklet-line);
-      border-left: 5px solid var(--booklet-teal);
-      background: var(--booklet-blue-pale);
-    }
-
-    .disclaimer-panel .section-heading {
-      margin-bottom: 18px;
-    }
-
-    .disclaimer-panel p {
-      margin: 0 0 14px;
-      color: var(--booklet-ink);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .disclaimer-panel .neography-date {
-      margin-top: 20px;
-      color: var(--booklet-teal-dark);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .page-break {
-      break-after: page;
-      page-break-after: always;
-    }
-
-    .page-number {
-      position: absolute;
-      right: 48px;
-      bottom: 18px;
-      color: var(--booklet-muted);
-      font-size: 12px;
-      line-height: 1;
-      text-align: right;
-    }
-
-    .page-title {
-      position: absolute;
-      left: 48px;
-      bottom: 18px;
-      margin: 0;
-      color: var(--booklet-teal-dark);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      line-height: 1;
-      text-transform: uppercase;
-    }
-
-    .disclaimer-contact {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid var(--booklet-line);
-    }
-
-    .disclaimer-contact p {
-      margin: 0 0 4px;
-      font-size: 14px;
-    }
-
-    .disclaimer-contact a {
-      color: var(--booklet-teal-dark);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .learning-tips {
-      margin-top: 18px;
-      padding: 14px 18px;
-      border: 1px solid var(--booklet-line);
-      background: #fff;
-    }
-
-    .learning-tips h3 {
-      margin: 0 0 6px;
-      color: var(--booklet-teal-dark);
-      font-size: 16px;
-    }
-
-    .learning-tips ul {
-      margin: 0;
-      padding-left: 20px;
-    }
-
-    .learning-tips li {
-      margin-bottom: 4px;
-      color: var(--booklet-ink);
-      font-size: 14px;
-    }
-
-    .disclaimer-panel .learning-closing {
-      margin: 16px 0 0;
-      color: var(--booklet-teal-dark);
-      font-weight: 700;
-      text-align: center;
-    }
-
-    @media (max-width: 700px) {
-      .booklet .container {
-        width: 100%;
-        margin: 0;
-        padding: 12px 8px 24px;
-      }
-
-      .cover {
-        padding: 20px 14px;
-      }
-
-      .cover,
-      .content-page {
-        width: 100%;
-        min-height: 100vh;
-        margin-bottom: 16px;
-        padding: 24px 18px;
-      }
-
-      .disclaimer-page {
-        min-height: 100vh;
-      }
-
-      .vowel-grid,
-      .consonant-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-
-      .character-card {
-        min-height: 70px;
-        row-gap: 0;
-        padding: 1px 3px 4px;
-      }
-
-      .character-card .letter {
-        width: 34px;
-        height: 34px;
-        font-size: 24px;
-      }
-
-      .character-illustration {
-        width: 34px;
-        height: 34px;
-        flex-basis: 34px;
-      }
-
-      .character-label {
-        font-size: 12px;
-      }
-
-      .word-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .number-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .word-card,
-      .number-card {
-        grid-template-columns: 24px minmax(66px, 28%) minmax(0, 1fr);
-        gap: 7px;
-        padding: 7px 6px;
-      }
-
-      .word-card {
-        grid-template-columns: 24px minmax(66px, 28%) minmax(0, 1fr) auto;
-      }
-
-      .character-count {
-        font-size: 10px;
-      }
-
-      .cloze-prefix,
-      .cloze-suffix {
-        font-size: 24px;
-      }
-
-      .number-card .cloze-prefix {
-        font-size: 20px;
-      }
-
-      .number-card {
-        min-height: 29px;
-        padding: 2px 6px;
-      }
-
-      .row-number {
-        width: 22px;
-        height: 22px;
-      }
-    }
-
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 12mm;
-      }
-
-      body.booklet {
-        min-height: 0;
-        background: #fff;
-        font-size: 10pt;
-      }
-
-      .booklet .container {
-        width: 100%;
-        max-width: none;
-        margin: 0;
-        padding: 0;
-        border: 0;
-        box-shadow: none;
-      }
-
-      .print-toolbar {
-        display: none !important;
-      }
-
-      .cover {
-        width: 100%;
-        max-width: none;
-        min-height: 0;
-        margin: 0;
-        padding: 5mm;
-        break-after: page;
-        page-break-after: always;
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
-      }
-
-      .cover h1 {
-        font-size: 34pt;
-      }
-
-      .cover-subtitle {
-        margin-bottom: 3mm;
-        font-size: 11pt;
-      }
-
-      .about-script {
-        margin-bottom: 3mm;
-        padding: 2mm 3mm;
-      }
-
-      .about-script h2 {
-        margin-bottom: 1mm;
-        font-size: 10pt;
-      }
-
-      .about-script p {
-        font-size: 8pt;
-        line-height: 1.35;
-      }
-
-      .character-group {
-        margin-top: 1.5mm;
-      }
-
-      .character-heading {
-        margin-bottom: 0.8mm;
-        font-size: 9pt;
-      }
-
-      .vowel-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 0.8mm;
-      }
-
-      .consonant-grid {
-        grid-template-columns: repeat(7, minmax(0, 1fr));
-        gap: 0.8mm;
-      }
-
-      .digit-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 0.8mm;
-      }
-
-      .character-card {
-        min-height: 11mm;
-        row-gap: 0;
-        padding: 0.2mm 0.4mm 0.3mm;
-      }
-
-      .character-illustration {
-        width: 6mm;
-        height: 6mm;
-        flex-basis: 6mm;
-      }
-
-      .character-card .letter {
-        width: 6mm;
-        height: 6mm;
-        font-size: 15pt;
-      }
-
-      .character-label {
-        font-size: 8pt;
-      }
-
-      .tone-card {
-        min-height: 10mm;
-        gap: 2mm;
-        padding: 0.8mm 2mm;
-      }
-
-      .tone-card .letter {
-        font-size: 17pt;
-      }
-
-      .cover-meta {
-        margin-top: 1mm;
-        font-size: 7pt;
-        white-space: nowrap;
-      }
-
-      .character-notes {
-        margin-top: 1mm;
-        padding: 1mm 1.5mm;
-      }
-
-      .character-notes h3 {
-        margin-bottom: 0.5mm;
-        font-size: 8pt;
-      }
-
-      .character-notes ul {
-        margin-bottom: 1mm;
-        padding-left: 4mm;
-      }
-
-      .character-notes li {
-        font-size: 6.5pt;
-        line-height: 1.2;
-      }
-
-      .character-note-glyph {
-        font-size: 10pt;
-      }
-
-      .content-page {
-        width: 100%;
-        max-width: none;
-        min-height: 0;
-        margin: 0;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        box-shadow: none;
-      }
-
-      .section-heading {
-        margin-bottom: 5mm;
-        font-size: 20pt;
-      }
-
-      .section-intro {
-        margin-bottom: 5mm;
-        font-size: 9pt;
-      }
-
-      .word-grid {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 1.3mm;
-      }
-
-      .number-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 12px;
-        grid-row-gap: 4mm;
-        row-gap: 4mm;
-      }
-
-      .numeral-guide {
-        gap: 1mm;
-        margin-bottom: 2mm;
-      }
-
-      .numeral-guide-item {
-        gap: 0.5mm;
-        padding: 0.6mm 0.3mm;
-      }
-
-      .numeral-guide-label {
-        font-size: 7pt;
-      }
-
-      .numeral-guide-glyph {
-        font-size: 13pt;
-      }
-
-      .word-card {
-        min-height: 11mm;
-        grid-template-columns: 8mm minmax(24mm, 27%) minmax(0, 1fr) 22mm;
-        gap: 2mm;
-        padding: 1mm 2mm;
-      }
-
-      .character-count {
-        font-size: 7pt;
-      }
-
-      .number-card {
-        min-height: 6mm;
-        grid-template-columns: 8mm minmax(18mm, 20%) minmax(0, 1fr);
-        gap: 2mm;
-        padding: 0.2mm 2mm;
-      }
-
-      .row-number {
-        width: 5mm;
-        height: 5mm;
-        font-size: 8pt;
-      }
-
-      .cloze-prompt {
-        font-size: 10pt;
-      }
-
-      .cloze-prefix,
-      .cloze-suffix,
-      .number-card .cloze-prefix {
-        font-size: 17pt;
-      }
-
-      .number-card .cloze-prefix {
-        font-size: 15pt;
-        line-height: 1;
-      }
-
-      .cloze-answer-row {
-        gap: 1.5mm;
-      }
-
-      .answer-underline {
-        width: 0.85em;
-        height: 1em;
-        flex-basis: 0.85em;
-      }
-
-      .number-card .answer-underline {
-        width: 0.85em;
-        flex-basis: 0.85em;
-      }
-
-      .disclaimer-page {
-        min-height: 250mm;
-      }
-
-      .page-number {
-        right: 7mm;
-        bottom: 4mm;
-        font-size: 8pt;
-      }
-
-      .page-title {
-        left: 7mm;
-        bottom: 4mm;
-        font-size: 8pt;
-      }
-
-      .disclaimer-panel {
-        min-height: 250mm;
-        box-sizing: border-box;
-        padding: 12mm;
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
-      }
-
-      .disclaimer-panel p {
-        font-size: 11pt;
-      }
-
-      .learning-tips {
-        margin-top: 5mm;
-        padding: 4mm;
-      }
-
-      .learning-tips h3 {
-        font-size: 12pt;
-      }
-
-      .learning-tips li {
-        margin-bottom: 1mm;
-        font-size: 10pt;
-      }
-
-      .about-script,
-      .character-card,
-      .tone-card,
-      .word-card,
-      .number-card {
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
-      }
-
-      * {
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
-      }
-    }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Hachukma IME – Official Input Method for Kokborok Script</title>
+    <link rel="stylesheet" href="../public/css/download.css">
 </head>
 
-<body class="booklet">
-  <main class="container">
-    <div class="print-toolbar">
-      <div id="print-toolbar-content">
-        <button class="print-btn" id="save-pdf" type="button">Print / Save as PDF</button>
-        <p class="print-hint">Choose “Save as PDF” in the print window to download your copy.</p>
-      </div>
-    </div>
+<body>
 
-    <section class="cover page-break" aria-labelledby="booklet-title">
-      <p class="cover-kicker">A character reference</p>
-      <h1 id="booklet-title">Hachukma Script</h1>
-      <p class="cover-subtitle">Pictorial letter guide, numerals &amp; the high-tone mark</p>
-
-      <div class="about-script">
-        <h2>About the script</h2>
-        <p>
-          Hachukma is an acrophonic writing system: each letter is connected to
-          the sound of a chosen example word. For example, the letter for
-          <strong>/a/</strong> is shown with <em>ang</em>, which begins with
-          that sound. The pages that follow pair familiar words and numbers
-          with their Hachukma characters to make them easier to remember.
-        </p>
-      </div>
-
-      <section class="character-group" aria-labelledby="vowels-heading">
-        <h2 class="character-heading" id="vowels-heading">Vowels</h2>
-        <div class="vowel-grid" id="vowel-grid"></div>
-      </section>
-
-      <section class="character-group" aria-labelledby="consonants-heading">
-        <h2 class="character-heading" id="consonants-heading">Consonants</h2>
-        <div class="consonant-grid" id="consonant-grid"></div>
-      </section>
-
-      <section class="character-group" aria-labelledby="digits-heading">
-        <h2 class="character-heading" id="digits-heading">Numerals 0–9</h2>
-        <div class="digit-grid" id="digit-grid"></div>
-      </section>
-
-      <section class="character-group" aria-labelledby="tone-heading">
-        <h2 class="character-heading" id="tone-heading">Diacritic</h2>
-        <div class="tone-card">
-          <span class="letter" aria-hidden="true">&#xE024;</span>
-          <span class="character-label">High tone</span>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <div class="nav-row">
+                <span class="nav-brand">HACHUKMA SOFTWARE</span>
+                <a href="../index.html" class="nav-back">Back</a>
+            </div>
         </div>
-      </section>
-
-      <div class="character-notes">
-        <h3>Pictorial letters and matching</h3>
-        <ul>
-          <li>
-            Each pictorial letter is paired with an example word and its sound.
-            Match the picture, letter, and word to build familiarity.
-          </li>
-        </ul>
-        <h3>About the /e/ and /i/ letters</h3>
-        <ul>
-          <li>
-            The Hachukma letter labeled <strong>/e/</strong> is shown with
-            <em>imang</em>, whose first sound is /e/.
-            <span class="character-note-glyph" aria-hidden="true">&#xE00E;</span>
-          </li>
-          <li>
-            The Hachukma letter labeled <strong>/i/</strong> is shown with
-            <em>aikha</em>. Its initial /ai/ is the acrophonic example for
-            this letter, not a separate Hachukma diphthong character.
-            <span class="character-note-glyph" aria-hidden="true">&#xE012;</span>
-          </li>
-        </ul>
-        <h3>Exceptions</h3>
-        <ul>
-          <li>
-            <em>Wasung</em> (bamboo tube) represents <strong>/ŋ/</strong>, heard
-            at the end of the word rather than its initial /w/.
-            <span class="character-note-glyph" aria-hidden="true">&#xE021;</span>
-          </li>
-          <li>
-            <em>rə</em> (to give) represents the schwa sound
-            <strong>/ə/</strong>, rather than the word's initial /r/.
-            <span class="character-note-glyph" aria-hidden="true">&#xE023;</span>
-          </li>
-        </ul>
-      </div>
-
-      <p class="cover-meta">37 characters · 26 letters · 10 numerals · 1 high-tone diacritic</p>
-    </section>
-
-    <section class="content-page page-break" aria-labelledby="words-heading">
-      <h2 class="section-heading" id="words-heading">Hachukma Character Recall Practice</h2>
-      <p class="section-intro">Use the Hachukma character chart to fill in the missing character in each word. Gentle, consistent practice will build your confidence and familiarity with the characters.</p>
-      <div class="word-grid" id="word-grid"></div>
-    </section>
-
-    <section class="content-page page-break" aria-labelledby="numbers-heading">
-      <h2 class="section-heading" id="numbers-heading">Hachukma Numeral Practice and 0–9 Guide</h2>
-      <p class="section-intro">Use each familiar number as a guide and the Hachukma numeral chart to complete the missing final Hachukma numeral. Gentle, consistent practice will help you become comfortable using Hachukma numerals with numbers.</p>
-      <div class="numeral-guide" id="numeral-guide" role="list" aria-label="Hachukma numerals zero through nine"></div>
-      <div class="number-grid" id="number-grid"></div>
-    </section>
-
-    
-   <section class="content-page disclaimer-page" aria-labelledby="disclaimer-heading">
-  <div class="disclaimer-panel">
-
-    <h2 class="section-heading" id="disclaimer-heading">
-      A Note for Every Learner
-    </h2>
-
-    <p>
-      This booklet is not an examination paper, an answer sheet,
-      or a test of anyone's knowledge. It is simply a learning
-      and practice resource created to help you recognise,
-      remember, and become familiar with the Hachukma letters,
-      numerals, and written characters.
-    </p>
-
-    <p>
-      Across these 33 pages of word and number exercises, you
-      will find familiar examples alongside spaces where
-      Hachukma characters are left incomplete. The purpose is
-      to give you an opportunity to recall the characters,
-      practise writing them, and gradually strengthen your
-      memory. You do not need to know every word or number
-      beforehand. Even if some examples are unfamiliar or
-      certain words and numbers are new to you, the reference
-      charts and character guides are there to help you.
-    </p>
-
-    <p>
-      Think of this booklet as a companion for learning rather
-      than something you need to complete perfectly. You can
-      refer back to the charts, look at the example words,
-      trace the characters, and practise at your own pace.
-      There is no pressure to finish everything at once.
-      Every attempt gives you another opportunity to become
-      more comfortable with the script.
-    </p>
-
-    <p>
-      Hachukma is a neographic script developed during
-      2025–2026. This booklet is an independent educational
-      resource intended to support character recognition,
-      memorisation, and writing practice. It is not an official
-      publication, endorsement, or statement of recognition
-      by the Government of Tripura or any community. Learning,
-      sharing, or using the script is entirely voluntary.
-    </p>
-
-    <p>
-      We encourage everyone to approach language and script
-      learning with curiosity, patience, and respect.
-      Language and cultural practices are meaningful to the
-      people connected with them, and their perspectives
-      deserve thoughtful consideration.
-    </p>
-
-    <div class="disclaimer-contact">
-      <p>
-        <strong>Questions or suggestions?</strong>
-      </p>
-      <p>
-        Email:
-        <a href="mailto:hachukma@gmail.com">hachukma@gmail.com</a>
-      </p>
-      <p>
-        Website:
-        <a href="https://hachukma.github.io"
-           target="_blank"
-           rel="noopener noreferrer">
-          hachukma.github.io
-        </a>
-      </p>
-    </div>
-
-    <div class="learning-tips">
-      <h3>Some Gentle Learning Tips</h3>
-      <ul>
-        <li>Practise a few Hachukma characters every day.</li>
-        <li>Use the reference chart whenever you need a reminder.</li>
-        <li>Try recalling missing characters before looking at the chart.</li>
-        <li>Copy familiar words and numbers to improve your writing.</li>
-        <li>Revisit difficult characters whenever you have time.</li>
-        <li>Enjoy learning without worrying about mistakes.</li>
-      </ul>
-    </div>
-
-    <p class="learning-closing">
-      This is not about getting every answer right.
-      It is about learning, remembering, and discovering
-      one character at a time. Take your time, enjoy practising,
-      and let every page be another small step in your
-      Hachukma learning journey.
-    </p>
-
-    <p class="neography-date">
-      Hachukma Neography · 2025–2026
-    </p>
-
-  </div>
-</section>
+    </nav>
 
 
+    <!-- DOWNLOAD -->
 
-  </main>
+    <section id="download-ime" class="download-main">
+        <h2>Hachukma Software – Desktop Version</h2>
+        <p>Full offline input method for Windows 10/11. Real‑time Roman to Hachukma conversion.</p>
 
-  <script>
-    const HACHUKMA_MAP = {
-      a: '\uE00A',
-      b: '\uE00B',
-      ch: '\uE00C',
-      d: '\uE00D',
-      e: '\uE00E',
-      ph: '\uE00F',
-      g: '\uE010',
-      h: '\uE011',
-      i: '\uE012',
-      j: '\uE013',
-      k: '\uE014',
-      l: '\uE015',
-      m: '\uE016',
-      n: '\uE017',
-      o: '\uE018',
-      p: '\uE019',
-      th: '\uE01A',
-      r: '\uE01B',
-      s: '\uE01C',
-      t: '\uE01D',
-      u: '\uE01E',
-      kh: '\uE01F',
-      w: '\uE020',
-      ng: '\uE021',
-      y: '\uE022',
-      'ə': '\uE023',
-      '0': '\uE000',
-      '1': '\uE001',
-      '2': '\uE002',
-      '3': '\uE003',
-      '4': '\uE004',
-      '5': '\uE005',
-      '6': '\uE006',
-      '7': '\uE007',
-      '8': '\uE008',
-      '9': '\uE009',
-      '-': '-'
-    };
+        <!-- Security Notice -->
+        <div class="security-notice">
+            <div class="content">
+                <p><strong>Code‑signing not implemented</strong> — This software is not yet signed with a digital certificate.</p>
+                <p>When you run the installer, Windows may show a <strong>"Windows protected your PC"</strong> or <strong>"Unknown publisher"</strong> warning. This is <strong>normal</strong> for unsigned software.</p>
+                <p><strong>The software is safe</strong> — you can proceed by clicking <em>"More info"</em> → <em>"Run anyway"</em>.</p>
+                <span class="highlight">Publisher name in <strong>Control Panel &gt; Programs &amp; Features</strong>: <code>Anan Debbarma</code></span>
+            </div>
+        </div>
 
-    const DIGRAPHS = ['ch', 'ph', 'th', 'kh', 'ng'];
-    const vowels = ['a', 'e', 'i', 'o', 'u', 'ə'];
-    const consonants = [
-      'b', 'ch', 'd', 'ph', 'g', 'h', 'j', 'k', 'l', 'm',
-      'n', 'p', 'th', 'r', 's', 't', 'kh', 'w', 'ng', 'y'
-    ];
-    const digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-
-    function toHachukmaTokens(latin) {
-      const tokens = [];
-      let index = 0;
-      const lower = latin.toLowerCase();
-
-      while (index < lower.length) {
-        const digraph = DIGRAPHS.find(candidate => lower.startsWith(candidate, index));
-        if (digraph) {
-          tokens.push(digraph);
-          index += digraph.length;
-          continue;
-        }
-
-        const character = String.fromCodePoint(lower.codePointAt(index));
-        tokens.push(character);
-        index += character.length;
-      }
-
-      return tokens;
-    }
-
-    function toHachukma(latin) {
-      return toHachukmaTokens(latin)
-        .map(token => HACHUKMA_MAP[token] !== undefined ? HACHUKMA_MAP[token] : token)
-        .join('');
-    }
-
-    // Add more entries to either list to extend the booklet.
-    const words = [
-
-        "bisingo","bisma","bithi","biyang","bləisa","bomo","borai","bobo","bokhorok","bokong","bokrong",
-        "bol","bolong","bomdi","bompharai","bomrai","bomtha","bomtok","bomung","bongso","bono","bor","borai","boro",
-        "borokrok","borokno","bosongni","bosongno","bothob","botowa","boyar","brəi","brəio","brum",
-         "bubar","buchuk","buduk","bui","bujak","bukhugo","bukhuk","bukung","bukur","bului","bumukhang","bumun",
-        "buphang","bupra","bura","burai","buro","busalai","buwa","buya","cha","chakha","chathok","chaya","chadi",
-        "chakhui","chalak","chana","chanduk","chap","chati","cheng","chəng","chəngsacha","chərai","chibuk","chirikhok",
-        "chumdi","chumui","chuwan","dagidi","dagimung","daina","daiti","dakti","dangdol","daruma","denta",
-
-        "khajuri","khak","khakcha","khaksa","khaphang","kharəi","khatang",
-        ,"khenta","kheto","khəlai","khəna","khənakha","khənaya","khibinai","khiklai","khitar","khlai",
-        "khowa","khobjak","khogəi","khok","kholob","khorang","khoroksani","khoroksano","khoroktham","khowa","khuk",
-        "khukchui","khum","khumbar","khumpui","khunai","khunju","khuri","khutung","kiching","kinar","kiphil",
-
-        "kiphiləi","kirio","kirikha","kiriya","kirima","kirimasingcha","kisi","klai","klaiəi","klaijak","koldi",
-        "kondi","konla","kora","kormo","kosok","kosom","kothok","kothoma","kothor","kotor","kotorma","kubui",
-        "kuksa","kulum","kumun","kuna","kuplung","kuri","kurma","kusu","kuthuk","kutuk","kutul",
-
-        "kutung","lachio","lachimasingcha","lachiya","laibuma","laijak","laikha","laina","laio","lama",
-        "langa","langi","langma","langta","larima","latha","lobmani","logi","luku","mai","maichalam","mairang",
-        "maknəi","maktham","malkhung","manəi","mangphili","mani","mankha","mano","manthok","manui","manya","mari","masa",
-        ,"masing","mayung","məito","məkhui","mənui","məsadi","masandui","mətai","mikhumu","milik",
-        "misorom","mithik","motok","muchung","muchungma","muktəi","mung","mungsa","mura","musi",
-        "musuk","muwa","muya","nai","naithok","naithokya","nakha","nana","nango","nasik","nasing","nasingdi",
-        "nathong","naya","nəngjak","nini","nogo","nokhao","nophang","norok","nugo","nugui","nuhur",
-
-        "nuk","nukha","nukhung","nukjak","nukmani","nukya","okra","omaio","omo","omthai","onchi",
-       
-        ,"orono","pai","paibo","paidi","painai","paiya","pətap","pətapsa",
-        "phaikaham","phaikha","phaidi","phaina","phaio","phaiya","phano","phantok","pharok","pharuk","phataro",
-        "phatra","phərəng","philik","phiyok","phola","phula","phung","phunuk","phunuknai","phurkha",
-
-        "phusunga","pukhiri","pun","punjuwa",
-        
-        "radi","rai","raidang","rang","rə","rəjagəi","rəjak",
-        "rəjakma","rəjaknai","rəkhəlai","rəma","rəmani","rənai","rəng","rignai","rikha",
-        "rimi","riphrik","riya","rohor","rohorjak","rom","rəya",
-        
-        "sadi","sai","saichung",
-        "sajak","sak","saklaina","sakolom","salo","salsani","saltham","sama","samani","samano",
-        "samung","sanai","sanja","sao","sarik","satok","saya","seleng","seler","seng","sengkrak","səijak",
-         "səkak","səkdi","səlai","səng","sicha",
-        "sikha","sikli","silok","siluk","simi","simino","sina","sinai","sindrai","sini","sinino","sio","sitra","siya",
-        "skango","smai","snamjak","snamnai","snamo","soi","sok","sokdi","soni","tak","takhum","tamna",
-
-        "tamono","tangəi","tango","tangmani","tangna","tangnai","tangsa","tapsa","tekto","tha",
-        "thago","thaichuk","thaichumui","thaipung","thalik","tham","thamchi","thampui","thangdi","thangəi","thango",
-        "thangya","thapala","thapha","thapla","thenta","thəng","thok","thoyam","thung","tok",
-        "tokkhi","toksa","toktəi","toling","tong","tongthok","tongdi","tongo","unklog","ura",
-        "wacheng","waisa","wakhung","wamalang","wanamasingcha","wansuk","waphra","waruk","wasəng","wasong",
-        "wasung","watəi","wathui","watui","wayung","yabrəi","yachak","yachang","yak","yakrai","yaksi","yaphang",
-        "yaphang","yaphar","yapharjak","yarok","yasi","yasing","yasku","yok","yong","yongla",
-
-        
-        "dəkhəi","doga","dolsa","doma","dopha","dum","əngya","əngjak","əngkha",
-        ,"geguma","gədal","gənang","glak","golari","gonga","gosinai","gosio",
-        "gra","gudok","hache","haching","hachuk","hadului","haino","hake","hakor","hamjak","hao","haphang",
-        "dəkhəi","doga","dolsa","doma","dopha",
-      
-        ,"haching","hachuk","hadului","haino","hakor","hamjak","hao","haphang",
-       
-        "haphung","harung","haya","hən","hənjak","həno","himdi","himo","hok","hoki","homchang","hor","huijak",
-        "huk","huldi","hus","imang","jala","jilik","jolijak","jora","jorsa","joto","jotoni","jotono",
-        
-        ,"kesep","kəbai","kəbang","kəbuk","kəchak","kəchar","kəkha",
-         "kəlai","kəlui","kəmai","kənəi","kəphur","kəplai","kəprap","kərəng","kəsap",
-        "kəsar","kətəi","kəthang","kəthung","khaching","khachik","khachuk","khaichor","khairok",
-        
-        "kaisa","kangnəi","kangsa","kanjak","kaya","kebeng","kebo","keiseng","kenar",
-
-    ];
-
-    const numbers = [
-      '50', '76', '34', '89', '12', '67', '45', '90',
-      '23', '58', '41', '92', '36', '74', '15', '63',
-      '28', '81', '39', '57', '26', '94', '32', '68',
-      '17', '70', '84', '21', '59', '13',
-      '10', '14', '16', '18', '19', '20', '24', '25', '27',
-      '29', '31', '35', '37', '38', '42', '43', '46', '47',
-      '48', '49', '52', '53', '54', '56', '61', '62', '64',
-      '65', '69', '71', '72', '73', '75', '78', '82', '83',
-      '85', '86', '87', '93', '95', '96', '97', '98', '99',
-      '100', '101', '102', '103', '104', '105', '106', '107', '108',
-      '109', '110', '111', '112', '113', '114', '115', '116', '117',
-      '118', '119', '120', '121', '122', '123', '124', '125', '126',
-      '127', '128', '129', '130', '131', '132', '133', '134', '135',
-      '136', '137', '138', '139', '140', '141', '142', '143', '144'
+  
+        <div style="margin-top:8px;">
+            <div style="text-align:center;margin-bottom:12px;">
+            </div>
+            <div class="ime-dual">
+                <div class="ime-card">
+                    <div class="version-badge">v2.0</div>
+                    <h3>Windows hachukma IME Engine</h3>
+                    <p>Download from Google Drive<br />Hachukma-installer zip & extract  (11.3MB)</p>
+                    <a href="https://drive.google.com/file/d/1Bm2B1bZdD2dzHYzM3Ng9HKC96YVQ9VEs/view?usp=sharing" class="download-btn">Download installer</a>
+                    <div class="github-note">✔️ Active download</div>
+                </div>
+                <div class="ime-card">
+                    <div class="version-badge">v1.0</div>
+                    <h3>Android APK</h3>
+                    <p>Download the APK for Android<br />Install directly on your device (6.7MB)</p>
+                    <a href="../downloads/app-release.apk" class="download-btn">Download APK</a>
+                    <div class="github-note">✔️ Active download</div>
+                </div>
+            </div>
+        </div>
 
       
-    ];
+        <div style="margin-top:40px;padding-top:28px;border-top:2px dashed #e2e8f0;">
+            <div style="text-align:center;margin-bottom:16px;">
+                <span style="font-size:1.1rem;font-weight:600;color:#1e293b;">Font Packages</span>
+                <span style="color:#64748b;font-size:0.9rem;margin-left:12px;">— available for all platforms</span>
+            </div>
+            <div class="download-flex">
+                <div class="download-card">
+                    <div class="version-badge">Font Package</div>
+                    <h3>Hachukma Font</h3>
+                    <p>TrueType font for all OS<br />View &amp; print Hachukma glyphs</p>
+                    <a href="../downloads/Hachukma-Regular.ttf" class="download-btn">Download TTF</a>
+                </div>
+                <div class="download-card">
+                    <div class="version-badge">Web Font</div>
+                    <h3>WOFF Format</h3>
+                    <p>For websites &amp; web apps<br />Embed Hachukma script</p>
+                    <a href="../downloads/Hachukma-Regular.woff" class="download-btn">Download WOFF</a>
+                </div>
+            </div>
+            <div class="font-license-box">
+                <a href="../downloads/Hachukma-Font-LICENSE.txt" class="font-license-btn" target="_blank" rel="noopener">
+                    Read the Hachukma font license
+                </a>
+            </div>
+        </div>
+    </section>
 
-    function addPracticeCard(grid, value, cardClass, rowNumber) {
-      const card = document.createElement('article');
-      card.className = cardClass;
+    <section id="screenshots" class="screenshot-section">
+        <h2>Hachukma in Action</h2>
+        <p class="lead" style="margin-bottom:20px;">Preview of the desktop input method software interface — v2.0</p>
 
-      const number = document.createElement('span');
-      number.className = 'row-number';
-      number.textContent = rowNumber;
+        <div class="screenshot-wrapper">
+            <img src="../image/hachukma.png" alt="Hachukma IME screenshot" />
+        </div>
 
-      const tokens = toHachukmaTokens(value);
-      const middleIndex = Math.floor(tokens.length / 2);
-      const missingIndex = rowNumber % 2 === 1
-        ? middleIndex
-        : tokens.length - 1;
-      const prefixTokens = tokens.slice(0, missingIndex);
-      const suffixTokens = tokens.slice(missingIndex + 1);
-      const prompt = document.createElement('div');
-      prompt.className = 'cloze-prompt';
-      prompt.textContent = value;
+        <div class="screenshot-note">
+            The notepad shows both Hachukma script and Roman transliteration side by side. Supports custom themes, word count, typing practice, and tone diacritic via double‑tap 'p'.
+        </div>
+    </section>
 
-      const answerRow = document.createElement('div');
-      answerRow.className = 'cloze-answer-row';
 
-      const prefix = document.createElement('span');
-      prefix.className = 'cloze-prefix';
-      prefix.textContent = toHachukma(prefixTokens.join(''));
-      prefix.setAttribute('lang', 'und');
+    <!-- FEATURES -->
 
-      const answerUnderline = document.createElement('span');
-      answerUnderline.className = 'answer-underline';
-      answerUnderline.setAttribute('aria-label', `Write the missing Hachukma character for ${value}`);
+    <section id="features">
+        <h2>Notepad Features &amp; Smart Transliteration</h2>
+        <p class="lead" style="margin-bottom:16px;">The Hachukma IME engine is built for efficiency and accuracy. Here's what you get out of the box:</p>
 
-      const suffix = document.createElement('span');
-      suffix.className = 'cloze-suffix';
-      suffix.textContent = toHachukma(suffixTokens.join(''));
-      suffix.setAttribute('lang', 'und');
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Themes</h3>
+                <p>Switch between light, dark, and other available color schemes. Reduce eye strain and choose a look that feels comfortable during long typing sessions.</p>
+            </div>
 
-      answerRow.append(prefix, answerUnderline, suffix);
+            <div class="feature-card">
+                <h3>Font Size</h3>
+                <p>Adjust the displayed Hachukma font size in real time, from small to large, for a more comfortable reading and typing experience.</p>
+            </div>
 
-      const cardContents = [number, prompt, answerRow];
-      if (cardClass === 'word-card') {
-        const characterCount = tokens.filter(token => HACHUKMA_MAP[token] !== undefined).length;
-        const count = document.createElement('span');
-        count.className = 'character-count';
-        count.textContent = `${characterCount} ${characterCount === 1 ? 'character' : 'characters'}`;
-        count.setAttribute('aria-label', `${characterCount} Hachukma characters`);
-        cardContents.push(count);
-      }
+            <div class="feature-card">
+                <h3>Visual Error Detection</h3>
+                <p>If a word is typed using an incorrect character sequence, the IME engine automatically highlights the affected letters in <strong style="color:#dc2626;">red-strike</strong>. This provides instant feedback and helps identify mistakes while learning the correct character forms.</p>
+            </div>
 
-      card.append(...cardContents);
-      grid.appendChild(card);
-    }
+            <div class="feature-card">
+                <h3>Save &amp; Share</h3>
+                <p>Save your typing preferences to a file and share it whenever needed. Anyone using the same software can load the file and instantly get the same typing experience without having to adjust anything manually.</p>
+                <div style="margin-top:8px;font-size:0.85rem;color:#475569;background:#eef2ff;padding:6px 12px;border-radius:6px;display:inline-block;">
+                </div>
+            </div>
+        </div>
+    </section>
 
-    function addReferenceCard(grid, label, spelling, imageFile) {
-      const card = document.createElement('article');
-      card.className = imageFile ? 'character-card' : 'character-card character-card--single';
+    <!-- KEYBOARD GUIDE -->
 
-      const source = document.createElement('div');
-      source.className = 'character-label';
-      source.textContent = label;
+    <section id="keyboard">
+        <h2>Keyboard Guide (Input Key → Glyph)</h2>
+        <p class="lead" style="margin-bottom:12px;">
+            Press these keys on your physical keyboard to type the corresponding Hachukma glyph.
+            Each key represents a single consonant character &amp; a regular vowel/digit.
+        </p>
+        <div class="keyboard" id="keyboardGrid"></div>
+        <p class="lead" style="margin-top:20px;">
+            Double‑tap <kbd>p</kbd> quickly → tone high diacritic
+            <span class="hachukma-glyph">&#xE024;</span> (custom diacritic – U+E024).
+        </p>
+    </section>
 
-      const hachukma = document.createElement('div');
-      hachukma.className = 'letter';
-      hachukma.textContent = spelling;
-      hachukma.setAttribute('lang', 'und');
 
-      const content = document.createElement('div');
-      content.className = 'character-card-content';
-      content.appendChild(hachukma);
-      card.append(source, content);
-      if (imageFile) {
-        const illustration = document.createElement('img');
-        illustration.className = 'character-illustration';
-        illustration.src = `../image/${imageFile}`;
-        illustration.alt = `Illustration for the Hachukma letter ${label}`;
-        card.appendChild(illustration);
-      }
-      grid.appendChild(card);
-    }
+    <!-- UNICODE REFERENCE -->
 
-    const vowelGrid = document.getElementById('vowel-grid');
-    vowels.forEach(letter => addReferenceCard(
-      vowelGrid,
-      letter,
-      HACHUKMA_MAP[letter],
-      letter === 'ə' ? 'ɘ.png' : `${letter}.png`
-    ));
+    <section id="unicode">
+        <h2>Unicode Reference (PUA Mapping)</h2>
 
-    const consonantGrid = document.getElementById('consonant-grid');
-    consonants.forEach(letter => addReferenceCard(
-      consonantGrid,
-      letter,
-      HACHUKMA_MAP[letter],
-      `${letter}.png`
-    ));
+        <!-- PUA Disclaimer with updated conditional statement -->
+        <div class="pua-notice">
+            <div class="content">
+                <p><strong>PUA Codepoint Status — Hachukma uses U+E000 to U+E024</strong></p>
+                <p>Hachukma currently does <strong>not</strong> use registered PUA code points and has not submitted any PUA registration proposal.</p>
+                <p>This status will remain until the Hachukma script is accepted by the Kokborok speakers. <strong>If the Kokborok speakers accept the script, then a PUA registration proposal will be made.</strong></p>
+                <span class="highlight">
+                   <strong>Future:</strong> If accepted by the relevant standards body, a formal proposal will be submitted to the Unicode Consortium to allocate official, universal codepoints for the Kokborok script.
+                </span>
+            </div>
+        </div>
 
-    const digitGrid = document.getElementById('digit-grid');
-    digits.forEach(digit => addReferenceCard(digitGrid, digit, HACHUKMA_MAP[digit]));
+        <!-- Metrics Box -->
+        <div class="metrics-box">
+            <h3>Tone Glyph Metrics (U+E024) – Font‑Internal Values</h3>
+            <p>These are the exact OpenType metrics and anchor coordinates used in the <strong>Hachukma-Regular.ttf</strong> font to position the tone high diacritic above the base letter. These values were tuned to work correctly in the Windows IME and on the web.</p>
+            <div class="metrics-table">
+                <span class="label">Width:</span><span>0 (zero advance width – combining mark)</span>
+                <span class="label">Left Side Bearing (LSB):</span><span>-100</span>
+                <span class="label">Right Side Bearing (RSB):</span><span>55</span>
+                <span class="label">Anchor Type:</span><span>mark (GPOS lookup “mark”)</span>
+                <span class="label">Anchor Name:</span><span>top</span>
+                <span class="label">Glyph Origin:</span><span>Bottom‑center at (0,0); shape extends upward (negative Y)</span>
+                <span class="label">Base Anchor (on letters):</span><span>top, X≈500, Y≈top of letter (e.g., -600)</span>
+            </div>
+            <p style="margin-top:12px;font-size:0.8rem;">Note: The previous anchor X/Y offsets and negative RSB range have been superseded by the corrected LSB (-100) and RSB (55) values from the font file.</p>
+        </div>
 
-    const wordsPerPage = 18;
-    const wordGridPages = [document.getElementById('word-grid')];
-    const numberPage = document.getElementById('numbers-heading').parentElement;
-    document.getElementById('words-heading').textContent =
-      'Hachukma Character Recall Practice';
+        <p class="lead">Click copy to get mapping (e.g., <code>c =  (U+E00C) – ch</code>). “Copy All” for the full table.</p>
 
-    for (let start = wordsPerPage; start < words.length; start += wordsPerPage) {
-      const pageNumber = wordGridPages.length + 1;
-      const end = Math.min(start + wordsPerPage, words.length);
-      const section = document.createElement('section');
-      section.className = 'content-page page-break';
-      section.setAttribute('aria-labelledby', `words-heading-${pageNumber}`);
+        <div style="margin-bottom:15px;">
+            <button id="copyAllBtn" class="btn primary">Copy All Mappings</button>
+        </div>
 
-      const heading = document.createElement('h2');
-      heading.className = 'section-heading';
-      heading.id = `words-heading-${pageNumber}`;
-      heading.textContent = 'Hachukma Character Recall Practice';
+        <div style="overflow-x:auto;">
+            <table id="unicodeTable">
+                <thead>
+                    <tr>
+                        <th>Glyph</th>
+                        <th>Unicode</th>
+                        <th>Input Key</th>
+                        <th>Description</th>
+                        <th>Copy</th>
+                    </tr>
+                </thead>
+                <tbody id="unicodeTableBody"></tbody>
+            </table>
+        </div>
+    </section>
 
-      const intro = document.createElement('p');
-      intro.className = 'section-intro';
-      intro.textContent = 'Use the Hachukma character chart to fill in the missing character in each word. Gentle, consistent practice will build your confidence and familiarity with the characters.';
 
-      const grid = document.createElement('div');
-      grid.className = 'word-grid';
-      section.append(heading, intro, grid);
-      numberPage.parentElement.insertBefore(section, numberPage);
-      wordGridPages.push(grid);
-    }
 
-    words.forEach((word, index) => {
-      const page = Math.floor(index / wordsPerPage);
-      addPracticeCard(wordGridPages[page], word, 'word-card', index + 1);
-    });
+    <script>
+        (function() {
+            // 1. KEYBOARD GUIDE DATA
+            var guideData = [
+                { key: 'a', glyph: '\uE00A', name: 'a' },
+                { key: 'b', glyph: '\uE00B', name: 'b' },
+                { key: 'c', glyph: '\uE00C', name: 'ch' },
+                { key: 'd', glyph: '\uE00D', name: 'd' },
+                { key: 'e', glyph: '\uE00E', name: 'e' },
+                { key: 'f', glyph: '\uE00F', name: 'ph' },
+                { key: 'g', glyph: '\uE010', name: 'g' },
+                { key: 'h', glyph: '\uE011', name: 'h' },
+                { key: 'i', glyph: '\uE012', name: 'i' },
+                { key: 'j', glyph: '\uE013', name: 'j' },
+                { key: 'k', glyph: '\uE014', name: 'k' },
+                { key: 'l', glyph: '\uE015', name: 'l' },
+                { key: 'm', glyph: '\uE016', name: 'm' },
+                { key: 'n', glyph: '\uE017', name: 'n' },
+                { key: 'o', glyph: '\uE018', name: 'o' },
+                { key: 'p', glyph: '\uE019', name: 'p' },
+                { key: 'q', glyph: '\uE01A', name: 'th' },
+                { key: 'r', glyph: '\uE01B', name: 'r' },
+                { key: 's', glyph: '\uE01C', name: 's' },
+                { key: 't', glyph: '\uE01D', name: 't' },
+                { key: 'u', glyph: '\uE01E', name: 'u' },
+                { key: 'v', glyph: '\uE01F', name: 'kh' },
+                { key: 'w', glyph: '\uE020', name: 'w' },
+                { key: 'x', glyph: '\uE021', name: 'ng' },
+                { key: 'y', glyph: '\uE022', name: 'y' },
+                { key: 'z', glyph: '\uE023', name: 'ə' },
+                { key: '0', glyph: '\uE000', name: '0' },
+                { key: '1', glyph: '\uE001', name: '1' },
+                { key: '2', glyph: '\uE002', name: '2' },
+                { key: '3', glyph: '\uE003', name: '3' },
+                { key: '4', glyph: '\uE004', name: '4' },
+                { key: '5', glyph: '\uE005', name: '5' },
+                { key: '6', glyph: '\uE006', name: '6' },
+                { key: '7', glyph: '\uE007', name: '7' },
+                { key: '8', glyph: '\uE008', name: '8' },
+                { key: '9', glyph: '\uE009', name: '9' }
+            ];
 
-    const numbersPerPage = 46;
-    const numberGridPages = [document.getElementById('number-grid')];
-    const disclaimerPage = document.querySelector('.disclaimer-page');
-    document.getElementById('numbers-heading').textContent =
-      'Hachukma Numeral Practice and 0–9 Guide';
+            // 2. POPULATE KEYBOARD GRID
+            var keyboardContainer = document.getElementById('keyboardGrid');
+            if (keyboardContainer) {
+                guideData.forEach(function(item) {
+                    var div = document.createElement('div');
+                    div.className = 'key';
+                    div.innerHTML =
+                        '<div><strong>' + item.key + '</strong></div>' +
+                        '<div class="glyph">' + item.glyph + '</div>' +
+                        '<div style="font-size:0.7rem">' + item.name + '</div>';
+                    keyboardContainer.appendChild(div);
+                });
+            }
 
-    const numeralGuide = document.getElementById('numeral-guide');
-    digits.forEach(digit => {
-      const item = document.createElement('div');
-      item.className = 'numeral-guide-item';
-      item.setAttribute('role', 'listitem');
+            // 3. UNICODE TABLE DATA (includes tone glyph U+E024)
+            var tableData = [
+                ['\uE00A', 'U+E00A', 'a', 'a'],
+                ['\uE00B', 'U+E00B', 'b', 'b'],
+                ['\uE00C', 'U+E00C', 'c', 'ch'],
+                ['\uE00D', 'U+E00D', 'd', 'd'],
+                ['\uE00E', 'U+E00E', 'e', 'e'],
+                ['\uE00F', 'U+E00F', 'f', 'ph'],
+                ['\uE010', 'U+E010', 'g', 'g'],
+                ['\uE011', 'U+E011', 'h', 'h'],
+                ['\uE012', 'U+E012', 'i', 'i'],
+                ['\uE013', 'U+E013', 'j', 'j'],
+                ['\uE014', 'U+E014', 'k', 'k'],
+                ['\uE015', 'U+E015', 'l', 'l'],
+                ['\uE016', 'U+E016', 'm', 'm'],
+                ['\uE017', 'U+E017', 'n', 'n'],
+                ['\uE018', 'U+E018', 'o', 'o'],
+                ['\uE019', 'U+E019', 'p', 'p'],
+                ['\uE01A', 'U+E01A', 'q', 'th'],
+                ['\uE01B', 'U+E01B', 'r', 'r'],
+                ['\uE01C', 'U+E01C', 's', 's'],
+                ['\uE01D', 'U+E01D', 't', 't'],
+                ['\uE01E', 'U+E01E', 'u', 'u'],
+                ['\uE01F', 'U+E01F', 'v', 'kh'],
+                ['\uE020', 'U+E020', 'w', 'w'],
+                ['\uE021', 'U+E021', 'x', 'ng'],
+                ['\uE022', 'U+E022', 'y', 'y'],
+                ['\uE023', 'U+E023', 'z', 'ə'],
+                ['\uE000', 'U+E000', '0', '0'],
+                ['\uE001', 'U+E001', '1', '1'],
+                ['\uE002', 'U+E002', '2', '2'],
+                ['\uE003', 'U+E003', '3', '3'],
+                ['\uE004', 'U+E004', '4', '4'],
+                ['\uE005', 'U+E005', '5', '5'],
+                ['\uE006', 'U+E006', '6', '6'],
+                ['\uE007', 'U+E007', '7', '7'],
+                ['\uE008', 'U+E008', '8', '8'],
+                ['\uE009', 'U+E009', '9', '9'],
+                ['\uE024', 'U+E024', 'pp (double‑tap)', 'TONE HIGH diacritic']
+            ];
 
-      const label = document.createElement('span');
-      label.className = 'numeral-guide-label';
-      label.textContent = digit;
+            // 4. POPULATE UNICODE TABLE 
+            var tableBody = document.getElementById('unicodeTableBody');
+            if (tableBody) {
+                tableData.forEach(function(rowData) {
+                    var row = tableBody.insertRow();
 
-      const glyph = document.createElement('span');
-      glyph.className = 'numeral-guide-glyph';
-      glyph.textContent = HACHUKMA_MAP[digit];
-      glyph.setAttribute('lang', 'und');
+                    var glyphCell = row.insertCell(0);
+                    glyphCell.className = 'glyph-cell';
+                    glyphCell.textContent = rowData[0];
 
-      item.append(label, glyph);
-      numeralGuide.appendChild(item);
-    });
+                    var unicodeCell = row.insertCell(1);
+                    unicodeCell.textContent = rowData[1];
 
-    for (let start = numbersPerPage; start < numbers.length; start += numbersPerPage) {
-      const pageNumber = numberGridPages.length + 1;
-      const end = Math.min(start + numbersPerPage, numbers.length);
-      const section = document.createElement('section');
-      section.className = 'content-page page-break';
-      section.setAttribute('aria-labelledby', `numbers-heading-${pageNumber}`);
+                    var keyCell = row.insertCell(2);
+                    keyCell.textContent = rowData[2];
 
-      const heading = document.createElement('h2');
-      heading.className = 'section-heading';
-      heading.id = `numbers-heading-${pageNumber}`;
-      heading.textContent = 'Hachukma Numeral Practice and 0–9 Guide';
+                    var descCell = row.insertCell(3);
+                    descCell.textContent = rowData[3];
 
-      const intro = document.createElement('p');
-      intro.className = 'section-intro';
-      intro.textContent = 'Use each familiar number as a guide and the Hachukma numeral chart to complete the missing final Hachukma numeral. Gentle, consistent practice will help you become comfortable using Hachukma numerals with numbers.';
+                    var copyCell = row.insertCell(4);
+                    var copyBtn = document.createElement('button');
+                    copyBtn.textContent = 'Copy';
+                    copyBtn.className = 'copy-btn';
+                    var mapping = rowData[2] + ' = ' + rowData[0] + ' (' + rowData[1] + ') – ' + rowData[3];
+                    copyBtn.onclick = function() {
+                        navigator.clipboard.writeText(mapping).then(function() {
+                            alert('Copied: ' + mapping);
+                        });
+                    };
+                    copyCell.appendChild(copyBtn);
+                });
+            }
 
-      const grid = document.createElement('div');
-      grid.className = 'number-grid';
-      section.append(heading, intro, grid);
-      disclaimerPage.parentElement.insertBefore(section, disclaimerPage);
-      numberGridPages.push(grid);
-    }
+            // 5. COPY ALL MAPPINGs
+            var copyAllBtn = document.getElementById('copyAllBtn');
+            if (copyAllBtn) {
+                copyAllBtn.addEventListener('click', function() {
+                    var allMappings = tableData.map(function(r) {
+                        return r[2] + ' = ' + r[0] + ' (' + r[1] + ') – ' + r[3];
+                    }).join('\n');
+                    navigator.clipboard.writeText(allMappings).then(function() {
+                        alert('Copied ' + tableData.length + ' mappings');
+                    });
+                });
+            }
 
-    numbers.forEach((number, index) => {
-      const page = Math.floor(index / numbersPerPage);
-      addPracticeCard(numberGridPages[page], number, 'number-card', index + 1);
-    });
+            // 6. SMOOTH SCROLL FOR ANCHOR LINKS
+            document.querySelectorAll('.btn[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    var targetId = this.getAttribute('href');
+                    if (targetId && targetId !== '#') {
+                        e.preventDefault();
+                        var target = document.querySelector(targetId);
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+        })();
+    </script>
 
-    const printablePages = document.querySelectorAll(
-      'main.container > .cover, main.container > .content-page'
-    );
-    printablePages.forEach((page, index) => {
-      const pageTitle = document.createElement('p');
-      pageTitle.className = 'page-title';
-      pageTitle.setAttribute('aria-hidden', 'true');
-      pageTitle.textContent = 'Hachukma';
-      page.appendChild(pageTitle);
-
-      const pageNumber = document.createElement('div');
-      pageNumber.className = 'page-number';
-      pageNumber.setAttribute('aria-hidden', 'true');
-      pageNumber.textContent = index === printablePages.length - 1
-        ? ''
-        : index === 0
-          ? ''
-          : `Page ${index} of ${printablePages.length - 2}`;
-      page.appendChild(pageNumber);
-    });
-
-    document.getElementById('save-pdf').addEventListener('click', async () => {
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
-      }
-      window.print();
-    });
-  </script>
 </body>
 </html>
