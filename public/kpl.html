@@ -4,11 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Future Kokborok Programming Language (.kpl) — Local Concept Test</title>
-<link rel="stylesheet" href="../public/css/kpl.css">
+<link rel="stylesheet" href="../public/css/demo-ide.css">
 </head>
 <body>
 
 <header>
+    <div class="header-clock">
+        <span class="time-zone-label">Asia/Kolkata</span>
+        <time
+            class="kolkata-time"
+            id="kolkataClock"
+            role="timer"
+            aria-label="Live 12-hour time in Asia/Kolkata with AM or PM, displayed in Hachukma numerals"
+        ></time>
+    </div>
     <div class="header-inner">
         <h1>Future Kokborok <span>Programming Language (.kpl)</span></h1>
         <p>Concept test · local VS Code project · not released, not downloadable</p>
@@ -38,7 +47,7 @@ Everything shown here runs only on the author's own machine using VS Code, g++, 
         high-tone diacritic → <code>U+E024</code> (<code>_tone</code>).
         PUA is reserved for custom fonts and is not guaranteed to display on other devices —
         without the local Hachukma TTF installed, the browser shows empty boxes (tofu).
-        
+        The font is local only and not distributed.
     </div>
 
     <!-- OVERVIEW + FULL-WIDTH IMAGE -->
@@ -86,17 +95,17 @@ Everything shown here runs only on the author's own machine using VS Code, g++, 
 
     </section>
 
-    <!-- 35 KEYWORDS — 2 BOXES PER ROW -->
+    <!-- 25 KEYWORDS — 2 BOXES PER ROW -->
 
     <section class="card">
 
         <div class="section-head">
-            <h2>35 Core Language Keywords</h2>
+            <h2>33 Core Language Keywords</h2>
             <span class="hint">Hover any row for the full translation</span>
         </div>
 
         <p class="section-note">
-           The 35 keywords below represent the complete keyword set used in the current experiment. 
+           The 33 keywords below represent the complete keyword set used in the current experiment. 
            They cover program structure, input/output, data types, booleans, control flow, and functions / 
            logic. No KPL library system or library keywords are implemented in this experiment.
         </p>
@@ -118,7 +127,7 @@ Everything shown here runs only on the author's own machine using VS Code, g++, 
 
        <pre>g++ -std=c++17 raiba.cpp -o raiba.exe
 
-.\raiba.exe test.kpl</pre>
+        .\raiba.exe test.kpl</pre>
 
     <p style="font-size:.78rem;color:var(--muted);">
        Execution time: ~1.15 s (first run) · ~0.14 s (subsequent runs),
@@ -130,7 +139,7 @@ Everything shown here runs only on the author's own machine using VS Code, g++, 
 <footer>
     Future Kokborok Programming Language (.kpl) — local concept test, VS Code project<br>
     Not released · Not downloadable · No public compiler · PUA only, not universal Unicode<br>
-    Compiler: <strong>raiba</strong> · 35 keywords, no library words
+    Compiler: <strong>raiba</strong> · 33 keywords, no library words
 </footer>
 
 <script>
@@ -252,6 +261,102 @@ function toPUA(word) {
 
     return output;
 }
+
+const kolkataTimeFormatter = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h12"
+});
+
+function updateClockDigits(clock, timeText) {
+    const digitSlots = clock.querySelectorAll(".clock-digit");
+
+    if (digitSlots.length === 0) {
+        clock.replaceChildren(...Array.from(timeText, character => {
+            if (!/\d/.test(character)) {
+                const separator = document.createElement("span");
+                separator.className = "clock-separator";
+                separator.textContent = character;
+                return separator;
+            }
+
+            const slot = document.createElement("span");
+            slot.className = "clock-digit";
+            slot.dataset.value = character;
+
+            const digit = document.createElement("span");
+            digit.className = "clock-digit-value clock-digit-current";
+            digit.textContent = toPUA(character);
+            slot.append(digit);
+            return slot;
+        }));
+        return;
+    }
+
+    let digitIndex = 0;
+    for (const character of timeText) {
+        if (!/\d/.test(character)) {
+            continue;
+        }
+
+        const slot = digitSlots[digitIndex];
+        if (slot.dataset.value !== character) {
+            slot.dataset.value = character;
+            const current = slot.querySelector(".clock-digit-current");
+
+            if (digitIndex < 6) {
+                current.classList.remove("clock-digit-incoming");
+                current.textContent = toPUA(character);
+                void current.offsetWidth;
+                current.classList.add("clock-digit-incoming");
+                current.onanimationend = () => {
+                    current.classList.remove("clock-digit-incoming");
+                    current.onanimationend = null;
+                };
+            } else {
+                current.textContent = toPUA(character);
+            }
+        }
+
+        digitIndex++;
+    }
+}
+
+function updateKolkataClock() {
+    const now = new Date();
+    const parts = kolkataTimeFormatter.formatToParts(now);
+    const getPart = type => {
+        const part = parts.find(item => item.type === type);
+        if (!part) {
+            throw new Error(`Missing ${type} part in Kolkata clock time`);
+        }
+        return part.value;
+    };
+    const milliseconds = String(now.getMilliseconds()).padStart(3, "0");
+    const clock = document.getElementById("kolkataClock");
+
+    if (!clock) {
+        throw new Error("Kolkata clock display was not found");
+    }
+
+    const timeText =
+        `${getPart("hour")}:${getPart("minute")}:${getPart("second")}.${milliseconds}`;
+    updateClockDigits(clock, timeText);
+
+    let period = clock.querySelector(".clock-period");
+    if (!period) {
+        period = document.createElement("span");
+        period.className = "clock-period";
+        clock.append(period);
+    }
+    period.textContent = getPart("dayPeriod").toUpperCase();
+    clock.dateTime = now.toISOString();
+    requestAnimationFrame(updateKolkataClock);
+}
+
+updateKolkataClock();
 
 
 
