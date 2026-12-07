@@ -479,6 +479,7 @@
             text-align: center;
             font-weight: 700;
             background: #f8fafc;
+            color: #297c7c;
             transition: 0.1s;
         }
 
@@ -495,6 +496,12 @@
             margin: 8px 0;
             letter-spacing: normal;
             font-weight: normal;
+            color: #297c7c;
+        }
+
+        .hachukma-glyph {
+            font-family: 'Hachukma', 'Segoe UI Symbol', monospace;
+            color: #297c7c;
         }
 
         /* ===== UNICODE TABLE ===== */
@@ -522,10 +529,11 @@
             font-weight: 600;
         }
 
-        .glyph-cell {
+        #unicodeTable .glyph-cell {
             font-family: 'Hachukma', 'Segoe UI Symbol', monospace;
             font-size: 1.8rem;
             text-align: center;
+            color: #297c7c;
         }
 
         .copy-btn {
