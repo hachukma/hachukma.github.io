@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   
+
     <title>Kokborok Numerals – Lekhamung</title>
-    <meta name="description" content="A complete guide to Kokborok numerals (Lekhamung) using the Hachukma script digits and PUA letters, with Roman numerals (no zero)." />
-    <meta name="robots" content="index, follow" /> 
+    <meta name="description" content="Kokborok numerals 0 through 9 shown with Hindu-Arabic, Roman, and Hachukma numerals." />
+    <meta name="robots" content="index, follow" />
     <link rel="stylesheet" href="../public/css/numerals.css">
-
-
+    
 </head>
 
 <body>
@@ -20,467 +19,54 @@
     </nav>
 
     <main class="container">
-
         <header class="hero">
             <h1>Kokborok <span class="accent">Numerals</span></h1>
-            <p class="subtitle">
-                <strong>Lekhamung</strong> — the Kokborok counting system. This page presents the numerals using the <strong>Hachukma</strong> script. Numbers are shown with Arabic numerals, Hachukma digit representations, the Kokborok numeral, its representation in Hachukma PUA characters, and Roman numerals (where applicable; Roman has no zero).
-            </p>
+            <p class="subtitle">The Kokborok numerals 0 through 9 shown with Hindu-Arabic, Roman, and Hachukma representations.</p>
         </header>
 
-        <!-- Hachukma Digits -->
-        <div class="block" id="digits">
-            <h2>Hachukma Digits (0–9)</h2>
-            <p>
-                The Hachukma script has its own set of numeral symbols. The table below lists the <strong>digits</strong> (the individual symbols) 0 through 9, showing each Hachukma glyph alongside its corresponding Arabic digit and Roman numeral equivalent. Since the Roman numeral system has no symbol for zero, that entry is left blank.
-            </p>
-
-            <div class="digit-grid">
-                <div class="digit-item zero-box">
-                    <span class="digit">&#xE000;</span>
-                    <span class="label">0</span>
-                    <span class="value"></span>
-                </div>
-                <div class="digit-item">
-                    <span class="digit">&#xE001;</span>
-                    <span class="label">1</span>
-                    <span class="value">I</span>
-                </div>
-                <div class="digit-item">
-                    <span class="digit">&#xE002;</span>
-                    <span class="label">2</span>
-                    <span class="value">II</span>
-                </div>
-                <div class="digit-item">
-                    <span class="digit">&#xE003;</span>
-                    <span class="label">3</span>
-                    <span class="value">III</span>
-                </div>
-                <div class="digit-item">
-                    <span class="digit">&#xE004;</span>
-                    <span class="label">4</span>
-                    <span class="value">IV</span>
-                </div>
-                <div class="digit-item">
-                    <span class="digit">&#xE005;</span>
-                    <span class="label">5</span>
-                    <span class="value">V</span>
-                </div>
-                <div class="digit-item">
-                    <span class="digit">&#xE006;</span>
-                    <span class="label">6</span>
-                    <span class="value">VI</span>
-                </div>
-                <div class="digit-item">
-                    <span class="digit">&#xE007;</span>
-                    <span class="label">7</span>
-                    <span class="value">VII</span>
-                </div>
-                <div class="digit-item">
-                    <span class="digit">&#xE008;</span>
-                    <span class="label">8</span>
-                    <span class="value">VIII</span>
-                </div>
-                <div class="digit-item">
-                    <span class="digit">&#xE009;</span>
-                    <span class="label">9</span>
-                    <span class="value">IX</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Basic Numerals -->
         <div class="block" id="basic-numbers">
-            <h2>Basic Kokborok Numerals (0–10)</h2>
-            <p>
-                The fundamental counting <strong>numbers</strong> in Kokborok. These are the building blocks for all larger numbers. Each <strong>numeral</strong> is shown with its Arabic number, Roman numeral, Hachukma digit representation, Kokborok numeral, and Hachukma script.
-            </p>
-
+            <h2>Basic Numerals (0–9)</h2>
             <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
-                            <th>Number</th>
+                            <th>Hindu-Arabic</th>
                             <th>Roman</th>
                             <th>Hachukma Digit</th>
                             <th>Kokborok Numeral</th>
                             <th>Hachukma Script</th>
-                            <th>English</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>0</td>
-                            <td class="zero-hachukma"></td>
-                            <td class="hachukma"><span class="hachukma">&#xE000;</span></td>
-                            <td><strong>bukcha</strong></td>
-                            <td><span class="hachukma small">&#xE00B;&#xE01E;&#xE014;&#xE00C;&#xE00A;</span></td>
-                            <td>zero</td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>I</td>
-                            <td><span class="hachukma">&#xE001;</span></td>
-                            <td><strong>sa</strong></td>
-                            <td><span class="hachukma small">&#xE01C;&#xE00A;</span></td>
-                            <td>one</td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>II</td>
-                            <td><span class="hachukma">&#xE002;</span></td>
-                            <td><strong>nəi</strong></td>
-                            <td><span class="hachukma small">&#xE017;&#xE023;&#xE012;</span></td>
-                            <td>two</td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>III</td>
-                            <td><span class="hachukma">&#xE003;</span></td>
-                            <td><strong>tham</strong></td>
-                            <td><span class="hachukma small">&#xE01A;&#xE00A;&#xE016;</span></td>
-                            <td>three</td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td>IV</td>
-                            <td><span class="hachukma">&#xE004;</span></td>
-                            <td><strong>brəi</strong></td>
-                            <td><span class="hachukma small">&#xE00B;&#xE01B;&#xE023;&#xE012;</span></td>
-                            <td>four</td>
-                        </tr>
-                        <tr>
-                            <td>5</td>
-                            <td>V</td>
-                            <td><span class="hachukma">&#xE005;</span></td>
-                            <td><strong>ba</strong></td>
-                            <td><span class="hachukma small">&#xE00B;&#xE00A;</span></td>
-                            <td>five</td>
-                        </tr>
-                        <tr>
-                            <td>6</td>
-                            <td>VI</td>
-                            <td><span class="hachukma">&#xE006;</span></td>
-                            <td><strong>dok</strong></td>
-                            <td><span class="hachukma small">&#xE00D;&#xE018;&#xE014;</span></td>
-                            <td>six</td>
-                        </tr>
-                        <tr>
-                            <td>7</td>
-                            <td>VII</td>
-                            <td><span class="hachukma">&#xE007;</span></td>
-                            <td><strong>sni</strong></td>
-                            <td><span class="hachukma small">&#xE01C;&#xE017;&#xE012;</span></td>
-                            <td>seven</td>
-                        </tr>
-                        <tr>
-                            <td>8</td>
-                            <td>VIII</td>
-                            <td><span class="hachukma">&#xE008;</span></td>
-                            <td><strong>char</strong></td>
-                            <td><span class="hachukma small">&#xE00C;&#xE00A;&#xE01B;</span></td>
-                            <td>eight</td>
-                        </tr>
-                        <tr>
-                            <td>9</td>
-                            <td>IX</td>
-                            <td><span class="hachukma">&#xE009;</span></td>
-                            <td><strong>chuku</strong></td>
-                            <td><span class="hachukma small">&#xE00C;&#xE01E;&#xE014;&#xE01E;</span></td>
-                            <td>nine</td>
-                        </tr>
-                        <tr>
-                            <td>10</td>
-                            <td>X</td>
-                            <td><span class="hachukma">&#xE001;&#xE000;</span></td>
-                            <td><strong>chi</strong></td>
-                            <td><span class="hachukma small">&#xE00C;&#xE012;</span></td>
-                            <td>ten</td>
-                        </tr>
+                        <tr><td>0</td><td>No zero</td><td><span class="hachukma">&#xE000;</span></td><td><strong>bukcha</strong></td><td><span class="hachukma small">&#xE00B;&#xE01E;&#xE014;&#xE00C;&#xE00A;</span></td></tr>
+                        <tr><td>1</td><td>I</td><td><span class="hachukma">&#xE001;</span></td><td><strong>sa</strong></td><td><span class="hachukma small">&#xE01C;&#xE00A;</span></td></tr>
+                        <tr><td>2</td><td>II</td><td><span class="hachukma">&#xE002;</span></td><td><strong>nəi</strong></td><td><span class="hachukma small">&#xE017;&#xE023;&#xE012;</span></td></tr>
+                        <tr><td>3</td><td>III</td><td><span class="hachukma">&#xE003;</span></td><td><strong>tham</strong></td><td><span class="hachukma small">&#xE01A;&#xE00A;&#xE016;</span></td></tr>
+                        <tr><td>4</td><td>IV</td><td><span class="hachukma">&#xE004;</span></td><td><strong>brəi</strong></td><td><span class="hachukma small">&#xE00B;&#xE01B;&#xE023;&#xE012;</span></td></tr>
+                        <tr><td>5</td><td>V</td><td><span class="hachukma">&#xE005;</span></td><td><strong>ba</strong></td><td><span class="hachukma small">&#xE00B;&#xE00A;</span></td></tr>
+                        <tr><td>6</td><td>VI</td><td><span class="hachukma">&#xE006;</span></td><td><strong>dok</strong></td><td><span class="hachukma small">&#xE00D;&#xE018;&#xE014;</span></td></tr>
+                        <tr><td>7</td><td>VII</td><td><span class="hachukma">&#xE007;</span></td><td><strong>sni</strong></td><td><span class="hachukma small">&#xE01C;&#xE017;&#xE012;</span></td></tr>
+                        <tr><td>8</td><td>VIII</td><td><span class="hachukma">&#xE008;</span></td><td><strong>char</strong></td><td><span class="hachukma small">&#xE00C;&#xE00A;&#xE01B;</span></td></tr>
+                        <tr><td>9</td><td>IX</td><td><span class="hachukma">&#xE009;</span></td><td><strong>chuku</strong></td><td><span class="hachukma small">&#xE00C;&#xE01E;&#xE014;&#xE01E;</span></td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <!-- Higher Numerals -->
-        <div class="block" id="higher-numbers">
-            <h2>Higher Kokborok Numerals (20–1000)</h2>
-            <p>
-                Numbers beyond 10 are formed by combining the basic numerals with multipliers.
-            </p>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Number</th>
-                            <th>Roman</th>
-                            <th>Hachukma Digit</th>
-                            <th>Kokborok Numeral</th>
-                            <th>Hachukma Script</th>
-                            <th>English</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>20</td>
-                            <td>XX</td>
-                            <td><span class="hachukma">&#xE002;&#xE000;</span></td>
-                            <td><strong>nəichi</strong></td>
-                            <td><span class="hachukma small">&#xE017;&#xE023;&#xE012;&#xE00C;&#xE012;</span></td>
-                            <td>twenty</td>
-                        </tr>
-                        <tr>
-                            <td>100</td>
-                            <td>C</td>
-                            <td><span class="hachukma">&#xE001;&#xE000;&#xE000;</span></td>
-                            <td><strong>ra</strong></td>
-                            <td><span class="hachukma small">&#xE01B;&#xE00A;</span></td>
-                            <td>one hundred</td>
-                        </tr>
-                        <tr>
-                            <td>101</td>
-                            <td>CI</td>
-                            <td><span class="hachukma">&#xE001;&#xE000;&#xE000;&#xE001;</span></td>
-                            <td><strong>ra sa</strong></td>
-                            <td><span class="hachukma small">&#xE01B;&#xE00A; &#xE01C;&#xE00A;</span></td>
-                            <td>one hundred one</td>
-                        </tr>
-                        <tr>
-                            <td>200</td>
-                            <td>CC</td>
-                            <td><span class="hachukma">&#xE002;&#xE000;&#xE000;</span></td>
-                            <td><strong>nəira</strong></td>
-                            <td><span class="hachukma small">&#xE017;&#xE023;&#xE012;&#xE01B;&#xE00A;</span></td>
-                            <td>two hundred</td>
-                        </tr>
-                        <tr>
-                            <td>1000</td>
-                            <td>M</td>
-                            <td><span class="hachukma">&#xE001;&#xE000;&#xE000;&#xE000;</span></td>
-                            <td><strong>sai</strong></td>
-                            <td><span class="hachukma small">&#xE01C;&#xE00A;&#xE012;</span></td>
-                            <td>one thousand</td>
-                        </tr>
-                        <tr>
-                            <td>1001</td>
-                            <td>MI</td>
-                            <td><span class="hachukma">&#xE001;&#xE000;&#xE000;&#xE000;&#xE001;</span></td>
-                            <td><strong>sai sa</strong></td>
-                            <td><span class="hachukma small">&#xE01C;&#xE00A;&#xE012; &#xE01C;&#xE00A;</span></td>
-                            <td>one thousand one</td>
-                        </tr>
-                        <tr>
-                            <td>2000</td>
-                            <td>MM</td>
-                            <td><span class="hachukma">&#xE002;&#xE000;&#xE000;&#xE000;</span></td>
-                            <td><strong>nəi sai</strong></td>
-                            <td><span class="hachukma small">&#xE017;&#xE023;&#xE012; &#xE01C;&#xE00A;&#xE012;</span></td>
-                            <td>two thousand</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Large Numerals – WITH VINCULUM ROMAN -->
-        <div class="block" id="large-numbers">
-            <h2>Large Kokborok Numerals (10,000 – 10²⁰)</h2>
-            <p>
-                Kokborok has specific names for larger units. These are used in formal counting and traditional contexts. Roman numerals are provided using the <strong>vinculum</strong> (overline) system. This is a widely used <strong>reputational</strong> extension, as the official classical system only goes up to 3,999, but the vinculum is commonly accepted for representing larger numbers. The Hachukma digit column shows the number written with Hachukma glyphs.
-            </p>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Number</th>
-                            <th>Roman</th>
-                            <th>Hachukma Digit</th>
-                            <th>Kokborok Numeral</th>
-                            <th>Hachukma Script</th>
-                            <th>English</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>10,000</td>
-                            <td><span class="roman-numeral">X̅</span></td>
-                            <td><span class="hachukma-digit-col">&#xE001;&#xE000;&#xE000;&#xE000;&#xE000;</span></td>
-                            <td><strong>chisai</strong></td>
-                            <td><span class="hachukma small">&#xE00C;&#xE012;&#xE01C;&#xE00A;&#xE012;</span></td>
-                            <td>ten thousand</td>
-                        </tr>
-                        <tr>
-                            <td>20,000</td>
-                            <td><span class="roman-numeral">X̅X̅</span></td>
-                            <td><span class="hachukma-digit-col">&#xE002;&#xE000;&#xE000;&#xE000;&#xE000;</span></td>
-                            <td><strong>nəichi sai</strong></td>
-                            <td><span class="hachukma small">&#xE017;&#xE023;&#xE012;&#xE00C;&#xE012; &#xE01C;&#xE00A;&#xE012;</span></td>
-                            <td>twenty thousand</td>
-                        </tr>
-                        <tr>
-                            <td>100,000</td>
-                            <td><span class="roman-numeral">C̅</span></td>
-                            <td><span class="hachukma-digit-col">&#xE001;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;</span></td>
-                            <td><strong>rasai</strong></td>
-                            <td><span class="hachukma small">&#xE01B;&#xE00A;&#xE01C;&#xE00A;&#xE012;</span></td>
-                            <td>one hundred thousand</td>
-                        </tr>
-                        <tr>
-                            <td>200,000</td>
-                            <td><span class="roman-numeral">C̅C̅</span></td>
-                            <td><span class="hachukma-digit-col">&#xE002;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;</span></td>
-                            <td><strong>nəi rasai</strong></td>
-                            <td><span class="hachukma small">&#xE017;&#xE023;&#xE012; &#xE01B;&#xE00A;&#xE01C;&#xE00A;&#xE012;</span></td>
-                            <td>two hundred thousand</td>
-                        </tr>
-                        <tr>
-                            <td>1,000,000</td>
-                            <td><span class="roman-numeral">M̅</span></td>
-                            <td><span class="hachukma-digit-col">&#xE001;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;</span></td>
-                            <td><strong>chirasai</strong></td>
-                            <td><span class="hachukma small">&#xE00C;&#xE012;&#xE01B;&#xE00A;&#xE01C;&#xE00A;&#xE012;</span></td>
-                            <td>one million</td>
-                        </tr>
-                        <tr>
-                            <td>2,000,000</td>
-                            <td><span class="roman-numeral">M̅M̅</span></td>
-                            <td><span class="hachukma-digit-col">&#xE002;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;</span></td>
-                            <td><strong>nəichi rasai</strong></td>
-                            <td><span class="hachukma small">&#xE017;&#xE023;&#xE012;&#xE00C;&#xE012; &#xE01B;&#xE00A;&#xE01C;&#xE00A;&#xE012;</span></td>
-                            <td>two million</td>
-                        </tr>
-                        <tr>
-                            <td>10,000,000</td>
-                            <td><span class="roman-numeral">X̅̅</span></td>
-                            <td><span class="hachukma-digit-col">&#xE001;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;</span></td>
-                            <td><strong>rəjak</strong></td>
-                            <td><span class="hachukma small">&#xE01B;&#xE023;&#xE013;&#xE00A;&#xE014;</span></td>
-                            <td>ten million</td>
-                        </tr>
-                        <tr>
-                            <td>20,000,000</td>
-                            <td><span class="roman-numeral">X̅̅X̅̅</span></td>
-                            <td><span class="hachukma-digit-col">&#xE002;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;</span></td>
-                            <td><strong>nəi rəjak</strong></td>
-                            <td><span class="hachukma small">&#xE017;&#xE023;&#xE012; &#xE01B;&#xE023;&#xE013;&#xE00A;&#xE014;</span></td>
-                            <td>twenty million</td>
-                        </tr>
-                        <tr>
-                            <td>1,000,000,000</td>
-                            <td><span class="roman-numeral">M̅̅</span></td>
-                            <td><span class="hachukma-digit-col">&#xE001;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;</span></td>
-                            <td><strong>rarɘjak</strong></td>
-                            <td><span class="hachukma small">&#xE01B;&#xE00A;&#xE01B;&#xE023;&#xE013;&#xE00A;&#xE014;</span></td>
-                            <td>one billion</td>
-                        </tr>
-                        <tr>
-                            <td>1,000,000,000,000</td>
-                            <td><span class="roman-numeral">M̅̅M̅̅</span> (approx)</td>
-                            <td><span class="hachukma-digit-col">&#xE001;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;</span></td>
-                            <td><strong>sai rarəjak</strong></td>
-                            <td><span class="hachukma small">&#xE01C;&#xE00A;&#xE012; &#xE01B;&#xE00A;&#xE01B;&#xE023;&#xE013;&#xE00A;&#xE014;</span></td>
-                            <td>one trillion</td>
-                        </tr>
-                        <tr>
-                            <td>100,000,000,000,000,000,000</td>
-                            <td><span class="roman-numeral">C̅̅C̅̅M̅̅?</span> (complex)</td>
-                            <td><span class="hachukma-digit-col">&#xE001;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;&#xE000;</span></td>
-                            <td><strong>rasaisai rarəjak</strong></td>
-                            <td><span class="hachukma small">&#xE01B;&#xE00A;&#xE01C;&#xE00A;&#xE012;&#xE01C;&#xE00A;&#xE012; &#xE01B;&#xE00A;&#xE01B;&#xE023;&#xE013;&#xE00A;&#xE014;</span></td>
-                            <td>1 × 10²⁰</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Unicode PUA Reference -->
-        <div class="block" id="pua-reference">
-            <h2>Unicode PUA Reference</h2>
-            <p>
-                The Hachukma numeral glyphs used in the tables above are mapped to the following <strong>Private Use Area (PUA)</strong> codepoints. This reference covers the numerals 0 through 9 only.
-            </p>
-
+        <div class="block" id="hachukma-unicode">
+            <h2>Hachukma Digits (Unicode)</h2>
             <div class="pua-grid">
-                <div class="pua-item">
-                    <span class="glyph">&#xE000;</span>
-                    <span class="code">U+E000</span>
-                </div>
-                <div class="pua-item">
-                    <span class="glyph">&#xE001;</span>
-                    <span class="code">U+E001</span>
-                </div>
-                <div class="pua-item">
-                    <span class="glyph">&#xE002;</span>
-                    <span class="code">U+E002</span>
-                </div>
-                <div class="pua-item">
-                    <span class="glyph">&#xE003;</span>
-                    <span class="code">U+E003</span>
-                </div>
-                <div class="pua-item">
-                    <span class="glyph">&#xE004;</span>
-                    <span class="code">U+E004</span>
-                </div>
-                <div class="pua-item">
-                    <span class="glyph">&#xE005;</span>
-                    <span class="code">U+E005</span>
-                </div>
-                <div class="pua-item">
-                    <span class="glyph">&#xE006;</span>
-                    <span class="code">U+E006</span>
-                </div>
-                <div class="pua-item">
-                    <span class="glyph">&#xE007;</span>
-                    <span class="code">U+E007</span>
-                </div>
-                <div class="pua-item">
-                    <span class="glyph">&#xE008;</span>
-                    <span class="code">U+E008</span>
-                </div>
-                <div class="pua-item">
-                    <span class="glyph">&#xE009;</span>
-                    <span class="code">U+E009</span>
-                </div>
+                <div class="pua-item"><span class="glyph">&#xE000;</span><span class="code">U+E000</span></div>
+                <div class="pua-item"><span class="glyph">&#xE001;</span><span class="code">U+E001</span></div>
+                <div class="pua-item"><span class="glyph">&#xE002;</span><span class="code">U+E002</span></div>
+                <div class="pua-item"><span class="glyph">&#xE003;</span><span class="code">U+E003</span></div>
+                <div class="pua-item"><span class="glyph">&#xE004;</span><span class="code">U+E004</span></div>
+                <div class="pua-item"><span class="glyph">&#xE005;</span><span class="code">U+E005</span></div>
+                <div class="pua-item"><span class="glyph">&#xE006;</span><span class="code">U+E006</span></div>
+                <div class="pua-item"><span class="glyph">&#xE007;</span><span class="code">U+E007</span></div>
+                <div class="pua-item"><span class="glyph">&#xE008;</span><span class="code">U+E008</span></div>
+                <div class="pua-item"><span class="glyph">&#xE009;</span><span class="code">U+E009</span></div>
             </div>
-
-            <p style="margin-top: 0.8rem; font-size: 0.9rem; color: #5a7a7a;">
-                These codepoints are used with the <strong>Hachukma</strong> font to render the numeric glyphs. The font maps these private-use values to the appropriate Lekhamung script numerals.
-            </p>
-        </div>
-
-        <!-- Reference Links -->
-        <div class="block" id="references">
-            <h2>Reference</h2>
-            <p>
-                Learn more about the numeral systems and the Kokborok language:
-            </p>
-
-            <div class="ref-links-grid">
-                <div class="ref-link-box">
-                    <a href="https://en.wikipedia.org/wiki/Kokborok" target="_blank" rel="noopener noreferrer">
-                        Kokborok
-                    </a>
-                    <div class="sub">The language and its number system</div>
-                </div>
-                <div class="ref-link-box">
-                    <a href="https://en.wikipedia.org/wiki/Roman_numerals" target="_blank" rel="noopener noreferrer">
-                        Roman numerals
-                    </a>
-                    <div class="sub">History, notation, and modern use</div>
-                </div>
-                <div class="ref-link-box">
-                    <a href="https://en.wikipedia.org/wiki/Arabic_numerals" target="_blank" rel="noopener noreferrer">
-                        Arabic numerals
-                    </a>
-                    <div class="sub">The positional system used worldwide</div>
-                </div>
-            </div>
-            <p style="margin-top: 0.8rem; font-size: 0.9rem; color: #5a7a7a;">
-                These external resources provide in‑depth information about the numeral systems and language referenced on this page.
-            </p>
         </div>
 
     </main>
