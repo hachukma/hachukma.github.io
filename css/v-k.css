@@ -137,6 +137,12 @@
             word-wrap: break-word;
         }
 
+        .article-section .article-title .hachukma-title,
+        .article-section .article-title .title-dash,
+        .article-section .article-body .correct-way {
+            color: #297c7c;
+        }
+
         .article-section .article-title .hachukma-word {
             font-family: 'NewScript', 'Segoe UI', Tahoma, sans-serif;
             color: #297c7c;
@@ -177,6 +183,10 @@
         .article-section .article-body p {
             margin-bottom: 0.8rem;
             word-wrap: break-word;
+        }
+
+        .article-section strong {
+            color: #297c7c;
         }
 
         .article-section .article-body .code-block {
@@ -254,14 +264,14 @@
             font-family: 'NewScript', 'Segoe UI', Tahoma, sans-serif;
             font-size: 1.8rem;
             line-height: 1.2;
-            color: #0d2b2b;
+            color: #297c7c;
             display: block;
         }
 
         .letter-box .ipa {
             font-family: 'Segoe UI', Tahoma, sans-serif;
             font-size: 0.75rem;
-            color: #3d5a5a;
+            color: #297c7c;
             font-weight: 500;
             display: block;
             margin-top: 0.05rem;
@@ -270,7 +280,8 @@
         .letter-box .latin {
             font-family: 'Segoe UI', Tahoma, sans-serif;
             font-size: 0.7rem;
-            color: #6a8a8a;
+            color: #297c7c;
+            font-weight: 600;
             display: block;
             margin-top: 0.05rem;
         }
@@ -1450,6 +1461,20 @@
         }
 
         .feedback-footer a:hover {
+            border-bottom-color: #1a5a5a;
+        }
+
+        .article-section .article-body .kpl-link {
+            color: #297c7c;
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 1.5px solid #297c7c;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .article-section .article-body .kpl-link:hover,
+        .article-section .article-body .kpl-link:focus-visible {
+            color: #1a5a5a;
             border-bottom-color: #1a5a5a;
         }
 
