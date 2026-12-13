@@ -4,18 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="../public/css/script.css">
-    
-    <title>Hachukma Script – Word Collection</title>
-
+    <title>Alphabet and Sounds — Hachukma</title>
+  
 </head>
 <body>
-
-    <!-- ===== NAVBAR ===== -->
     <nav class="navbar" role="navigation" aria-label="Main navigation">
-        <a href="/" class="navbar-brand">
+        <!-- <a href="../index.php" class="navbar-brand"> -->
+             <a href="/" class="navbar-brand"></a>
             <span class="brand-text">
                 Hachukma
-                <small>Kokborok - Phonology . Script</small>
+                <small>Kokborok · Phonology · Script</small>
             </span>
         </a>
 
@@ -26,75 +24,129 @@
         </button>
 
         <ul class="nav-links" id="navLinks" role="menubar">
-            <li role="none"><a href="/public/hachukma-learn" role="menuitem">Learn Hachukma</a></li>
+              <li role="none"><a href="/public/hachukma-learn" role="menuitem">Learn Hachukma</a></li>
             <li role="none"><a href="/public/kpl" role="menuitem">Future Compatibility</a></li>
             <li role="none"><a href="/public/dropped-glyphs" role="menuitem">Dropped-glyphs</a></li>
               <!-- <li><a href=/public/dropped-glyphs">Dropped-glyphs</a></li> -->
             <li role="none"><a href="/" role="menuitem">Back</a></li>
+
+            <!-- <li role="none"><a href="../public/hachukma-learn.html" role="menuitem">Learn Hachukma</a></li>
+            <li role="none"><a href="../public/kpl.html" role="menuitem">Future Compatibility</a></li>
+            <li><a href="../public/dropped-glyphs.html">Dropped-glyphs</a></li>
+            <li role="none"><a href="../index.html" role="menuitem">Back</a></li> -->
         </ul>
     </nav>
 
     <!-- ===== MAIN ===== -->
     <main class="development-page">
 
-        <!-- HACHUKMA SCRIPT BOX (abridged for brevity) -->
-        <div class="hachukma-script-box">
-            <p>
-                Kokborok, a Sino-Tibetan language, has six basic vowel phonemes:
-                <strong>/i/</strong>, <strong>/u/</strong>, <strong>/e/</strong>, <strong>/ə/</strong>,
-                <strong>/o/</strong>, and <strong>/a/</strong>.
-                In the Hachukma writing system, graphemes that differ from their phonemic pronunciation
-                are indicated in angle brackets.
-            </p>
-            <p>
-                The consonant system includes voiceless, aspirated, and voiced stops such as <strong>p, t,
-                k, ch, ph, th, kh, b, d, j,</strong> and <strong>g</strong>. It also includes fricatives
-                like <strong>s</strong> and <strong>h</strong>, nasals <strong>m, n,</strong> and <strong>ng
-                </strong>, the lateral <strong>l</strong>, the rhotic <strong>r</strong>, and the approximants
-                <strong>w</strong> and <strong>y</strong>. Based on this phonological system, the Hachukma script
-                functions as a fully alphabetic writing system, with independent vowels and consonants.
-                <a href="https://ipachart.com" target="_blank" class="ipa-btn">
-                    View IPA Chart 🔊
+        <section class="phonology-section">
+            <header class="phonology-header">
+                <h2>Reading & Writing Hachukma Sounds</h2>
+                <p class="phonology-introduction">
+                    Each written <strong>Hachukma</strong> label is paired with its corresponding pronunciation
+                    so readers can sound out words accurately. To document the <strong>phonology</strong> clearly
+                    and consistently, the symbols shown between slashes use the International Phonetic Alphabet
+                    (IPA)—a globally standardized system for representing speech sounds. Compare each label with
+                    its sound value in the vowel and consonant lists below, or use the IPA chart link as a
+                    reference for any unfamiliar symbols.
+                </p>
+                <a class="phonology-ipa-link" href="https://www.ipachart.com/" target="_blank" rel="noopener noreferrer">
+                    View the IPA Chart <span aria-hidden="true">External site ↗</span>
                 </a>
-            </p>
+            </header>
 
-            <div class="hachukma-script-grid">
-                <div class="hachukma-vowels">
-                    <h3>Vowels</h3>
-                    <table class="phonetic-table">
-                        <tr><th></th><th>Front</th><th>Central</th><th>Back</th></tr>
-                        <tr><th>Close</th><td>i</td><td></td><td>u</td></tr>
-                        <tr><th>Mid</th><td>e</td><td>ə</td><td>o</td></tr>
-                        <tr><th>Open</th><td></td><td>a</td><td></td></tr>
-                    </table>
-                    <p class="phonetic-note">Orthography differing from the phonetic transcription is indicated using angle brackets</p>
-                </div>
+            <p class="sound-value-label">Sound value</p>
+            <div class="phonology-sound-list">
+                <section class="phonology-vowels" aria-labelledby="vowels-heading">
+                    <h3 id="vowels-heading">Vowels</h3>
+                    <div class="sound-list-table" aria-label="Vowel labels and sound values">
+                        <div class="sound-list-head"><span>Roman label</span><span>IPA</span></div>
+                        <div class="sound-list-row"><strong>a</strong><span>/a/</span></div>
+                        <div class="sound-list-row"><strong>e</strong><span>/e/</span></div>
+                        <div class="sound-list-row"><strong>i</strong><span>/i/</span></div>
+                        <div class="sound-list-row"><strong>o</strong><span>/o/</span></div>
+                        <div class="sound-list-row"><strong>u</strong><span>/u/</span></div>
+                        <div class="sound-list-row"><strong>ə</strong><span><small class="schwa-label">schwa</small> /ə/</span></div>
+                    </div>
+                </section>
 
-                <div class="hachukma-consonants">
-                    <h3>Consonants</h3>
-                    <table class="phonetic-table">
-                        <tr><th></th><th>Labial</th><th>Alveolar</th><th>Lamino-Postalveolar</th><th>Velar</th><th>Glottal</th></tr>
-                        <tr><th>Stops/Affricates</th><td>p</td><td>t</td><td>t͡ʃ ⟨ch⟩</td><td>k</td><td></td></tr>
-                        <tr><th>aspirated</th><td>pʰ ⟨ph⟩</td><td>tʰ ⟨th⟩</td><td></td><td>kʰ ⟨kh⟩</td><td></td></tr>
-                        <tr><th>voiced</th><td>b</td><td>d</td><td>d͡ʒ ⟨j⟩</td><td>ɡ</td><td></td></tr>
-                        <tr><th>Fricatives</th><td></td><td>s</td><td></td><td></td><td>h</td></tr>
-                        <tr><th>Nasals</th><td>m</td><td>n</td><td></td><td>ŋ ⟨ng⟩</td><td></td></tr>
-                        <tr><th>Lateral</th><td></td><td>l</td><td></td><td></td><td></td></tr>
-                        <tr><th>Rhotic</th><td></td><td>r</td><td></td><td></td><td></td></tr>
-                        <tr><th>Approximants</th><td>w</td><td></td><td>j ⟨y⟩</td><td></td><td></td></tr>
-                    </table>
-                </div>
+                <section class="phonology-consonants" aria-labelledby="consonants-heading">
+                    <h3 id="consonants-heading">Consonants</h3>
+                    <div class="consonant-columns" aria-label="Consonant labels and sound values">
+                        <div class="consonant-column">
+                            <div class="sound-list-head"><span>Label</span><span>IPA</span></div>
+                            <div class="sound-list-row"><strong>b</strong><span>/b/</span></div>
+                            <div class="sound-list-row"><strong>ch</strong><span>/t͡ʃ/</span></div>
+                            <div class="sound-list-row"><strong>d</strong><span>/d/</span></div>
+                            <div class="sound-list-row"><strong>g</strong><span>/ɡ/</span></div>
+                            <div class="sound-list-row"><strong>h</strong><span>/h/</span></div>
+                            <div class="sound-list-row"><strong>j</strong><span>/d͡ʒ/</span></div>
+                            <div class="sound-list-row"><strong>k</strong><span>/k/</span></div>
+                        </div>
+                        <div class="consonant-column">
+                            <div class="sound-list-head"><span>Label</span><span>IPA</span></div>
+                            <div class="sound-list-row"><strong>kh</strong><span>/kʰ/</span></div>
+                            <div class="sound-list-row"><strong>l</strong><span>/l/</span></div>
+                            <div class="sound-list-row"><strong>m</strong><span>/m/</span></div>
+                            <div class="sound-list-row"><strong>n</strong><span>/n/</span></div>
+                            <div class="sound-list-row"><strong>ng</strong><span>/ŋ/</span></div>
+                        </div>
+                        <div class="consonant-column">
+                            <div class="sound-list-head"><span>Label</span><span>IPA</span></div>
+                            <div class="sound-list-row"><strong>p</strong><span>/p/</span></div>
+                            <div class="sound-list-row"><strong>ph</strong><span>/pʰ/</span></div>
+                            <div class="sound-list-row"><strong>r</strong><span>/r/</span></div>
+                            <div class="sound-list-row"><strong>s</strong><span>/s/</span></div>
+                            <div class="sound-list-row"><strong>t</strong><span>/t/</span></div>
+                            <div class="sound-list-row"><strong>th</strong><span>/tʰ/</span></div>
+                            <div class="sound-list-row"><strong>w</strong><span>/w/</span></div>
+                            <div class="sound-list-row"><strong>y</strong><span>/j/</span></div>
+                        </div>
+                    </div>
+                </section>
             </div>
-            <p>
-                <b>Extra Note on Sound Categories:</b> In the vowel chart, the terms “Front,” “Central,” and “Back”
-                refer to the position of the tongue during pronunciation rather than the letters themselves. “Front” vowels
-                are pronounced with the tongue forward in the mouth, “Central” vowels with the tongue in the middle and “Back”
-                vowels with the tongue pulled toward the back. In the consonant chart, headings like Labial, Alveolar,
-                Lamino-Postalveolar, Velar, and Glottal indicate where in the vocal tract the sound is produced, while rows
-                such as Stops, Fricatives, Nasals, Lateral, Rhotic, and Approximants describe how the airflow is modified
-                during articulation.
-            </p>
-        </div>
+            <aside class="orthography-contrast" aria-labelledby="orthography-contrast-heading">
+                <h3 id="orthography-contrast-heading">Orthography: <code>w</code> vs. <code>ə</code></h3>
+                <p>In Kokborok orthography, <strong>wa</strong> (“bamboo”) and <strong>bwkha</strong> (“heart”) both use <strong>w</strong>.</p>
+                <p>Hachukma has separate letters <strong>w</strong> for the consonant and <strong>ə</strong> for the vowel: <strong>wa</strong> is written <strong>wa</strong>, and <strong>bwkha</strong> is written <strong>bəkha</strong>.</p>
+
+                <div class="orthography-comparison" role="table" aria-label="Kokborok and Hachukma spelling comparison">
+                    <div class="orthography-comparison-row orthography-comparison-head" role="row">
+                        <span role="columnheader">Sound</span>
+                        <span role="columnheader">Kokborok</span>
+                        <span role="columnheader">Hachukma</span>
+                        <span role="columnheader">Meaning</span>
+                    </div>
+                   
+                    <div class="orthography-comparison-row" role="row">
+                        <span role="cell" data-label="Sound">Vowel (/ə/)</span>
+                        <span role="cell" data-label="Kokborok">b<strong>w</strong>kha</span>
+                        <span role="cell" data-label="Hachukma">b<strong>ə</strong>kha</span>
+                        <span role="cell" data-label="Meaning"><em>heart</em></span>
+                    </div>
+
+
+
+                    <div class="orthography-comparison-row" role="row">
+                        <span role="cell" data-label="Sound">Consonant (/w/)</span>
+                        <span role="cell" data-label="Kokborok"><strong>w</strong>a</span>
+                        <span role="cell" data-label="Hachukma"><strong>w</strong>a</span>
+                        <span role="cell" data-label="Meaning"><em>bamboo</em></span>
+                    </div>
+                   
+                    
+                </div>
+            </aside>
+             <aside class="digraph-note">
+                <h3>Digraphs</h3>
+                <p>
+                    The labels <strong>ch</strong>, <strong>kh</strong>, <strong>ng</strong>,
+                    <strong>ph</strong>, and <strong>th</strong> each represent one Hachukma character.
+                    Read each label as a single unit, not as separate script letters.
+                </p>
+            </aside> 
+        </section>
 
         <!-- CULTURE SECTION (abridged) -->
         <section class="borok-culture-section">
@@ -461,12 +513,12 @@
             'use strict';
 
             // ─── 1. WORD LIST ──────────────────────────────────────────────
-        const wordList = [
-                //    added Sunday 19 July 2026 from keyboard text predections data & old added 500-Words
-         "achai","acham","achugui","achuk","achukde","achukjak","agibo","agini","ah",
-        "aichuk","aikha","ainani","aisiri","aitor","akar","akaran","akarkha","alang",
+         const wordList = [
+               //    added Sunday 19 July 2026 from keyboard text predections data & old added 500-Words
+        "aao","abo","aboni","achai","acham","achugui","achuk","achukde","achukjak","agibo","agini","ah",
+        "ah-kərun","ah-suk","ah-yu","aichuk","aikha","ainani","aisiri","aitor","akar","akaran","akarkha","alang",
         "alka","amchai","aming","amjokna","andra","antəi","apha","ari","arirokno","aro","aroni","asək","asuk","athuk",
-        "athukiri","athukuri","ayang","ayung","ba","babu","bachai","baching","bachui","bagəi","bagui",
+        "athukiri","athukuri","awa","aya","ayang","ayu","ayung","ba","babu","bachai","baching","bachui","bagəi","bagui",
         "bah","bahai","bahan","baiching","baithang","bak","baka","bangra","bangui","bao","bara","bardi","barja","barkha",
         "bebak","berai","berma","bəchadi","bəchap","bəchələi","bədam","bəkarang","bəkha","bəkhnai","bəkhurui","bəlai",
         "bəlam","bərirokno","bəsai","bəsak","bəsano","bəsəlai","bətəino","bəkha","bəkhak","bəkhnai","bəkrang","bigra",
@@ -477,15 +529,15 @@
         "bol","bolong","bom","bompha-rai","bomrai","bomtha","bomtok","bomung","bongso","bono","bor","borai","bori","boro",
         "borokrok","bororokni","bororokno","bosongni","bosongno","bothob","botowa","boyar","brandi","brəi","brəio","brum",
         "bubagra","bubar","buchuk","buduk","bui","bujak","bukhugo","bukhuk","bukung","bukur","bului","bumukhang","bumun",
-        "buphang","bupra","bura","burai","buro","busalai","buwa","buya","cha","chakha","chathok","chaya","chadi",
+        "buphang","bupra","bura","burai","buro","busalai","buwa","buya","cha","chakha","chathok","cha-ya","chadi",
         "chakhui","chalak","chana","chanduk","chap","chati","cheng","chəng","chəngsacha","chərai","chibuk","chirikhok",
-        "chumdi","chumui","chung","chuwan","dagidi","dagi-mung","daina","daiti","dakti","dangdol","daruma","denta",
+        "chumde","chumui","chung","chuwan","dagidi","dagi-mung","daina","daiti","dakti","dangdol","daruma","denta",
 
-        "khajaknaino;","khajuri","khak","khakcha","khaksa","khaphang","kharəi","khatang",
-        "kheno","khenta","kheto","khəlai","khəna","khəna-kha","khənaya","khi","khibinai","khiklai","khitar","khlai",
+        "khajaknaino;","khajuri","khak","khakcha","khaksa","khakthamni","khamkha-chikam","khaphang","kharəi","khatang",
+        "kheno","khenta","kheto","khəlai","khəna","khəna-kha","khəna-ya","khi","khibinai","khiklai","khitar","khlai",
         "kho","khobjak","khogəi","khok","kholob","khorang","khoroksani","khoroksano","khoroktham","khowa","khuk",
-        "khuk-chui","khum","khumbar","khumpui","khunai","khunju","khuri","khutung","kiching","kinar","kiphil",
-        "kiphiləi","kiri","kiri-kha","kiri-ya","kirima","kirimasingcha","kisi","klai","klaiəi","klaijak","koldi",
+        "khuk-chui","khum","khumbar","khumpui","khunai","khunju","khuri","khutung","ki","kiching","kinar","kiphil",
+        "kiphiləi","kiri","kiri-kha","kiri-ya","kirima","kirima-singcha","kisi","klai","klaiəi","klaijak","ko","koldi",
         "kondi","konla","kora","kormo","kosok","kosom","kothok","kothoma","kothor","kotoino","kotor rok","kotorma","kubui",
         "kuksa","kulum","kumun","kuna","kuphurbo","kuplung","kuri","kurma","kusu","kuthuk","kutuk","kutukma","kutul",
 
@@ -495,44 +547,45 @@
         "masano","masing","mayung","məito","məkhui","mənui","məsadi","məsandui","mətai","mikhən","mikhumu","milik","miski",
         "misorom","mithik","modu","moi","motok","muchung","muchungma","mudru","muktəi","mung","mungsa","mura","musi",
         "musuk","muwa","muya","nai","naithok","naithokya","nakha","nana","nang","nango","nasik","nasing","nasingde",
-        "nathong","naya","nəngjak","nini","nog","nogo","nok","nokhao","nophang","norokbo","nugo","nugui","nuhur",
-        "nuk","nukha","nukhung","nukjak","nukmani","nukya","okra","omaio","omo","omthai","onchi","ongkhlai",
-        "ongkhor","orono","pai","paikha","paibo","paide","paikha","painai","paiya","papari","pətap","pətapsa",
-        "phai-kaham","phaidi","phaina","phaio","phaiya","phano","phantok","pharok","pharuk","phataro",
-        "phatra","phərəng","philik","phiyok","phung","phunuk","phunuknai","phurkha",
+        "nathong","naya","nəngjak","nɘng","nini","nog","nogo","nok","nokhao","nophang","norokbo","nugo","nugui","nuhur",
+        "nuk","nukha","nukhung","nukjak","nukmani","nukya","o","oh","okra","omaio","omo","omthai","onchi","ongkhlai",
+        "ongkhor","orono","pai","pai-kha","paibo","paide","paikha","painai","paiya","papari","pətap","pətapsa",
+        "phai-kaham","phai-kha","phaidi","phaina","phaio","phaiya","phano","phantok","pharok","pharuk","phataro",
+        "phatra","phərəng","philik","phiyok","phola","phula","phung","phunuk","phunukna","phunuknai","phurkha",
 
-        "phusunga","poito","pokto","pukhiri","pun","punjuwa","radi","rai","raidang","rak","rang","rə","rəjagəi","rəjak",
+        "phusunga","poito","pokto","pukhiri","pun","punjuwa","ra","rai","raidang","rak","rang","rə","rəjagəi","rəjak",
         "rəjakma","rəjaknai","rəkhəlai","rəkhtharjak","rəma","rəmani","rəmano","rənai","rəng","rəsam","rignai","rikha",
         "rimi","riphrik","risha","riya","rogo","rohor","rohorjak","rohorjaknai","rom","rwya","sadi","sai","saichung",
         "sajak","sak","saklaina","sakolom","salbo","salkabaini","salo","salsani","saltham","sama","samani","samano",
         "samung","sanai","sanja","sao","sarik","satok","satokjak","saya","seleng","seler","seng","sengkrak","səijak",
         "səkagəi","səkak","səkakma","səkdi","səlai","səndək","səng","səngcharni","səngcharno","si","sian","sicha",
         "sikha","sikli","silok","siluk","simi","simino","sina","sinai","sindrai","sini","sinino","sio","sitra","siya",
-        "skango","smai","snamjak","snamnai","snamo","soi","sok","sokdi","songni","soni","tak","takhum","tamna",
+        "skango","smai","snamjak","snamnai","snamo","soi","sok","sokdi","songni","soni","ta","tak","takhum","tamna",
 
         "tamono","tang","tangəi","tangma","tangmani","tangna","tangnai","tangsa","tapsa","tekto","tektoni","tha",
         "thago","thaichuk","thaichumu","thaipung","thalik","tham","thamchi","thampui","thangdi","thangəi","thango",
-        "thangya","thapa","thapala","thapha","thapla","thenta","thəima","thəng","thok","thoyam","thung","tok",
-        "tok khi","toksa","toktəi","toling","tong","tongthok","tongdi","tongo","unklog","ura","wachang",
+        "thangya","thapa","thapala","thapha","thapla","thenta","thəima","thəng","tho","thok","thoyam","thung","tok",
+        "tok khi","toksa","toktəi","toling","tong","tong-thok","tongdi","tongo","udru","unklog","ura","wachang",
         "wacheng","waisa","wak","wakhung","wamalang","wanama-singcha","wansuk","waphra","waruk","wasəng","wasong",
         "wasung","watəi","watɘi","wathui","watui","wayung","yabrəi","yachak","yachang","yak","yakrai","yaksi","yaphang",
-        "yaphango","yaphar","yaphar","yarok","yarokno","yasi","yasing","yasku","yok","yong","yongla","Yung",
+        "yaphango","yaphar","yapharjak","yarok","yarokno","yasi","yasing","yasku","yok","yong","yongla","Yung",
 
         
-        "dəkhəi","doga","dolsa","doma","dopha","dugar","dum","dumjak","əngya","əngjak","əngkha",
+        "dəkhəi","dibor","doga","dolsa","doma","dopha","dugar","dum","dumjak","eba","ehe","əngya","əngjak","əngkha",
         "əngya","gabang","geguma","gədal","gəlak","gənang","giyan","glak","go","golari","gondra","gonga","gosinai","gosio",
-        "gradi","gudok","hache","haching","hachuk","hadului","haino","hake","hakor","hamjak","haphang",
+        "gra","gudok","hache","haching","hachuk","hadului","haino","hake","hakor","hamjak","hangrai-nok","hao","haphang",
        
         "haphung","harung","haya","hən","hənjak","həno","himdi","himo","hok","hoki","homchang","hor","horljaini","huijak",
         "huk","huldi","hus","imang","ja","jala","jalak","jilik","jolijak","jora","jorsa","joto","jotoni","jotono",
         
-        "kepla","kerongno","kesep","kəbai","kəbang","kəbuk","kəchak","kəcharni","kəcharo","kəchəng","kəkha","kəkhak",
+        "kepla","kerongno","kesep","kəbai","kəbang","kəbuk","kəchak.","kəcharni","kəcharo","kəchəng","kəkha","kəkhak",
         "kəkhrang","kəlai","kəlui","kəma","kəmai","kənəi","kənui","kəpəlai","kəphur","kəplairok","kəprap","kərəng","kəsap",
         "kəsar","kətəi","kəthang","kəthəngrok","kəthung","kha-ching","khachik","khachuk","khaichor","khairok","khajak",
         
         "kai","kaisa","kalang","kangnəi","kangsa","kanjak","karphek","kaya","kebeng","kebo","kecham","keiseng","kenar",
 
-        ];
+        
+         ];
 
             // ─── 2. GLYPH MAP ──────────────────────────────────────────────
             const glyphMap = {
